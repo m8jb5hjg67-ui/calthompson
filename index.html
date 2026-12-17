@@ -1576,7 +1576,14 @@
     function renderStudioProducts(){
       const host=document.getElementById('sell-studio-list');if(!host)return;
       if(!studioProducts.length){host.innerHTML='<p class="meta-line">No products yet. Create your first listing above.</p>';return;}
-      host.innerHTML=studioProducts.map(item=>'<div class="sell-studio-item"><div><strong>'+escapeHtml(item.title)+'</strong><div class="meta-line">'+escapeHtml(item.price_text)+' · '+escapeHtml(item.status)+' · '+escapeHtml(item.category)+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-outline" onclick="editProduct(\\''+item.id+'\\')">Edit</button><button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteProduct(\\''+item.id+'\\')">Delete</button></div></div>').join('');
+      host.innerHTML=studioProducts.map(item=>\`
+        <div class="sell-studio-item">
+          <div><strong>\${escapeHtml(item.title)}</strong><div class="meta-line">\${escapeHtml(item.price_text)} · \${escapeHtml(item.status)} · \${escapeHtml(item.category)}</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-outline" onclick="editProduct('\${item.id}')">Edit</button>
+            <button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteProduct('\${item.id}')">Delete</button>
+          </div>
+        </div>\`).join('');
     }
 
     function newProduct(){
@@ -1616,7 +1623,7 @@
       button.disabled=true;msg.textContent='Saving product…';
       try{
         const {error}=await supabaseClient.from('market_products').upsert(product);if(error)throw error;
-        msg.textContent='Product saved.';newProduct();await loadStudioProducts();await loadSellProducts();
+        newProduct();await loadStudioProducts();await loadSellProducts();document.getElementById('sell-admin-message').textContent='Product saved.';
       }catch(error){console.error('Product save failed:',error);msg.textContent='The product could not be saved. '+(error?.message||'Please try again.');}
       finally{button.disabled=false;}
     }
