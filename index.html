@@ -368,7 +368,7 @@
       grid-template-columns: 1.2fr 1fr;
       gap: 40px;
       align-items: center;
-      margin-top: 72px;
+      margin: 30px 0 48px;
     }
     .newsletter-box h2 { font-size: clamp(30px, 3.2vw, 44px); margin: 10px 0 12px; }
     .newsletter-box p { color: rgba(251, 249, 245, 0.8); max-width: 46ch; }
@@ -627,6 +627,44 @@
     .lightbox img { max-width: 90vw; max-height: 78vh; width: auto; height: auto; }
     .lightbox-cap { margin-top: 16px; font-size: 13px; color: rgba(251, 249, 245, 0.85); }
 
+
+    /* Community: vertically snapping, full-screen editorial reels */
+    .community-feed { display:flex;flex-direction:column;gap:18px;max-height:min(82vh,900px);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:2px 8px 18px 2px;scrollbar-width:thin; }
+    .community-reel { position:relative;isolation:isolate;min-height:min(74vh,760px);scroll-snap-align:start;overflow:hidden;border:1px solid var(--sand);background:var(--cream);display:flex;align-items:flex-end; }
+    .community-reel-media { position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 75% 20%,rgba(165,94,70,.23),transparent 34%),linear-gradient(135deg,#e9e1d5,#f9f5ee 55%,#d8dfd5); }
+    .community-reel-media img { width:100%;height:100%;object-fit:cover; }
+    .community-reel.has-image::after { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.08) 36%,rgba(0,0,0,.76)); }
+    .community-reel-content { position:relative;z-index:1;max-width:min(780px,88%);padding:clamp(24px,5vw,54px); }
+    .community-reel-content h3 { font-size:clamp(34px,6vw,66px);line-height:1.02;margin:10px 0 16px; }
+    .community-reel-content p { max-width:62ch;white-space:pre-wrap;font-size:clamp(15px,1.5vw,18px);line-height:1.7; }
+    .community-reel.has-image .community-reel-content,.community-reel.has-image .community-reel-content .eyebrow,.community-reel.has-image .community-reel-content p,.community-reel.has-image .community-reel-content h3 { color:#fff; }
+    .community-reel-byline { font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted); }
+    .community-reel.has-image .community-reel-byline { color:rgba(255,255,255,.8); }
+    .community-owner-tools { position:absolute;top:18px;right:18px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end; }
+    .community-owner-tools button { padding:9px 12px;background:rgba(251,249,245,.94);border:1px solid var(--charcoal);font-size:10px;letter-spacing:.1em;text-transform:uppercase; }
+    .community-owner-tools button.delete { color:var(--burgundy);border-color:var(--burgundy); }
+    .community-reel.is-hidden { border:2px dashed var(--burgundy); }
+    .community-reel.is-hidden::before { content:"Hidden from public view";position:absolute;top:18px;left:18px;z-index:3;padding:7px 10px;background:var(--burgundy);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase; }
+    .community-submit { display:grid;gap:12px;max-width:760px;margin:24px 0 40px;padding:24px;background:var(--cream);border:1px solid var(--sand); }
+    .community-submit input,.community-submit textarea { width:100%;padding:12px 14px;border:1px solid var(--sand);background:#fff; }
+    .community-feed-heading { display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:26px 0 14px; }
+    /* Sell catalogue */
+    .sell-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px; }
+    .sell-card { border:1px solid var(--sand);background:#fff; }
+    .sell-card-image { aspect-ratio:4/3;overflow:hidden;background:var(--cream); }
+    .sell-card-image img { width:100%;height:100%;object-fit:cover; }
+    .sell-card-copy { padding:20px; }
+    .sell-card-copy h3 { font-size:27px;margin:7px 0 8px; }
+    .sell-card-copy p { color:var(--ink-soft);font-size:13px; }
+    .sell-card-price { font-family:var(--serif);font-size:25px;margin:12px 0; }
+    .sell-card-link { display:inline-block;margin-top:14px;padding:10px 16px;background:var(--charcoal);color:var(--ivory);font-size:10px;letter-spacing:.12em;text-transform:uppercase; }
+    .sell-studio-list { display:grid;gap:10px;margin-top:20px; }
+    .sell-studio-item { border-top:1px solid var(--sand);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap; }
+    .studio-footer-link { border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+    #studio-section { display:none; }
+    @media (max-width:760px) { .sell-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.community-reel{min-height:68vh;} }
+    @media (max-width:520px) { .sell-grid{grid-template-columns:1fr;}.community-reel{min-height:72vh;}.community-reel-content{max-width:100%;padding:24px;}.community-owner-tools{top:10px;right:10px;} }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--charcoal);
@@ -687,6 +725,7 @@
         <button class="nav-link" data-page="travel" onclick="navigate('travel')">Travel</button>
         <button class="nav-link" data-page="photography" onclick="navigate('photography')">Photography</button>
         <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+        <button class="nav-link" data-page="sell" onclick="navigate('sell')">Sell</button>
         <button class="nav-link" data-page="community" onclick="navigate('community')">Community</button>
       </div>
     </nav>
@@ -697,6 +736,30 @@
     <section id="page-home" class="page active">
       <div class="container">
         <div id="home-hero"></div>
+
+        <div class="newsletter-box">
+          <div>
+            <span class="eyebrow" style="color: var(--sand);">The Dispatch</span>
+            <h2>Essays, seasonal recipes, and notes from the world of food.</h2>
+            <p>Occasional mailings on food, craft, hospitality, and place—sent when there is something worth sharing.</p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form" onsubmit="subscribeNewsletter(event)">
+              <input type="email" id="newsletter-email" name="email" maxlength="254" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
+              <button type="submit" class="btn-light" id="newsletter-submit">Subscribe</button>
+              <div class="newsletter-honeypot" aria-hidden="true">
+                <label for="newsletter-company">Leave this field empty</label>
+                <input type="text" id="newsletter-company" name="company" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="newsletter-consent" for="newsletter-consent">
+                <input type="checkbox" id="newsletter-consent" required>
+                <span>I agree to receive occasional Table &amp; Terrain email updates. My address will be used only for this publication’s Dispatch.</span>
+              </label>
+            </form>
+            <div id="newsletter-msg" style="font-size: 12px; margin-top: 10px; color: var(--sand);" role="status" aria-live="polite"></div>
+            <p class="newsletter-note">Your address is stored privately and never displayed on the site. The private CSV backup includes a unique unsubscribe link for each address.</p>
+          </div>
+        </div>
 
         <div class="section-head">
           <div>
@@ -790,29 +853,7 @@
           <p id="test-kitchen-message" class="meta-line" role="status" aria-live="polite"></p>
         </section>
 
-        <div class="newsletter-box">
-          <div>
-            <span class="eyebrow" style="color: var(--sand);">The Dispatch</span>
-            <h2>Essays, seasonal recipes, and notes from the world of food.</h2>
-            <p>Occasional mailings on food, craft, hospitality, and place—sent when there is something worth sharing.</p>
-          </div>
-          <div>
-            <form class="newsletter-form" id="newsletter-form" onsubmit="subscribeNewsletter(event)">
-              <input type="email" id="newsletter-email" name="email" maxlength="254" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
-              <button type="submit" class="btn-light" id="newsletter-submit">Subscribe</button>
-              <div class="newsletter-honeypot" aria-hidden="true">
-                <label for="newsletter-company">Leave this field empty</label>
-                <input type="text" id="newsletter-company" name="company" tabindex="-1" autocomplete="off">
-              </div>
-              <label class="newsletter-consent" for="newsletter-consent">
-                <input type="checkbox" id="newsletter-consent" required>
-                <span>I agree to receive occasional Table &amp; Terrain email updates. My address will be used only for this publication’s Dispatch.</span>
-              </label>
-            </form>
-            <div id="newsletter-msg" style="font-size: 12px; margin-top: 10px; color: var(--sand);" role="status" aria-live="polite"></div>
-            <p class="newsletter-note">Your address is stored privately and never displayed on the site. The private CSV backup includes a unique unsubscribe link for each address.</p>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -951,14 +992,23 @@
       </div>
     </section>
 
+    <section id="page-sell" class="page"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">The Table &amp; Terrain Market</span><h2>Sell</h2></div><span class="meta-line">Objects, pantry goods, editions, and things worth sharing.</span></div>
+      <div id="sell-product-grid" class="sell-grid"><p class="meta-line">Loading current listings…</p></div>
+    </div></section>
+
     <section id="page-community" class="page"><div class="container">
-      <div class="section-head"><div><span class="eyebrow">Readers &amp; Contributors</span><h2>Community</h2></div><span class="meta-line">Share a question, recommendation, or food story.</span></div>
-      <form onsubmit="submitCommunityPost(event)" style="display:grid;gap:12px;max-width:760px;margin:24px 0;">
+      <div class="section-head"><div><span class="eyebrow">Readers &amp; Contributors</span><h2>Community</h2></div><span class="meta-line">A vertical stream of notes, finds, questions, and food stories.</span></div>
+      <form class="community-submit" onsubmit="submitCommunityPost(event)">
+        <span class="eyebrow forest">Add to the feed</span>
         <input id="community-name" maxlength="60" placeholder="Your name" required>
-        <input id="community-title" maxlength="120" placeholder="Post title" required>
-        <textarea id="community-body" maxlength="4000" rows="5" placeholder="What would you like to share?" required></textarea>
-        <div><button class="btn-dark" type="submit">Submit to Community</button> <span id="community-message" class="meta-line" role="status" aria-live="polite"></span></div>
-      </form><div id="community-posts"></div>
+        <input id="community-title" maxlength="120" placeholder="Give your post a headline" required>
+        <textarea id="community-body" maxlength="4000" rows="4" placeholder="What would you like to share?" required></textarea>
+        <input id="community-image" type="url" placeholder="Optional image URL (HTTPS)">
+        <div><button class="btn-dark" type="submit">Post to Community</button> <span id="community-message" class="meta-line" role="status" aria-live="polite"></span></div>
+      </form>
+      <div class="community-feed-heading"><h3 style="font-size:30px;">The Feed</h3><span class="meta-line">Scroll vertically to move through posts.</span></div>
+      <div id="community-posts" class="community-feed" aria-live="polite"></div>
     </div></section>
 
     <!-- INDIVIDUAL DETAIL VIEW (Article / Recipe / Restaurant / Profile / Travel) -->
@@ -990,7 +1040,7 @@
             <a href="#travel" onclick="event.preventDefault();navigate('travel')">Travel</a>
             <a href="#photography" onclick="event.preventDefault();navigate('photography')">Photography</a>
             <a href="#about" onclick="event.preventDefault();navigate('about')">About</a>
-            <a href="#studio-section" onclick="event.preventDefault();openStudio()">Studio</a>
+            <a href="#sell" onclick="event.preventDefault();navigate('sell')">Sell</a>
           </div>
         </div>
         <div>
@@ -1001,26 +1051,27 @@
       <div class="footer-bottom">
         <span id="footer-copy">© 2026 Table &amp; Terrain. Independent food &amp; culture publishing.</span>
         <span>Built for independent publishing.</span>
+        <button type="button" class="studio-footer-link" onclick="openStudio()">Publication Studio</button>
       </div>
     </div>
   </footer>
 
   <!-- PRIVATE STUDIO — intentionally placed after the public site footer -->
-  <section id="studio-section" aria-labelledby="studio-title">
+  <section id="studio-section" aria-labelledby="studio-title" style="display:none;">
     <div class="container">
     <div class="studio-panel">
       <div class="studio-header">
         <div>
           <div class="studio-kicker eyebrow">Private workspace · Owner access only</div>
           <h2 id="studio-title" style="font-size: 36px;">Publication Studio</h2>
-          <p class="meta-line" style="margin-top:8px;">Sign in to manage stories, recipes, photography, and publication settings.</p>
+          <p class="meta-line" style="margin-top:8px;">A private workspace for managing the publication.</p>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
           <button class="btn-outline" onclick="exportData()" id="studio-export" style="display:none;">Export JSON</button>
         </div>
       </div>
 
-      <div id="studio-login" style="display:block;max-width:460px;margin:30px auto;padding:30px;border:1px solid var(--sand);">
+      <div id="studio-login" style="display:none;max-width:460px;margin:30px auto;padding:30px;border:1px solid var(--sand);">
         <span class="eyebrow muted">Secure sign in</span>
         <h3 style="font-size:30px;margin:8px 0;">Welcome back</h3>
         <p class="meta-line" style="margin-bottom:18px;">Use the email address and password for your authorized Supabase owner account.</p>
@@ -1059,6 +1110,33 @@
         <p class="meta-line" id="newsletter-admin-message" role="status" aria-live="polite">Sign in to view the private subscriber list.</p>
         <div id="newsletter-subscribers-list"></div>
         <p class="meta-line" style="margin-top:12px;">The CSV includes the opt-in date and each subscriber’s personal unsubscribe URL. Keep exported copies private.</p>
+      </section>
+
+
+      <!-- Owner product listings -->
+      <section class="newsletter-admin" aria-labelledby="sell-studio-title">
+        <span class="eyebrow forest">The Market</span>
+        <h3 id="sell-studio-title" style="font-size:30px;margin:5px 0;">Product listings</h3>
+        <p class="meta-line" style="margin-bottom:18px;">Create a product listing, set its price, and link to your checkout page. Drafts stay private.</p>
+        <form id="sell-product-form" onsubmit="saveProduct(event)" style="display:grid;gap:12px;">
+          <input type="hidden" id="sell-product-id">
+          <div class="studio-2col">
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-title">Product name</label><input id="sell-product-title" maxlength="120" required></div>
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-price">Price (display text)</label><input id="sell-product-price" maxlength="80" placeholder="$24.00" required></div>
+          </div>
+          <div class="studio-2col">
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-category">Category</label><input id="sell-product-category" maxlength="60" value="Goods" required></div>
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-status">Visibility</label><select id="sell-product-status"><option value="draft">Draft — private</option><option value="published">Published — visible in Sell</option></select></div>
+          </div>
+          <div class="studio-form-row" style="margin:0;"><label for="sell-product-description">Description</label><textarea id="sell-product-description" maxlength="4000" rows="4" required></textarea></div>
+          <div class="studio-2col">
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-image">Image URL (HTTPS)</label><input id="sell-product-image" type="url" placeholder="https://..."></div>
+            <div class="studio-form-row" style="margin:0;"><label for="sell-product-url">Purchase / checkout URL (HTTPS)</label><input id="sell-product-url" type="url" placeholder="https://..."></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn-dark" id="sell-product-save">Save Product</button><button type="button" class="btn-outline" onclick="newProduct()">Clear Form</button></div>
+          <p id="sell-admin-message" class="meta-line" role="status" aria-live="polite"></p>
+        </form>
+        <div id="sell-studio-list" class="sell-studio-list"></div>
       </section>
 
       <!-- Brand Settings -->
@@ -1339,18 +1417,20 @@
         return `<div class="photo-item" onclick="openLightbox('${escapeHtml(src)}','${escapeHtml(entry.title)} — ${escapeHtml(entry.credit || '')}')">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}" loading="lazy">` : ''}<div class="photo-caption"><span>${escapeHtml(entry.title)}</span><span>${escapeHtml(entry.credit || '')}</span></div></div>`;
       }).join('') : emptyState('The visual archive is being assembled.','Original photography will appear here.');
     }
-    function applyStudioAccess(user) {
+    function applyStudioAccess(user, showLogin = false) {
       const owner = user?.id === OWNER_USER_ID;
+      const section = document.getElementById('studio-section');
       const login = document.getElementById('studio-login');
       const manager = document.getElementById('studio-management');
       const exportButton = document.getElementById('studio-export');
-      if (login) login.style.display = owner ? 'none' : 'block';
+      if (section) section.style.display = owner || showLogin ? 'block' : 'none';
+      if (login) login.style.display = owner || !showLogin ? 'none' : 'block';
       if (manager) manager.style.display = owner ? 'block' : 'none';
       if (exportButton) exportButton.style.display = owner ? 'inline-block' : 'none';
       return owner;
     }
 
-    async function refreshAuth() {
+    async function refreshAuth(showLogin = false) {
       try {
         // Read the locally stored session; don't require a network request just to display Studio.
         const { data, error } = await supabaseClient.auth.getSession();
@@ -1360,7 +1440,7 @@
         currentUser = null;
         console.warn('Studio session check:', error);
       }
-      return applyStudioAccess(currentUser);
+      return applyStudioAccess(currentUser, showLogin);
     }
 
     async function signInOwner(event) {
@@ -1384,6 +1464,7 @@
         await refreshAuth();
         await loadEditorialPosts();
         await loadNewsletterSubscribers();
+        await loadStudioProducts();
         renderStudioList();
         newEntry();
         msg.textContent = '';
@@ -1460,26 +1541,142 @@
       if (image && /^https?:\/\//i.test(image)) { put('meta[property="og:image"]',image); put('meta[name="twitter:image"]',image); }
     }
 
+
+    let studioProducts=[];
+    function safeHttpsUrl(value){const url=String(value||'').trim();return /^https:\/\//i.test(url)?url:'';}
+
+    async function loadSellProducts(){
+      const host=document.getElementById('sell-product-grid');if(!host)return;
+      host.innerHTML='<p class="meta-line">Loading current listings…</p>';
+      const {data,error}=await supabaseClient.from('market_products')
+        .select('id,title,description,price_text,category,image_url,product_url,created_at')
+        .eq('status','published').order('created_at',{ascending:false});
+      if(error){host.innerHTML='<p class="meta-line">The market is temporarily unavailable. Please try again later.</p>';console.warn('Market listings unavailable:',error);return;}
+      const rows=data||[];
+      host.innerHTML=rows.map(item=>{
+        const image=safeHttpsUrl(item.image_url),url=safeHttpsUrl(item.product_url);
+        return '<article class="sell-card"><div class="sell-card-image">'+(image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(item.title)+'">':'<div class="image-placeholder">TABLE &amp; TERRAIN</div>')+'</div>'+
+          '<div class="sell-card-copy"><span class="eyebrow muted">'+escapeHtml(item.category)+'</span><h3>'+escapeHtml(item.title)+'</h3>'+
+          '<p>'+escapeHtml(item.description)+'</p><div class="sell-card-price">'+escapeHtml(item.price_text)+'</div>'+
+          (url?'<a class="sell-card-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Shop / View Details</a>':'')+
+          '</div></article>';
+      }).join('')||'<div class="empty-state" style="grid-column:1/-1;"><strong>New things are coming.</strong>Products and editions will appear here as they are added to the market.</div>';
+    }
+
+    async function loadStudioProducts(){
+      if(!(await refreshAuth()))return false;
+      const {data,error}=await supabaseClient.from('market_products')
+        .select('id,title,description,price_text,category,image_url,product_url,status,created_at')
+        .order('created_at',{ascending:false});
+      const message=document.getElementById('sell-admin-message');
+      if(error){if(message)message.textContent='Product listings could not be loaded.';console.error('Studio products load failed:',error);return false;}
+      studioProducts=data||[];renderStudioProducts();return true;
+    }
+
+    function renderStudioProducts(){
+      const host=document.getElementById('sell-studio-list');if(!host)return;
+      if(!studioProducts.length){host.innerHTML='<p class="meta-line">No products yet. Create your first listing above.</p>';return;}
+      host.innerHTML=studioProducts.map(item=>'<div class="sell-studio-item"><div><strong>'+escapeHtml(item.title)+'</strong><div class="meta-line">'+escapeHtml(item.price_text)+' · '+escapeHtml(item.status)+' · '+escapeHtml(item.category)+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-outline" onclick="editProduct(\\''+item.id+'\\')">Edit</button><button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteProduct(\\''+item.id+'\\')">Delete</button></div></div>').join('');
+    }
+
+    function newProduct(){
+      const form=document.getElementById('sell-product-form');if(!form)return;
+      form.reset();document.getElementById('sell-product-id').value='';
+      document.getElementById('sell-product-category').value='Goods';
+      document.getElementById('sell-product-status').value='draft';
+      document.getElementById('sell-admin-message').textContent='';
+    }
+
+    function editProduct(id){
+      const item=studioProducts.find(row=>row.id===id);if(!item)return;
+      document.getElementById('sell-product-id').value=item.id;
+      document.getElementById('sell-product-title').value=item.title;
+      document.getElementById('sell-product-price').value=item.price_text;
+      document.getElementById('sell-product-category').value=item.category;
+      document.getElementById('sell-product-status').value=item.status;
+      document.getElementById('sell-product-description').value=item.description;
+      document.getElementById('sell-product-image').value=item.image_url||'';
+      document.getElementById('sell-product-url').value=item.product_url||'';
+      document.getElementById('sell-admin-message').textContent='Editing '+item.title+'.';
+      document.getElementById('sell-product-form').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    async function saveProduct(event){
+      event.preventDefault();
+      if(!(await refreshAuth())||currentUser?.id!==OWNER_USER_ID)return;
+      const msg=document.getElementById('sell-admin-message'),button=document.getElementById('sell-product-save');
+      const image=document.getElementById('sell-product-image').value.trim();
+      const url=document.getElementById('sell-product-url').value.trim();
+      const id=document.getElementById('sell-product-id').value||crypto.randomUUID();
+      const product={id,title:document.getElementById('sell-product-title').value.trim(),description:document.getElementById('sell-product-description').value.trim(),
+        price_text:document.getElementById('sell-product-price').value.trim(),category:document.getElementById('sell-product-category').value.trim()||'Goods',
+        image_url:image||null,product_url:url||null,status:document.getElementById('sell-product-status').value,created_by:currentUser.id};
+      if(!product.title||!product.description||!product.price_text){msg.textContent='Add a product name, description, and price.';return;}
+      if((image&&!safeHttpsUrl(image))||(url&&!safeHttpsUrl(url))){msg.textContent='Image and checkout links must use HTTPS.';return;}
+      button.disabled=true;msg.textContent='Saving product…';
+      try{
+        const {error}=await supabaseClient.from('market_products').upsert(product);if(error)throw error;
+        msg.textContent='Product saved.';newProduct();await loadStudioProducts();await loadSellProducts();
+      }catch(error){console.error('Product save failed:',error);msg.textContent='The product could not be saved. '+(error?.message||'Please try again.');}
+      finally{button.disabled=false;}
+    }
+
+    async function deleteProduct(id){
+      if(!(await refreshAuth())||currentUser?.id!==OWNER_USER_ID)return;
+      const item=studioProducts.find(row=>row.id===id);if(!item||!window.confirm('Delete "'+item.title+'" from the market?'))return;
+      const {error}=await supabaseClient.from('market_products').delete().eq('id',id);
+      if(error){console.error('Product delete failed:',error);alert('This product could not be deleted.');return;}
+      newProduct();await loadStudioProducts();await loadSellProducts();
+    }
+
     async function renderCommunityPosts() {
       const host=document.getElementById('community-posts');
       if(!host) return;
-      const {data,error}=await supabaseClient.from('community_posts').select('display_name,title,body,created_at').order('created_at',{ascending:false});
+      const {data,error}=await supabaseClient.from('community_posts')
+        .select('id,display_name,title,body,image_url,is_hidden,created_at')
+        .order('created_at',{ascending:false});
       if(error){host.textContent='Community is temporarily unavailable. Please try again.';return;}
-      host.innerHTML=(data||[]).map(x=>'<article style="border-top:1px solid var(--sand);padding:18px 0;"><span class="eyebrow muted">'+escapeHtml(x.display_name)+' · '+new Date(x.created_at).toLocaleDateString()+'</span><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(x.body).replace(/\n/g,'<br>')+'</p></article>').join('')||'<p class="meta-line">Be the first to post.</p>';
+      const owner=currentUser?.id===OWNER_USER_ID;
+      host.innerHTML=(data||[]).map(post=>{
+        const image=safeImageSource(post.image_url);
+        const safeId=String(post.id).replace(/[^a-f0-9-]/gi,'');
+        const tools=owner?'<div class="community-owner-tools"><button type="button" onclick="moderateCommunityPost(\''+safeId+'\','+(!post.is_hidden)+')">'+(post.is_hidden?'Restore':'Hide')+'</button><button type="button" class="delete" onclick="deleteCommunityPost(\''+safeId+'\')">Delete</button></div>':'';
+        return '<article class="community-reel'+(image?' has-image':'')+(post.is_hidden?' is-hidden':'')+'">'+
+          '<div class="community-reel-media">'+(image?'<img src="'+escapeHtml(image)+'" alt="">':'')+'</div>'+tools+
+          '<div class="community-reel-content"><div class="community-reel-byline">'+escapeHtml(post.display_name)+' · '+new Date(post.created_at).toLocaleDateString()+'</div>'+
+          '<h3>'+escapeHtml(post.title)+'</h3><p>'+escapeHtml(post.body)+'</p></div></article>';
+      }).join('')||'<div class="empty-state"><strong>Be the first to post.</strong>The Community feed is ready for reader questions, recommendations, and food stories.</div>';
     }
 
     async function submitCommunityPost(event){
       event.preventDefault();
       const msg=document.getElementById('community-message'),button=event.currentTarget.querySelector('button[type="submit"]');
-      const values={display_name:document.getElementById('community-name').value.trim(),title:document.getElementById('community-title').value.trim(),body:document.getElementById('community-body').value.trim()};
-      if(!values.display_name||!values.title||!values.body){msg.textContent='Please complete all three fields.';return;}
+      const imageUrl=document.getElementById('community-image').value.trim();
+      const values={display_name:document.getElementById('community-name').value.trim(),title:document.getElementById('community-title').value.trim(),body:document.getElementById('community-body').value.trim(),image_url:imageUrl||null};
+      if(!values.display_name||!values.title||!values.body){msg.textContent='Please complete your name, headline, and post.';return;}
       if(values.body.length>4000){msg.textContent='Please keep your post under 4,000 characters.';return;}
+      if(imageUrl&&!/^https:\/\//i.test(imageUrl)){msg.textContent='Image links must use HTTPS.';return;}
       button.disabled=true;msg.textContent='Submitting…';
       try{
         const {error}=await supabaseClient.from('community_posts').insert(values);if(error)throw error;
-        event.currentTarget.reset();msg.textContent='Thanks — your contribution has been received.';await renderCommunityPosts();
+        event.currentTarget.reset();msg.textContent='Thanks — your post is in the feed.';await renderCommunityPosts();
       }catch(error){console.error('Community submission failed:',error);msg.textContent='Your post could not be submitted just now. Please try again.';}
       finally{button.disabled=false;}
+    }
+
+    async function moderateCommunityPost(id,hide){
+      if(!(await refreshAuth())||currentUser?.id!==OWNER_USER_ID)return;
+      const {error}=await supabaseClient.from('community_posts').update({is_hidden:!!hide}).eq('id',id);
+      if(error){console.error('Community moderation failed:',error);alert('This post could not be updated. Please try again.');return;}
+      await renderCommunityPosts();
+    }
+
+    async function deleteCommunityPost(id){
+      if(!(await refreshAuth())||currentUser?.id!==OWNER_USER_ID)return;
+      if(!window.confirm('Permanently delete this Community post?'))return;
+      const {error}=await supabaseClient.from('community_posts').delete().eq('id',id);
+      if(error){console.error('Community delete failed:',error);alert('This post could not be deleted. Please try again.');return;}
+      await renderCommunityPosts();
     }
     async function loadComments(postId){
       const host=document.getElementById('article-comments');if(!host)return;
@@ -1574,9 +1771,9 @@
       window.scrollTo({top:0,behavior:'smooth'});if(name==='home')updatePageMetadata();
     }
     function navigate(page,updateRoute=true){
-      const valid=['home','journal','recipes','restaurants','people','travel','photography','about','community','detail'];
+      const valid=['home','journal','recipes','restaurants','people','travel','photography','about','sell','community','detail'];
       if(!valid.includes(page))page='home';
-      if(page==='home')renderHome();if(page==='journal')renderJournal();if(page==='recipes')renderRecipes();if(page==='restaurants')renderRestaurants();if(page==='people')renderPeople();if(page==='travel')renderTravel();if(page==='photography')renderPhotography();if(page==='community')renderCommunityPosts();
+      if(page==='home')renderHome();if(page==='journal')renderJournal();if(page==='recipes')renderRecipes();if(page==='restaurants')renderRestaurants();if(page==='people')renderPeople();if(page==='travel')renderTravel();if(page==='photography')renderPhotography();if(page==='sell')loadSellProducts();if(page==='community')renderCommunityPosts();
       showPage(page);
       if(updateRoute){const h='#'+page;if(location.hash!==h)history.pushState({},'',h);}
     }
@@ -1588,7 +1785,7 @@
         return;
       }
       const page=route.split(/[?&]/)[0];
-      navigate(['home','journal','recipes','restaurants','people','travel','photography','about','community'].includes(page)?page:'home',false);
+      navigate(['home','journal','recipes','restaurants','people','travel','photography','about','sell','community'].includes(page)?page:'home',false);
     }
     function openLightbox(src, cap) {
       document.getElementById('lightbox-img').src = src;
@@ -1694,11 +1891,17 @@
 
     /* CMS STUDIO */
     async function openStudio(editId) {
-      document.getElementById('studio-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const owner = await refreshAuth();
-      if (!owner) return;
+      const owner = await refreshAuth(true);
+      const section = document.getElementById('studio-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!owner) {
+        const msg = document.getElementById('auth-message');
+        if (msg) msg.textContent = 'This workspace is reserved for the publication owner. Sign in here only when you are using the owner account.';
+        return;
+      }
       await loadEditorialPosts();
       await loadNewsletterSubscribers();
+      await loadStudioProducts();
       renderStudioList();
       if (editId) loadEntryIntoForm(editId);
       else newEntry();
@@ -2110,6 +2313,7 @@
         newsletterSubscribers = [];
         renderNewsletterSubscribers();
       }
+      if (document.getElementById('page-community')?.classList.contains('active')) renderCommunityPosts().catch(console.error);
     });
     window.addEventListener('hashchange', routeFromLocation);
     window.addEventListener('popstate', routeFromLocation);
