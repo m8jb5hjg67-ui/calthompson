@@ -1286,6 +1286,7 @@
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, storageKey: 'table-terrain-owner-session' }
     });
     let currentUser = null;
+    let studioIsOpen = false;
     let newsletterSubscribers = [];
     let pendingNewsletterUnsubscribeToken = null;
 
@@ -1423,8 +1424,8 @@
       const login = document.getElementById('studio-login');
       const manager = document.getElementById('studio-management');
       const exportButton = document.getElementById('studio-export');
-      if (section) section.style.display = owner || showLogin ? 'block' : 'none';
-      if (login) login.style.display = owner || !showLogin ? 'none' : 'block';
+      if (section) section.style.display = studioIsOpen ? 'block' : 'none';
+      if (login) login.style.display = owner || !studioIsOpen ? 'none' : 'block';
       if (manager) manager.style.display = owner ? 'block' : 'none';
       if (exportButton) exportButton.style.display = owner ? 'inline-block' : 'none';
       return owner;
@@ -1898,6 +1899,7 @@
 
     /* CMS STUDIO */
     async function openStudio(editId) {
+      studioIsOpen = true;
       const owner = await refreshAuth(true);
       const section = document.getElementById('studio-section');
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1915,6 +1917,8 @@
     }
 
     function closeStudio() {
+      studioIsOpen = false;
+      applyStudioAccess(currentUser);
       document.querySelector('footer').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
