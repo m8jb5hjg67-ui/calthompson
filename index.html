@@ -312,7 +312,7 @@
     .newsletter-box h2 { font-size: clamp(30px, 3.2vw, 44px); margin: 10px 0 12px; }
     .newsletter-box p { color: rgba(251, 249, 245, 0.8); max-width: 46ch; }
     .newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-    .newsletter-form input {
+    .newsletter-form input[type="email"] {
       flex: 1;
       min-width: 210px;
       padding: 13px 16px;
@@ -321,6 +321,38 @@
       color: var(--ivory);
     }
     .newsletter-form input::placeholder { color: rgba(251, 249, 245, 0.6); }
+    .newsletter-consent {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
+      color: rgba(251, 249, 245, 0.82); font-size: 12px; line-height: 1.55;
+    }
+    .newsletter-consent input {
+      flex: 0 0 auto; width: 14px; min-width: 14px; padding: 0; margin-top: 3px;
+      accent-color: var(--ivory);
+    }
+    .newsletter-note { color: rgba(251, 249, 245, 0.68); font-size: 11px; margin-top: 10px; }
+    .newsletter-honeypot {
+      position: absolute !important; left: -10000px !important; width: 1px !important;
+      height: 1px !important; overflow: hidden !important;
+    }
+    .newsletter-admin {
+      border: 1px solid var(--sand); background: #fff; padding: 22px; margin: 0 0 28px;
+    }
+    .newsletter-admin-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      flex-wrap: wrap; border-top: 1px solid var(--sand); padding: 12px 0;
+    }
+    .newsletter-unsubscribe-backdrop {
+      position: fixed; inset: 0; z-index: 200; display: flex; align-items: center;
+      justify-content: center; padding: 24px; background: rgba(28,27,25,.72);
+    }
+    .newsletter-unsubscribe-backdrop[hidden] { display: none; }
+    .newsletter-unsubscribe-card {
+      width: min(100%, 520px); background: var(--ivory); border: 1px solid var(--charcoal);
+      padding: 32px; box-shadow: 0 24px 80px rgba(0,0,0,.24);
+    }
+    .newsletter-unsubscribe-card h2 { font-size: 36px; margin: 10px 0; }
+    .newsletter-unsubscribe-card p { color: var(--ink-soft); margin-bottom: 18px; }
+    .btn-light:disabled, .btn-dark:disabled { opacity: .55; cursor: wait; }
     .btn-light {
       padding: 13px 24px;
       background: var(--ivory);
@@ -662,16 +694,25 @@
 
         <div class="newsletter-box">
           <div>
-            <span class="eyebrow" style="color: var(--sand);">The Weekly Dispatch</span>
-            <h2>Essays, seasonal recipes, and quiet restaurant notes.</h2>
-            <p>Sent every Sunday morning. No clutter, no algorithms—just thoughtful writing on food, craft, and place.</p>
+            <span class="eyebrow" style="color: var(--sand);">The Dispatch</span>
+            <h2>Essays, seasonal recipes, and notes from the world of food.</h2>
+            <p>Occasional mailings on food, craft, hospitality, and place—sent when there is something worth sharing.</p>
           </div>
           <div>
-            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-              <input type="email" id="newsletter-email" placeholder="Your email address" required>
-              <button type="submit" class="btn-light">Subscribe</button>
+            <form class="newsletter-form" id="newsletter-form" onsubmit="subscribeNewsletter(event)">
+              <input type="email" id="newsletter-email" name="email" maxlength="254" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
+              <button type="submit" class="btn-light" id="newsletter-submit">Subscribe</button>
+              <div class="newsletter-honeypot" aria-hidden="true">
+                <label for="newsletter-company">Leave this field empty</label>
+                <input type="text" id="newsletter-company" name="company" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="newsletter-consent" for="newsletter-consent">
+                <input type="checkbox" id="newsletter-consent" required>
+                <span>I agree to receive occasional Table &amp; Terrain email updates. My address will be used only for this publication’s Dispatch.</span>
+              </label>
             </form>
-            <div id="newsletter-msg" style="font-size: 12px; margin-top: 10px; color: var(--sand);"></div>
+            <div id="newsletter-msg" style="font-size: 12px; margin-top: 10px; color: var(--sand);" role="status" aria-live="polite"></div>
+            <p class="newsletter-note">Your address is stored privately and never displayed on the site. The private CSV backup includes a unique unsubscribe link for each address.</p>
           </div>
         </div>
       </div>
@@ -899,6 +940,29 @@
         </form>
       </div>
       <div id="studio-management" style="display:none"><div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:18px;"><span class="eyebrow forest" style="align-self:center;">Authenticated owner</span><button class="btn-outline" onclick="signOutOwner()">Sign Out</button></div>
+      <!-- Private newsletter subscriber manager -->
+      <section class="newsletter-admin" aria-labelledby="newsletter-admin-title">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow forest">Private audience list</span>
+            <h3 id="newsletter-admin-title" style="font-size:30px;margin:5px 0;">The Dispatch subscribers</h3>
+            <p class="meta-line">Addresses are stored in Supabase and visible only to the owner account.</p>
+          </div>
+          <div style="text-align:right;">
+            <div id="newsletter-subscriber-count" class="serif" style="font-size:34px;">—</div>
+            <div class="eyebrow muted">Saved addresses</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px;">
+          <input id="newsletter-subscriber-search" type="search" placeholder="Search email addresses" oninput="renderNewsletterSubscribers()" style="flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--sand);">
+          <button type="button" class="btn-outline" onclick="loadNewsletterSubscribers()">Refresh list</button>
+          <button type="button" class="btn-dark" onclick="exportNewsletterSubscribers()">Download CSV backup</button>
+        </div>
+        <p class="meta-line" id="newsletter-admin-message" role="status" aria-live="polite">Sign in to view the private subscriber list.</p>
+        <div id="newsletter-subscribers-list"></div>
+        <p class="meta-line" style="margin-top:12px;">The CSV includes the opt-in date and each subscriber’s personal unsubscribe URL. Keep exported copies private.</p>
+      </section>
+
       <!-- Brand Settings -->
       <div style="background: var(--cream); padding: 18px; margin-bottom: 24px; border: 1px solid var(--sand);">
         <div class="studio-2col">
@@ -996,6 +1060,20 @@
     </div>
   </section>
 
+  <!-- A reader must confirm; link scanners do not unsubscribe people by simply opening a URL. -->
+  <div id="newsletter-unsubscribe-panel" class="newsletter-unsubscribe-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsletter-unsubscribe-title" hidden>
+    <div class="newsletter-unsubscribe-card">
+      <span class="eyebrow muted">The Dispatch</span>
+      <h2 id="newsletter-unsubscribe-title">Manage your subscription</h2>
+      <p>Confirm below to remove this email address from the Table &amp; Terrain Dispatch. The link is personal to this subscription.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-dark" id="newsletter-unsubscribe-confirm" onclick="confirmNewsletterUnsubscribe()">Confirm unsubscribe</button>
+        <button type="button" class="btn-outline" onclick="closeNewsletterUnsubscribe()">Keep me subscribed</button>
+      </div>
+      <p id="newsletter-unsubscribe-message" role="status" aria-live="polite" style="margin-top:16px;margin-bottom:0;"></p>
+    </div>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightbox-img" src="" alt="">
@@ -1010,6 +1088,8 @@
     const OWNER_USER_ID = '8b55038d-af8e-4019-b69b-67043c1bd6c3';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let currentUser = null;
+    let newsletterSubscribers = [];
+    let pendingNewsletterUnsubscribeToken = null;
 
     const DEFAULT_SETTINGS = {
       name: 'TABLE & TERRAIN',
@@ -1464,6 +1544,7 @@
         currentUser = data.user;
         await refreshAuth();
         await loadEditorialPosts();
+        await loadNewsletterSubscribers();
         renderStudioList();
         newEntry();
         msg.textContent = '';
@@ -1674,11 +1755,100 @@
       document.getElementById('lightbox').classList.add('open');
     }
 
-    function subscribeNewsletter(e) {
-      e.preventDefault();
-      document.getElementById('newsletter-msg').textContent =
-        'Newsletter sign-ups are not enabled yet. Please check back for the first edition.';
-      e.target.reset();
+    async function subscribeNewsletter(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const emailInput = document.getElementById('newsletter-email');
+      const message = document.getElementById('newsletter-msg');
+      const button = document.getElementById('newsletter-submit');
+      const honeypot = document.getElementById('newsletter-company');
+      const email = emailInput.value.trim().toLowerCase();
+
+      if (honeypot?.value) {
+        form.reset();
+        message.textContent = 'Thanks for your interest in The Dispatch.';
+        return;
+      }
+      if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        message.textContent = 'Please enter a valid email address.';
+        emailInput.focus();
+        return;
+      }
+      if (!document.getElementById('newsletter-consent').checked) {
+        message.textContent = 'Please confirm that you agree to receive occasional email updates.';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Saving…';
+      message.textContent = 'Adding your address securely…';
+      try {
+        const { error } = await supabaseClient
+          .from('newsletter_subscribers')
+          .insert({ email });
+
+        if (error?.code === '23505') {
+          message.textContent = 'That address is already on The Dispatch list. Thank you!';
+          form.reset();
+          return;
+        }
+        if (error) throw error;
+
+        message.textContent = 'You’re on the list. Thanks for joining The Dispatch.';
+        form.reset();
+      } catch (error) {
+        console.error('Newsletter signup failed:', error);
+        message.textContent = 'We could not save your signup just now. Please try again in a moment.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Subscribe';
+      }
+    }
+
+    function handleNewsletterUnsubscribeRoute() {
+      const token = new URLSearchParams(window.location.search).get('unsubscribe');
+      if (!token) return;
+      const panel = document.getElementById('newsletter-unsubscribe-panel');
+      const message = document.getElementById('newsletter-unsubscribe-message');
+      const button = document.getElementById('newsletter-unsubscribe-confirm');
+      panel.hidden = false;
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)) {
+        message.textContent = 'This unsubscribe link is not valid. Please use the complete personal link from your email.';
+        button.disabled = true;
+        return;
+      }
+      pendingNewsletterUnsubscribeToken = token;
+    }
+
+    async function confirmNewsletterUnsubscribe() {
+      const message = document.getElementById('newsletter-unsubscribe-message');
+      const button = document.getElementById('newsletter-unsubscribe-confirm');
+      if (!pendingNewsletterUnsubscribeToken) return;
+      button.disabled = true;
+      button.textContent = 'Removing…';
+      try {
+        const { error } = await supabaseClient.rpc('unsubscribe_newsletter', {
+          subscriber_token: pendingNewsletterUnsubscribeToken
+        });
+        if (error) throw error;
+        message.textContent = 'You’re unsubscribed. Your address has been removed from The Dispatch list.';
+        pendingNewsletterUnsubscribeToken = null;
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+        button.textContent = 'Unsubscribed';
+      } catch (error) {
+        console.error('Newsletter unsubscribe failed:', error);
+        message.textContent = 'We could not complete the unsubscribe request. Please try again.';
+        button.disabled = false;
+        button.textContent = 'Confirm unsubscribe';
+      }
+    }
+
+    function closeNewsletterUnsubscribe() {
+      document.getElementById('newsletter-unsubscribe-panel').hidden = true;
+      pendingNewsletterUnsubscribeToken = null;
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
     }
 
     /* CMS STUDIO */
@@ -1687,6 +1857,7 @@
       const owner = await refreshAuth();
       if (!owner) return;
       await loadEditorialPosts();
+      await loadNewsletterSubscribers();
       renderStudioList();
       if (editId) loadEntryIntoForm(editId);
       else newEntry();
@@ -1808,6 +1979,112 @@
       navigate('home');
     }
 
+    async function loadNewsletterSubscribers() {
+      const status = document.getElementById('newsletter-admin-message');
+      if (!(await refreshAuth())) {
+        newsletterSubscribers = [];
+        renderNewsletterSubscribers();
+        if (status) status.textContent = 'Sign in with the owner account to view this private list.';
+        return false;
+      }
+      if (status) status.textContent = 'Loading subscriber records…';
+      const allRows = [];
+      const pageSize = 500;
+      try {
+        for (let start = 0; ; start += pageSize) {
+          const { data, error } = await supabaseClient
+            .from('newsletter_subscribers')
+            .select('id,email,consent_at,created_at,unsubscribe_token')
+            .order('created_at', { ascending: false })
+            .range(start, start + pageSize - 1);
+          if (error) throw error;
+          allRows.push(...(data || []));
+          if (!data || data.length < pageSize) break;
+        }
+        newsletterSubscribers = allRows;
+        renderNewsletterSubscribers();
+        if (status) status.textContent = 'Subscriber list synced from Supabase.';
+        return true;
+      } catch (error) {
+        console.error('Could not load newsletter subscribers:', error);
+        if (status) status.textContent = 'The private subscriber list could not be loaded. Please refresh and try again.';
+        return false;
+      }
+    }
+
+    function renderNewsletterSubscribers() {
+      const host = document.getElementById('newsletter-subscribers-list');
+      const count = document.getElementById('newsletter-subscriber-count');
+      if (!host || !count) return;
+      count.textContent = String(newsletterSubscribers.length);
+      const query = (document.getElementById('newsletter-subscriber-search')?.value || '').trim().toLowerCase();
+      const rows = newsletterSubscribers.filter(row => row.email.toLowerCase().includes(query));
+      if (!rows.length) {
+        host.innerHTML = '<p class="meta-line" style="padding:16px 0;">' +
+          (newsletterSubscribers.length ? 'No addresses match that search.' : 'No one has joined The Dispatch yet.') +
+          '</p>';
+        return;
+      }
+      host.innerHTML = rows.map(row => `
+        <div class="newsletter-admin-row">
+          <div style="min-width:0;">
+            <strong style="overflow-wrap:anywhere;">${escapeHtml(row.email)}</strong>
+            <div class="meta-line">Opted in ${new Date(row.consent_at).toLocaleString()}</div>
+          </div>
+          <button type="button" class="btn-outline" onclick="removeNewsletterSubscriber('${row.id}')">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    async function removeNewsletterSubscriber(id) {
+      if (!(await refreshAuth())) return;
+      const row = newsletterSubscribers.find(item => item.id === id);
+      if (!row || !window.confirm('Permanently remove ' + row.email + ' from The Dispatch list?')) return;
+      const { error } = await supabaseClient
+        .from('newsletter_subscribers')
+        .delete()
+        .eq('id', id);
+      if (error) {
+        document.getElementById('newsletter-admin-message').textContent = 'The address could not be removed. Please try again.';
+        console.error('Could not remove newsletter subscriber:', error);
+        return;
+      }
+      await loadNewsletterSubscribers();
+    }
+
+    async function exportNewsletterSubscribers() {
+      if (!(await refreshAuth())) return;
+      const loaded = await loadNewsletterSubscribers();
+      if (!loaded) return;
+      if (!newsletterSubscribers.length) {
+        document.getElementById('newsletter-admin-message').textContent = 'There are no addresses to back up yet.';
+        return;
+      }
+      const csvCell = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+      const baseUrl = window.location.origin + window.location.pathname;
+      const rows = [
+        ['email', 'consent_at', 'created_at', 'unsubscribe_url'],
+        ...newsletterSubscribers.map(row => [
+          row.email,
+          row.consent_at,
+          row.created_at,
+          baseUrl + '?unsubscribe=' + encodeURIComponent(row.unsubscribe_token)
+        ])
+      ];
+      const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = 'table-and-terrain-dispatch-subscribers-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(objectUrl);
+      document.getElementById('newsletter-admin-message').textContent =
+        'CSV backup created. Keep this file private; it contains email addresses and personal unsubscribe links.';
+    }
+
     function exportData() {
       const blob = new Blob([JSON.stringify({ settings, entries }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1819,15 +2096,28 @@
 
     applyBrand();
     renderHome();
-    refreshAuth().then(owner => { if (owner) loadEditorialPosts().catch(console.error); });
+    refreshAuth().then(owner => {
+      if (owner) {
+        loadEditorialPosts().catch(console.error);
+        loadNewsletterSubscribers().catch(console.error);
+      }
+    });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
       const owner = applyStudioAccess(currentUser);
       // Defer database work until the auth callback has returned.
-      if (owner) Promise.resolve().then(() => loadEditorialPosts().catch(console.error));
+      if (owner) Promise.resolve().then(() => {
+        loadEditorialPosts().catch(console.error);
+        loadNewsletterSubscribers().catch(console.error);
+      });
+      else {
+        newsletterSubscribers = [];
+        renderNewsletterSubscribers();
+      }
     });
     // Public visitors only receive rows permitted by the published-post RLS policy.
     loadEditorialPosts().catch(error => console.warn('Public editorial content could not be loaded:', error));
+    handleNewsletterUnsubscribeRoute();
   </script>
 </body>
 </html>
