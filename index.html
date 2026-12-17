@@ -9,6 +9,15 @@
   <meta property="og:title" content="TABLE &amp; TERRAIN — Independent Culinary &amp; Culture Publication">
   <meta property="og:description" content="Long-form food journalism, original recipes, restaurant profiles, and visual essays.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m8jb5hjg67-ui.github.io/calthompson/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TABLE &amp; TERRAIN — Independent Culinary &amp; Culture Publication">
+  <meta name="twitter:description" content="Food, recipes, restaurants, hospitality, and the places that shape what we eat.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
+  <link rel="canonical" href="https://m8jb5hjg67-ui.github.io/calthompson/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1B19'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23FBF9F5'%3ET%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,18 +79,33 @@
       letter-spacing: -0.01em;
     }
 
-    .placeholder-tag {
-      display: inline-block;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 2px 6px;
+    .empty-state {
       border: 1px solid var(--sand);
-      color: var(--muted);
-      background: var(--ivory);
-      margin-left: 6px;
-      vertical-align: middle;
+      background: rgba(243,239,231,.45);
+      padding: 28px;
+      color: var(--ink-soft);
+      font-size: 14px;
     }
+    .empty-state strong {
+      display: block;
+      font-family: var(--serif);
+      color: var(--charcoal);
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    .image-placeholder {
+      height: 100%; min-height: 180px; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: var(--cream); color: var(--muted);
+      font-family: var(--serif); font-size: 22px; letter-spacing: .12em; text-align: center;
+    }
+    .about-mark {
+      min-height: 390px; aspect-ratio: 3 / 4; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; background: var(--forest);
+      color: var(--ivory); text-align: center; padding: 32px; border: 1px solid var(--charcoal);
+    }
+    .about-mark strong { font-family: var(--serif); font-size: clamp(36px,5vw,64px); letter-spacing: .08em; }
+    .about-mark span { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; margin-top: 12px; color: var(--sand); }
 
     /* Header / Masthead */
     .site-header {
@@ -297,6 +321,43 @@
       justify-content: space-between;
       gap: 12px;
     }
+
+    /* Pantry assistant, reader poll, and recipe activity */
+    .pantry-panel, .test-kitchen-panel {
+      border: 1px solid var(--sand); background: #fff; padding: clamp(22px,3.5vw,42px); margin: 56px 0;
+    }
+    .pantry-panel { background: var(--cream); }
+    .pantry-panel h2, .test-kitchen-panel h2 { font-size: clamp(29px,3vw,40px); margin: 8px 0 10px; }
+    .pantry-panel p, .test-kitchen-panel p { color: var(--ink-soft); max-width: 62ch; }
+    .pantry-chip-row { display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 16px; }
+    .pantry-chip { border:1px solid var(--sand); background:var(--ivory); padding:8px 13px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+    .pantry-chip.is-active, .pantry-chip:hover { background:var(--charcoal); color:var(--ivory); border-color:var(--charcoal); }
+    .pantry-controls { display:grid; grid-template-columns:minmax(0,1fr) 170px auto; gap:10px; align-items:end; margin-top:18px; }
+    .pantry-controls label { display:block; font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .pantry-controls input, .pantry-controls select { width:100%; min-width:0; padding:12px; border:1px solid var(--sand); background:#fff; }
+    .pantry-results { display:grid; gap:14px; margin-top:22px; }
+    .pantry-match { background:var(--ivory); border:1px solid var(--sand); padding:18px; }
+    .pantry-match h3 { font-size:25px; margin:3px 0 8px; }
+    .pantry-match p { font-size:13px; margin:6px 0; }
+    .pantry-assistant-note { padding:14px 16px; border-left:2px solid var(--forest); background:#fff; margin-top:14px; font-size:13px; }
+    .poll-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 14px; }
+    .poll-choice { text-align:left; padding:18px; border:1px solid var(--sand); background:var(--ivory); transition:background .2s,border-color .2s; }
+    .poll-choice:hover:not(:disabled) { border-color:var(--charcoal); background:var(--cream); }
+    .poll-choice:disabled { opacity:.6; cursor:default; }
+    .poll-result-row { display:grid; grid-template-columns:minmax(0,1fr) 46px; gap:12px; align-items:center; margin:10px 0; font-size:12px; }
+    .poll-track { height:7px; background:var(--sand); margin-top:5px; }
+    .poll-fill { height:100%; background:var(--forest); }
+    .poll-percent { text-align:right; font-variant-numeric:tabular-nums; }
+    .dish-log-box { margin:28px 0; padding:20px; background:var(--cream); border:1px solid var(--sand); }
+    .dish-log-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    .dish-log-controls select { padding:10px 12px; border:1px solid var(--sand); background:#fff; }
+    .recipe-structured-fields { display:none; padding:20px; margin:18px 0; border:1px solid var(--sand); background:var(--cream); }
+    .recipe-structured-fields .studio-form-row { margin-bottom:12px; }
+    .recipe-structured-fields textarea { min-height:88px; }
+    .related-content { border-top:1px solid var(--sand); margin:34px 0; padding-top:22px; }
+    .related-content a { display:inline-block; border-bottom:1px solid var(--sand); margin:8px 14px 0 0; font-family:var(--serif); font-size:20px; }
+    .studio-save-message { margin:14px 0 0; min-height:20px; font-size:13px; color:var(--forest); }
+    @media (max-width:720px) { .pantry-controls,.poll-options { grid-template-columns:1fr; } }
 
     /* Newsletter */
     .newsletter-box {
@@ -661,6 +722,31 @@
       </div>
 
       <div class="container">
+        <section class="pantry-panel" aria-labelledby="pantry-title">
+          <span class="eyebrow forest">From the Test Kitchen</span>
+          <h2 id="pantry-title">What’s in Your Kitchen?</h2>
+          <p>Choose what you have or type a few ingredients. The matcher ranks published Table &amp; Terrain recipes by missing ingredients, time, and difficulty.</p>
+          <div class="pantry-chip-row" id="ingredient-chips">
+            <button type="button" class="pantry-chip" data-ingredient="eggs">Eggs</button>
+            <button type="button" class="pantry-chip" data-ingredient="garlic">Garlic</button>
+            <button type="button" class="pantry-chip" data-ingredient="pasta">Pasta</button>
+            <button type="button" class="pantry-chip" data-ingredient="lemon">Lemon</button>
+            <button type="button" class="pantry-chip" data-ingredient="canned tomatoes">Canned tomatoes</button>
+            <button type="button" class="pantry-chip" data-ingredient="rice">Rice</button>
+            <button type="button" class="pantry-chip" data-ingredient="beans">Beans</button>
+            <button type="button" class="pantry-chip" data-ingredient="greens">Greens</button>
+          </div>
+          <div class="pantry-controls">
+            <div><label for="pantry-input">Add ingredients</label><input id="pantry-input" type="text" placeholder="e.g. scallions, spinach, soy sauce" autocomplete="off"></div>
+            <div><label for="pantry-max-time">Time available</label><select id="pantry-max-time"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></div>
+            <button id="find-recipes-btn" type="button" class="btn-dark" onclick="searchPantryRecipes()">Find easiest recipes</button>
+          </div>
+          <div id="pantry-output" class="pantry-results" aria-live="polite"></div>
+          <div id="pantry-assistant-note" class="pantry-assistant-note" hidden></div>
+        </section>
+      </div>
+
+      <div class="container">
         <div class="grid-asymmetric" style="margin-bottom: 72px;">
           <div>
             <div class="section-head">
@@ -691,6 +777,18 @@
           <button class="section-link" onclick="navigate('photography')">View Gallery →</button>
         </div>
         <div class="grid-3" id="home-travel"></div>
+
+        <section class="test-kitchen-panel" aria-labelledby="test-kitchen-poll-title">
+          <span class="eyebrow burgundy">Reader’s Table</span>
+          <h2 id="test-kitchen-poll-title">Test Kitchen Poll</h2>
+          <p>What should we make next? Cast one vote for the next kitchen experiment.</p>
+          <div class="poll-options">
+            <button type="button" class="poll-choice" id="poll-choice-banana" onclick="castTestKitchenVote('banana_bread')"><span class="eyebrow muted">Option 01</span><strong style="display:block;font-family:var(--serif);font-size:23px;margin-top:5px;">Brown Butter Banana Bread</strong></button>
+            <button type="button" class="poll-choice" id="poll-choice-noodles" onclick="castTestKitchenVote('chili_oil_noodles')"><span class="eyebrow muted">Option 02</span><strong style="display:block;font-family:var(--serif);font-size:23px;margin-top:5px;">Crispy Chili Oil Noodles</strong></button>
+          </div>
+          <div id="test-kitchen-results" aria-live="polite"><p class="meta-line">Loading the reader poll…</p></div>
+          <p id="test-kitchen-message" class="meta-line" role="status" aria-live="polite"></p>
+        </section>
 
         <div class="newsletter-box">
           <div>
@@ -759,6 +857,7 @@
             <option value="French">French</option>
             <option value="American">American</option>
           </select>
+          <select class="filter-select" id="recipe-sort" onchange="renderRecipes()" aria-label="Sort recipes"><option value="newest">Newest first</option><option value="easiest">Easiest first</option><option value="quickest">Quickest first</option></select>
           <select class="filter-select" id="recipe-category" onchange="renderRecipes()">
             <option value="">All Categories</option>
             <option value="Dinner">Dinner</option>
@@ -833,20 +932,19 @@
       <div class="container">
         <div class="about-grid">
           <div>
-            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="Editorial kitchen preparation" style="aspect-ratio: 3/4;">
-            <p class="meta-line" style="margin-top: 10px;">Placeholder photography — replace in Studio.</p>
+            <div class="about-mark" aria-label="Table and Terrain editorial identity"><strong>TABLE<br>&amp;<br>TERRAIN</strong><span>Food · Culture · Place</span></div>
           </div>
           <div>
             <span class="eyebrow">About the Publication</span>
             <h1 style="font-size: clamp(36px, 4vw, 52px); margin: 14px 0 24px;" id="about-title">Table &amp; Terrain</h1>
             <div class="article-body">
-              <p>An independent publication dedicated to the people, landscapes, ideas, and quiet craft behind what we eat. Built to move at the pace of a print magazine rather than a newsfeed.</p>
-              <p>Every essay, recipe, restaurant profile, and visual study is reported, written, and edited independently—with room to grow over time into seasonal print editions, audio conversations, gatherings, and culinary guides.</p>
+              <p>Table &amp; Terrain is an independent publication exploring food, the people who make it, and the places that shape it. Our editorial focus spans recipes, restaurants, agriculture, hospitality, and travel.</p>
+              <p>We value thoughtful reporting, practical cooking, genuine hospitality, and a strong sense of place. New stories and recipes are added as the publication grows.</p>
             </div>
             <div style="border-top: 1px solid var(--sand); margin-top: 36px; padding-top: 24px;">
-              <div class="eyebrow muted" style="margin-bottom: 8px;">Editor &amp; Publisher</div>
-              <p style="font-family: var(--serif); font-size: 24px;" id="about-editor">[Your Name]</p>
-              <p class="meta-line" style="margin-top: 6px;">Update the publication name and editor credit anytime inside <strong>Studio (CMS)</strong>.</p>
+              <div class="eyebrow muted" style="margin-bottom: 8px;">Editorial</div>
+              <p style="font-family: var(--serif); font-size: 24px;" id="about-editor">The Editors</p>
+              <p class="meta-line" style="margin-top: 6px;">For editorial questions and contributions, use the Community section.</p>
             </div>
           </div>
         </div>
@@ -859,7 +957,7 @@
         <input id="community-name" maxlength="60" placeholder="Your name" required>
         <input id="community-title" maxlength="120" placeholder="Post title" required>
         <textarea id="community-body" maxlength="4000" rows="5" placeholder="What would you like to share?" required></textarea>
-        <div><button class="btn-dark" type="submit">Submit to Community</button> <span id="community-message" class="meta-line"></span></div>
+        <div><button class="btn-dark" type="submit">Submit to Community</button> <span id="community-message" class="meta-line" role="status" aria-live="polite"></span></div>
       </form><div id="community-posts"></div>
     </div></section>
 
@@ -901,7 +999,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span id="footer-copy">© 2026 Table &amp; Terrain. All sample entries are clearly labeled placeholders.</span>
+        <span id="footer-copy">© 2026 Table &amp; Terrain. Independent food &amp; culture publishing.</span>
         <span>Built for independent publishing.</span>
       </div>
     </div>
@@ -989,7 +1087,7 @@
             <div class="studio-2col">
               <div class="studio-form-row">
                 <label>Content Type</label>
-                <select id="entry-type">
+                <select id="entry-type" onchange="toggleRecipeFields()" required>
                   <option value="journal">Journal Article</option>
                   <option value="recipe">Recipe</option>
                   <option value="restaurant">Restaurant Profile</option>
@@ -1037,8 +1135,27 @@
             </div>
             <div class="studio-form-row">
               <label>Body Text (separate paragraphs with a blank line)</label>
-              <textarea id="entry-body" style="min-height: 140px;"></textarea>
+              <textarea id="entry-body" required style="min-height:140px;" placeholder="Write the story or an introduction to this recipe. Separate paragraphs with a blank line."></textarea>
             </div>
+            <section class="recipe-structured-fields" id="recipe-structured-fields" aria-labelledby="recipe-fields-title">
+              <span class="eyebrow forest">Structured recipe data</span>
+              <h3 id="recipe-fields-title" style="font-size:27px;margin:5px 0 16px;">Recipe details</h3>
+              <div class="studio-2col">
+                <div class="studio-form-row"><label for="entry-prep-minutes">Prep minutes</label><input type="number" min="0" max="1440" id="entry-prep-minutes" placeholder="e.g. 10"></div>
+                <div class="studio-form-row"><label for="entry-cook-minutes">Cook minutes</label><input type="number" min="0" max="1440" id="entry-cook-minutes" placeholder="e.g. 15"></div>
+              </div>
+              <div class="studio-2col">
+                <div class="studio-form-row"><label for="entry-recipe-difficulty">Difficulty</label><select id="entry-recipe-difficulty"><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Advanced">Advanced</option></select></div>
+                <div class="studio-form-row"><label for="entry-recipe-servings">Servings</label><input type="number" min="1" max="100" id="entry-recipe-servings" value="4"></div>
+              </div>
+              <div class="studio-form-row"><label for="entry-recipe-ingredients">Ingredients (one per line)</label><textarea id="entry-recipe-ingredients" placeholder="spaghetti&#10;unsalted butter&#10;garlic&#10;lemon"></textarea></div>
+              <div class="studio-form-row"><label for="entry-pantry-staples">Pantry staples (one per line)</label><textarea id="entry-pantry-staples" placeholder="olive oil&#10;black pepper&#10;salt"></textarea></div>
+              <div class="studio-form-row"><label for="entry-substitutes">Substitutes (JSON object)</label><textarea id="entry-substitutes" placeholder='{"lemon":"white wine vinegar","parmesan cheese":"pecorino romano"}'></textarea></div>
+              <div class="studio-form-row"><label for="entry-recommended-sides">Recommended sides (one per line)</label><textarea id="entry-recommended-sides" placeholder="Crispy garlic green beans&#10;Arugula salad with shaved pear"></textarea></div>
+              <div class="studio-form-row"><label for="entry-recipe-steps">Method / steps (one per line)</label><textarea id="entry-recipe-steps" placeholder="Bring a pot of salted water to a boil.&#10;Cook the pasta until al dente."></textarea></div>
+              <div class="studio-form-row"><label for="entry-recipe-notes">Recipe notes</label><textarea id="entry-recipe-notes" placeholder="Technique notes, storage, or serving suggestions."></textarea></div>
+            </section>
+            <div class="studio-form-row"><label for="entry-related">Related entry IDs (comma-separated)</label><input type="text" id="entry-related" placeholder="Link this review/interview to a recipe or journal story"></div>
             <div class="studio-form-row">
               <label>Pull Quote (optional)</label>
               <input type="text" id="entry-quote">
@@ -1048,10 +1165,11 @@
               <label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" id="entry-pick"> Editor's Pick</label>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="submit" class="btn-dark">Save &amp; Publish</button>
+              <button type="submit" class="btn-dark">Save Entry</button>
               <button type="button" class="btn-outline" onclick="previewCurrentEntry()">Preview</button>
-              <button type="button" class="btn-outline" style="color: var(--burgundy); border-color: var(--burgundy);" onclick="deleteCurrentEntry()">Delete</button>
+              <button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteCurrentEntry()">Delete</button>
             </div>
+            <p id="studio-save-message" class="studio-save-message" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -1086,282 +1204,34 @@
     const SUPABASE_URL = 'https://feypygknzoihgggnmipi.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_DvY4K42paDjlmzkTllk6vQ_8jwMAmGM';
     const OWNER_USER_ID = '8b55038d-af8e-4019-b69b-67043c1bd6c3';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, storageKey: 'table-terrain-owner-session' }
+    });
     let currentUser = null;
     let newsletterSubscribers = [];
     let pendingNewsletterUnsubscribeToken = null;
 
     const DEFAULT_SETTINGS = {
       name: 'TABLE & TERRAIN',
-      editor: '[Your Name]'
+      editor: 'The Editors'
     };
 
-    const DEFAULT_ENTRIES = [
-      {
-        id: 'j1',
-        type: 'journal',
-        status: 'published',
-        isHero: true,
-        isPick: true,
-        placeholder: true,
-        title: 'The Quiet Architecture of Morning Bakeries',
-        subtitle: 'Why the best bread rooms feel less like retail shops and more like workshops shaped by heat, flour, and patience.',
-        author: '[Your Name]',
-        date: '2026-11-18',
-        readTime: '6 min read',
-        category: 'Food Culture',
-        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        quote: 'A good bakery announces itself three blocks away—not with signage, but with the warmth of crust cooling on cedar racks.',
-        body: [
-          'This is a placeholder essay demonstrating the long-form reading layout for the Journal section. Replace it directly in Studio (CMS) with your own reporting, observations, and photography.',
-          'Across independent grain-focused bakeries, the boundary between kitchen and dining room is disappearing. Customers watch dough folded by hand before a single loaf reaches the counter, turning a daily errand into a brief pause.',
-          'When you write your own essays here, separate paragraphs with a blank line inside Studio and add an optional pull quote to give the piece magazine-level pacing.'
-        ]
-      },
-      {
-        id: 'j2',
-        type: 'journal',
-        status: 'published',
-        isPick: true,
-        placeholder: true,
-        title: 'Notes on Late-Season Citrus and Bitter Greens',
-        subtitle: 'A short study in acidity, storage crops, and the quiet brightness of winter cooking.',
-        author: '[Your Name]',
-        date: '2026-11-04',
-        readTime: '5 min read',
-        category: 'Ingredients',
-        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: [
-          'Placeholder article for the Journal grid. Use this template for ingredient essays, agricultural dispatches, or historical notes.'
-        ]
-      },
-      {
-        id: 'j3',
-        type: 'journal',
-        status: 'published',
-        placeholder: true,
-        title: 'Hospitality Without Performance',
-        subtitle: 'What defines a memorable dining room when the tasting-menu script is set aside.',
-        author: '[Your Name]',
-        date: '2026-10-22',
-        readTime: '7 min read',
-        category: 'Hospitality',
-        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: [
-          'Placeholder article exploring restaurant culture and service philosophy.'
-        ]
-      },
-      {
-        id: 'r1',
-        type: 'recipe',
-        status: 'published',
-        isPick: true,
-        placeholder: true,
-        title: 'Charred Leeks with Brown Butter & Hazelnuts',
-        subtitle: 'A deeply savory autumn side dish finished with lemon zest and flaky salt.',
-        author: '[Your Name]',
-        date: '2026-11-12',
-        season: 'Autumn',
-        cuisine: 'French',
-        category: 'Vegetables',
-        difficulty: 'Easy',
-        prepTime: '15 min',
-        cookTime: '30 min',
-        baseServings: 4,
-        image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        ingredients: [
-          { qty: 4, unit: 'whole', name: 'medium leeks, trimmed and rinsed' },
-          { qty: 4, unit: 'tbsp', name: 'unsalted butter' },
-          { qty: 0.5, unit: 'cup', name: 'toasted hazelnuts, roughly chopped' },
-          { qty: 1, unit: 'tsp', name: 'fresh lemon zest' },
-          { qty: 2, unit: 'tbsp', name: 'extra-virgin olive oil' }
-        ],
-        steps: [
-          'Heat the oven to 425°F (220°C). Halve the leeks lengthwise and toss with olive oil and a generous pinch of salt.',
-          'Roast cut-side down on a sheet pan until deeply caramelized at the edges, about 25–30 minutes.',
-          'Meanwhile, melt butter in a small skillet over medium heat until nutty and amber. Remove from heat and stir in hazelnuts and lemon zest.',
-          'Spoon the warm brown butter over the leeks and serve immediately.'
-        ],
-        notes: 'Placeholder recipe. Use the servings selector above to test automatic ingredient scaling.',
-        body: ['A reliable formula designed to highlight sweet roasted alliums with minimal intervention.']
-      },
-      {
-        id: 'r2',
-        type: 'recipe',
-        status: 'published',
-        placeholder: true,
-        title: 'Crusty Country Sourdough Boule',
-        subtitle: 'An approachable naturally leavened loaf with an open, blistered crumb.',
-        author: '[Your Name]',
-        date: '2026-10-30',
-        season: 'Winter',
-        cuisine: 'American',
-        category: 'Baking',
-        difficulty: 'Intermediate',
-        prepTime: '45 min',
-        cookTime: '45 min',
-        baseServings: 1,
-        image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        ingredients: [
-          { qty: 450, unit: 'g', name: 'unbleached bread flour' },
-          { qty: 50, unit: 'g', name: 'whole wheat flour' },
-          { qty: 375, unit: 'g', name: 'warm water' },
-          { qty: 100, unit: 'g', name: 'active sourdough starter' },
-          { qty: 10, unit: 'g', name: 'fine sea salt' }
-        ],
-        steps: [
-          'Whisk starter and water together, then fold in flours until no dry spots remain. Rest 45 minutes.',
-          'Add salt and perform 4 sets of stretch-and-folds spaced 30 minutes apart.',
-          'Shape into a tight boule, cold-proof overnight, and bake in a preheated Dutch oven at 475°F.'
-        ],
-        notes: 'Placeholder recipe. Replace with your own tested hydration and flour blends.',
-        body: ['Sample baking formula demonstrating structured steps and metric scaling.']
-      },
-      {
-        id: 'r3',
-        type: 'recipe',
-        status: 'published',
-        placeholder: true,
-        title: 'Citrus & Fennel Shaved Salad',
-        subtitle: 'Crisp winter fennel, blood orange segments, and toasted coriander vinaigrette.',
-        author: '[Your Name]',
-        date: '2026-10-15',
-        season: 'Winter',
-        cuisine: 'Mediterranean',
-        category: 'Vegetables',
-        difficulty: 'Easy',
-        prepTime: '20 min',
-        cookTime: '0 min',
-        baseServings: 4,
-        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        ingredients: [
-          { qty: 2, unit: 'bulbs', name: 'fennel, shaved paper-thin' },
-          { qty: 3, unit: 'whole', name: 'oranges, peeled and sliced' },
-          { qty: 3, unit: 'tbsp', name: 'olive oil' },
-          { qty: 1, unit: 'tbsp', name: 'white wine vinegar' }
-        ],
-        steps: [
-          'Arrange shaved fennel and citrus across a wide chilled platter.',
-          'Drizzle with olive oil, vinegar, cracked pepper, and reserved fennel fronds.'
-        ],
-        notes: 'Placeholder recipe.',
-        body: ['Sample seasonal salad entry.']
-      },
-      {
-        id: 'rest1',
-        type: 'restaurant',
-        status: 'published',
-        placeholder: true,
-        title: '[Sample Room] — Candlelit Coastal Kitchen',
-        subtitle: 'A wood-fired dining room focused on line-caught fish and cellar-aged cider.',
-        author: '[Your Name]',
-        date: '2026-11-01',
-        city: 'Portland',
-        category: 'Restaurant Profile',
-        image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: ['This is a placeholder restaurant profile. No real review or visit is invented—replace with your own dining room discoveries, chef notes, and photography inside Studio.']
-      },
-      {
-        id: 'rest2',
-        type: 'restaurant',
-        status: 'published',
-        placeholder: true,
-        title: '[Sample Room] — Corner Pasta Bar',
-        subtitle: 'Twelve counter seats, hand-rolled shapes, and a concise regional wine list.',
-        author: '[Your Name]',
-        date: '2026-10-18',
-        city: 'New York',
-        category: 'Restaurant Profile',
-        image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: ['Placeholder restaurant profile demonstrating city filtering.']
-      },
-      {
-        id: 'p1',
-        type: 'person',
-        status: 'published',
-        placeholder: true,
-        title: '[Profile Placeholder]: The Ceramicist & the Table',
-        subtitle: 'On shaping stoneware plates that feel quiet in the hand and frame food without competing.',
-        author: '[Your Name]',
-        date: '2026-10-28',
-        category: 'Interview',
-        image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1000&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: ['Placeholder profile template for interviews with chefs, farmers, bakers, and producers.']
-      },
-      {
-        id: 't1',
-        type: 'travel',
-        status: 'published',
-        isPick: true,
-        placeholder: true,
-        title: 'A Weekend Market Guide: [Destination Placeholder]',
-        subtitle: 'Following morning deliveries from harbor docks to hillside bakeries.',
-        author: '[Your Name]',
-        date: '2026-11-08',
-        category: 'Travel Dispatch',
-        image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: ['Placeholder travel guide ready for your own culinary itineraries and market photography.']
-      },
-      {
-        id: 't2',
-        type: 'travel',
-        status: 'published',
-        placeholder: true,
-        title: 'Notes from a Highland Cider Orchard',
-        subtitle: 'Late October harvest, wooden presses, and cold-weather hospitality.',
-        author: '[Your Name]',
-        date: '2026-10-12',
-        category: 'Field Essay',
-        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
-        credit: 'Placeholder photography via Unsplash',
-        body: ['Placeholder travel essay.']
-      },
-      {
-        id: 'ph1',
-        type: 'photo',
-        status: 'published',
-        placeholder: true,
-        title: 'Stoneware & Broth',
-        subtitle: 'Kitchen study, natural light.',
-        image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80',
-        credit: 'Placeholder frame'
-      },
-      {
-        id: 'ph2',
-        type: 'photo',
-        status: 'published',
-        placeholder: true,
-        title: 'Afternoon Espresso',
-        subtitle: 'Counter study.',
-        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
-        credit: 'Placeholder frame'
-      },
-      {
-        id: 'ph3',
-        type: 'photo',
-        status: 'published',
-        placeholder: true,
-        title: 'Fresh Herbs on Linen',
-        subtitle: 'Market haul.',
-        image: 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80',
-        credit: 'Placeholder frame'
-      }
-    ];
+    const DEFAULT_ENTRIES = [];
 
-    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_ENTRIES;
-    let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || DEFAULT_SETTINGS;
+    function readStoredJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    }
+    let entries = (Array.isArray(readStoredJson(STORAGE_KEY, [])) ? readStoredJson(STORAGE_KEY, []) : [])
+      .filter(entry => entry && entry.id && entry.placeholder !== true && !/\[your name\]|placeholder essay|placeholder article/i.test(String(entry.author || '') + ' ' + String(entry.body || '')));
+    let settings = { ...DEFAULT_SETTINGS, ...(readStoredJson(SETTINGS_KEY, {}) || {}) };
+    if (!settings.editor || /^\[your name\]$/i.test(settings.editor)) settings.editor = DEFAULT_SETTINGS.editor;
     let currentRestaurantCity = '';
     let activeRecipeServings = 4;
+    let dishLogStats = {};
+    let testKitchenCounts = { banana_bread: 0, chili_oil_noodles: 0 };
+    const TEST_KITCHEN_POLL_SLUG = 'winter-2026';
+    const PANTRY_FUNCTION_URL = SUPABASE_URL + '/functions/v1/pantry-assistant';
+    const selectedPantryIngredients = new Set();
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -1374,132 +1244,102 @@
       document.getElementById('footer-wordmark').textContent = settings.name;
       document.getElementById('about-title').textContent = settings.name;
       document.getElementById('about-editor').textContent = settings.editor;
-      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${settings.name}. Sample entries are clearly labeled placeholders.`;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${settings.name}. Independent food & culture publishing.`;
       document.getElementById('setting-name').value = settings.name;
       document.getElementById('setting-editor').value = settings.editor;
+      updatePageMetadata();
     }
-
     function published(type) {
       return entries.filter(e => e.status === 'published' && (!type || e.type === type));
     }
 
-    function placeholderBadge(e) {
-      return e.placeholder ? `<span class="placeholder-tag">Placeholder</span>` : '';
-    }
-
-    function renderCard(e, ratio = 'ratio-4-3') {
+    function placeholderBadge() { return ''; }
+    function renderCard(entry, ratio = 'ratio-4-3') {
+      const encodedId = encodeURIComponent(String(entry.id));
+      const image = safeImageSource(entry.image);
+      const madeCount = entry.type === 'recipe' ? (dishLogStats[entry.id]?.count || 0) : null;
       return `
-        <article class="card" onclick="openDetail('${e.id}')">
-          <div class="card-img ${ratio}">
-            <img src="${e.image}" alt="${e.title}" loading="lazy">
-          </div>
-          <span class="eyebrow ${e.type === 'restaurant' ? 'burgundy' : e.type === 'recipe' ? 'forest' : ''}">${e.category || e.type}${e.city ? ' · ' + e.city : ''}</span>
-          <h3>${e.title}</h3>
-          <p>${e.subtitle || ''}</p>
-          <div class="meta-line">${e.date || ''}${e.readTime ? ' · ' + e.readTime : ''}${placeholderBadge(e)}</div>
-        </article>
-      `;
+        <article class="card" onclick="openDetail(decodeURIComponent('${encodedId}'))">
+          <div class="card-img ${ratio}">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(entry.title)}" loading="lazy">` : '<div class="image-placeholder">TABLE &amp; TERRAIN</div>'}</div>
+          <span class="eyebrow ${entry.type === 'restaurant' ? 'burgundy' : entry.type === 'recipe' ? 'forest' : ''}">${escapeHtml(entry.category || entry.type)}${entry.city ? ' · ' + escapeHtml(entry.city) : ''}</span>
+          <h3>${escapeHtml(entry.title)}</h3>
+          <p>${escapeHtml(entry.subtitle || '')}</p>
+          <div class="meta-line">${escapeHtml(entry.date || '')}${entry.readTime ? ' · ' + escapeHtml(entry.readTime) : ''}${madeCount !== null ? ' · ' + madeCount + ' reader logs' : ''}</div>
+        </article>`;
     }
-
     function renderHome() {
-      const hero = published().find(e => e.isHero) || published('journal')[0];
-      if (hero) {
-        document.getElementById('home-hero').innerHTML = `
-          <div class="hero-grid">
-            <div class="hero-media" onclick="openDetail('${hero.id}')">
-              <img src="${hero.image}" alt="${hero.title}">
-            </div>
-            <div class="hero-content">
-              <span class="eyebrow">Cover Story · ${hero.category || 'Journal'}</span>
-              <h1 onclick="openDetail('${hero.id}')">${hero.title}</h1>
-              <p class="hero-excerpt">${hero.subtitle || ''}</p>
-              <div class="meta-line">By ${hero.author || settings.editor} · ${hero.date || ''} · ${hero.readTime || '5 min read'}${placeholderBadge(hero)}</div>
-            </div>
+      const all = published();
+      const hero = all.find(entry => entry.isHero) || published('journal')[0];
+      document.getElementById('home-hero').innerHTML = hero ? `
+        <div class="hero-grid">
+          <div class="hero-media" onclick="openDetail(decodeURIComponent('${encodeURIComponent(hero.id)}'))">
+            ${safeImageSource(hero.image) ? `<img src="${escapeHtml(safeImageSource(hero.image))}" alt="${escapeHtml(hero.title)}">` : '<div class="image-placeholder">TABLE &amp; TERRAIN</div>'}
           </div>
-        `;
-      }
-
-      document.getElementById('home-journal').innerHTML = published('journal').slice(0, 3).map(e => renderCard(e)).join('');
-      document.getElementById('home-recipes').innerHTML = published('recipe').slice(0, 3).map(e => renderCard(e, 'ratio-3-4')).join('');
-
-      const rp = [...published('restaurant').slice(0, 1), ...published('person').slice(0, 1)];
-      document.getElementById('home-restaurants-people').innerHTML = rp.map(e => renderCard(e, 'ratio-4-3')).join('');
-
-      const picks = published().filter(e => e.isPick).slice(0, 4);
-      document.getElementById('home-picks').innerHTML = picks.map((e, i) => `
-        <div class="pick-row" onclick="openDetail('${e.id}')">
-          <div class="pick-num">0${i + 1}</div>
-          <div>
-            <span class="eyebrow muted">${e.type}</span>
-            <h4>${e.title}</h4>
+          <div class="hero-content"><span class="eyebrow">Cover Story · ${escapeHtml(hero.category || 'Journal')}</span>
+            <h1 onclick="openDetail(decodeURIComponent('${encodeURIComponent(hero.id)}'))">${escapeHtml(hero.title)}</h1>
+            <p class="hero-excerpt">${escapeHtml(hero.subtitle || '')}</p>
+            <div class="meta-line">By ${escapeHtml(hero.author || settings.editor)} · ${escapeHtml(hero.date || '')}${hero.readTime ? ' · ' + escapeHtml(hero.readTime) : ''}</div>
           </div>
-          <span class="meta-line">→</span>
-        </div>
-      `).join('');
-
-      const travelMix = [...published('travel').slice(0, 2), ...published('photo').slice(0, 1)];
-      document.getElementById('home-travel').innerHTML = travelMix.map(e => e.type === 'photo'
-        ? `<article class="card" onclick="openLightbox('${e.image}','${e.title}')"><div class="card-img ratio-4-3"><img src="${e.image}" alt="${e.title}" loading="lazy"></div><span class="eyebrow muted">Photography</span><h3>${e.title}</h3><p>${e.subtitle || ''}</p></article>`
-        : renderCard(e, 'ratio-4-3')
-      ).join('');
+        </div>` : `
+        <div class="hero-grid">
+          <div class="about-mark" style="aspect-ratio:4/3;min-height:260px;"><strong>TABLE<br>&amp;<br>TERRAIN</strong><span>Food · Culture · Place</span></div>
+          <div class="hero-content"><span class="eyebrow">An independent culinary &amp; culture publication</span>
+            <h1>Stories shaped by food, craft, and place.</h1>
+            <p class="hero-excerpt">A home for thoughtful recipes, restaurant writing, hospitality, agriculture, and travel. The first editorial pieces are in development.</p>
+          </div>
+        </div>`;
+      const journal = published('journal');
+      const recipes = published('recipe');
+      const restaurantPeople = [...published('restaurant').slice(0,1),...published('person').slice(0,1)];
+      const picks = all.filter(entry => entry.isPick).slice(0,4);
+      const travel = [...published('travel').slice(0,2),...published('photo').slice(0,1)];
+      document.getElementById('home-journal').innerHTML = journal.length ? journal.slice(0,3).map(entry=>renderCard(entry)).join('') : emptyState('The Journal is taking shape.','The first reported stories will appear here.');
+      document.getElementById('home-recipes').innerHTML = recipes.length ? recipes.slice(0,3).map(entry=>renderCard(entry,'ratio-3-4')).join('') : emptyState('The Test Kitchen is getting ready.','Original recipes and practical cooking notes will appear here.');
+      document.getElementById('home-restaurants-people').innerHTML = restaurantPeople.length ? restaurantPeople.map(entry=>renderCard(entry,'ratio-4-3')).join('') : emptyState('Tables & voices are coming soon.','Restaurant profiles and conversations will appear here.');
+      document.getElementById('home-picks').innerHTML = picks.length ? picks.map((entry,i)=>`<div class="pick-row" onclick="openDetail(decodeURIComponent('${encodeURIComponent(entry.id)}'))"><div class="pick-num">0${i+1}</div><div><span class="eyebrow muted">${escapeHtml(entry.type)}</span><h4>${escapeHtml(entry.title)}</h4></div><span class="meta-line">→</span></div>`).join('') : emptyState('Editor’s Picks will appear here.','Selected stories and recipes will be featured here.');
+      document.getElementById('home-travel').innerHTML = travel.length ? travel.map(entry=>entry.type==='photo' ? `<article class="card" onclick="openLightbox('${escapeHtml(safeImageSource(entry.image))}','${escapeHtml(entry.title)}')"><div class="card-img ratio-4-3"><img src="${escapeHtml(safeImageSource(entry.image))}" alt="${escapeHtml(entry.title)}" loading="lazy"></div><span class="eyebrow muted">Photography</span><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.subtitle || '')}</p></article>` : renderCard(entry,'ratio-4-3')).join('') : emptyState('Field notes are on the way.','Travel writing and photography will be added here.');
     }
-
     function renderJournal() {
-      document.getElementById('list-journal').innerHTML = published('journal').map(e => renderCard(e)).join('');
+      const items=published('journal');
+      document.getElementById('list-journal').innerHTML=items.length ? items.map(entry=>renderCard(entry)).join('') : emptyState('No journal stories have been published yet.','Check back as the editorial collection grows.');
     }
-
     function renderRecipes() {
-      const q = (document.getElementById('recipe-search')?.value || '').toLowerCase();
-      const season = document.getElementById('recipe-season')?.value || '';
-      const cuisine = document.getElementById('recipe-cuisine')?.value || '';
-      const cat = document.getElementById('recipe-category')?.value || '';
-
-      const filtered = published('recipe').filter(r => {
-        const ingText = (r.ingredients || []).map(i => i.name).join(' ').toLowerCase();
-        const matchQ = !q || r.title.toLowerCase().includes(q) || (r.subtitle || '').toLowerCase().includes(q) || ingText.includes(q);
-        const matchS = !season || r.season === season;
-        const matchC = !cuisine || r.cuisine === cuisine;
-        const matchCat = !cat || r.category === cat;
-        return matchQ && matchS && matchC && matchCat;
+      const q=(document.getElementById('recipe-search')?.value || '').toLowerCase().trim();
+      const season=document.getElementById('recipe-season')?.value || '';
+      const cuisine=document.getElementById('recipe-cuisine')?.value || '';
+      const cat=document.getElementById('recipe-category')?.value || '';
+      const sort=document.getElementById('recipe-sort')?.value || 'newest';
+      const filtered=published('recipe').filter(recipe=>{
+        const ing=(recipe.ingredients || []).map(recipeIngredientName).join(' ').toLowerCase();
+        const matchQ=!q || String(recipe.title || '').toLowerCase().includes(q) || String(recipe.subtitle || '').toLowerCase().includes(q) || ing.includes(q);
+        return matchQ && (!season || recipe.season===season) && (!cuisine || recipe.cuisine===cuisine) && (!cat || recipe.category===cat);
       });
-
-      document.getElementById('list-recipes').innerHTML = filtered.length
-        ? filtered.map(e => renderCard(e, 'ratio-3-4')).join('')
-        : `<p class="meta-line">No recipes match those filters yet.</p>`;
+      if(sort==='easiest')filtered.sort((a,b)=>(a.difficulty==='Easy'?0:a.difficulty==='Medium'?1:2)-(b.difficulty==='Easy'?0:b.difficulty==='Medium'?1:2)||recipeMinutes(a)-recipeMinutes(b));
+      if(sort==='quickest')filtered.sort((a,b)=>recipeMinutes(a)-recipeMinutes(b));
+      document.getElementById('list-recipes').innerHTML=filtered.length ? filtered.map(entry=>renderCard(entry,'ratio-3-4')).join('') : emptyState('No recipes match those filters.','Try another ingredient or check back after the next Test Kitchen release.');
     }
-
     function renderRestaurants() {
-      const all = published('restaurant');
-      const cities = [...new Set(all.map(r => r.city).filter(Boolean))];
-      document.getElementById('restaurant-city-filters').innerHTML =
-        `<button class="filter-pill ${currentRestaurantCity === '' ? 'active' : ''}" onclick="currentRestaurantCity='';renderRestaurants()">All Cities</button>` +
-        cities.map(c => `<button class="filter-pill ${currentRestaurantCity === c ? 'active' : ''}" onclick="currentRestaurantCity='${c}';renderRestaurants()">${c}</button>`).join('');
-
-      const list = currentRestaurantCity ? all.filter(r => r.city === currentRestaurantCity) : all;
-      document.getElementById('list-restaurants').innerHTML = list.map(e => renderCard(e)).join('');
+      const all=published('restaurant');
+      const cities=[...new Set(all.map(item=>item.city).filter(Boolean))];
+      document.getElementById('restaurant-city-filters').innerHTML=`<button class="filter-pill ${currentRestaurantCity===''?'active':''}" onclick="currentRestaurantCity='';renderRestaurants()">All Cities</button>`+cities.map(city=>`<button class="filter-pill ${currentRestaurantCity===city?'active':''}" onclick="currentRestaurantCity=decodeURIComponent('${encodeURIComponent(city)}');renderRestaurants()">${escapeHtml(city)}</button>`).join('');
+      const list=currentRestaurantCity ? all.filter(item=>item.city===currentRestaurantCity) : all;
+      document.getElementById('list-restaurants').innerHTML=list.length ? list.map(entry=>renderCard(entry)).join('') : emptyState('Restaurant writing is in development.','Profiles and regional dining notes will appear here.');
     }
-
     function renderPeople() {
-      document.getElementById('list-people').innerHTML = published('person').map(e => renderCard(e, 'ratio-3-4')).join('');
+      const items=published('person');
+      document.getElementById('list-people').innerHTML=items.length ? items.map(entry=>renderCard(entry,'ratio-3-4')).join('') : emptyState('Conversations are coming soon.','Interviews with people shaping food and hospitality will appear here.');
     }
-
     function renderTravel() {
-      document.getElementById('list-travel').innerHTML = published('travel').map(e => renderCard(e, 'ratio-16-10')).join('');
+      const items=published('travel');
+      document.getElementById('list-travel').innerHTML=items.length ? items.map(entry=>renderCard(entry,'ratio-16-10')).join('') : emptyState('Travel dispatches are on the way.','Regional food cultures and places worth knowing will appear here.');
     }
-
     function renderPhotography() {
-      document.getElementById('list-photography').innerHTML = published('photo').map(e => `
-        <div class="photo-item" onclick="openLightbox('${e.image}','${e.title} — ${e.credit || ''}')">
-          <img src="${e.image}" alt="${e.title}" loading="lazy">
-          <div class="photo-caption">
-            <span>${e.title}</span>
-            <span>${e.credit || ''}</span>
-          </div>
-        </div>
-      `).join('');
+      const items=published('photo');
+      document.getElementById('list-photography').innerHTML=items.length ? items.map(entry=>{
+        const src=safeImageSource(entry.image);
+        return `<div class="photo-item" onclick="openLightbox('${escapeHtml(src)}','${escapeHtml(entry.title)} — ${escapeHtml(entry.credit || '')}')">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}" loading="lazy">` : ''}<div class="photo-caption"><span>${escapeHtml(entry.title)}</span><span>${escapeHtml(entry.credit || '')}</span></div></div>`;
+      }).join('') : emptyState('The visual archive is being assembled.','Original photography will appear here.');
     }
-
-
     function applyStudioAccess(user) {
       const owner = user?.id === OWNER_USER_ID;
       const login = document.getElementById('studio-login');
@@ -1567,26 +1407,58 @@
     }
 
     async function loadEditorialPosts() {
-      const { data, error } = await supabaseClient
-        .from('editorial_posts')
-        .select('content,status')
-        .order('created_at', { ascending: false });
-      if (error) {
-        console.error('Editorial posts:', error.message);
-        return { ok: false, error };
-      }
-
-      // Keep the clearly labelled starter examples until they are replaced by real stories.
-      const saved = (data || []).map(row => ({ ...row.content, status: row.status }));
-      const savedIds = new Set(saved.map(entry => entry.id));
-      entries = [...saved, ...DEFAULT_ENTRIES.filter(entry => !savedIds.has(entry.id))];
+      const { data, error } = await supabaseClient.from('editorial_posts')
+        .select('content,status,created_at').order('created_at',{ascending:false});
+      if (error) { console.error('Editorial posts could not load:',error); return {ok:false,error}; }
+      entries = (data || []).map(row => ({...row.content,status:row.status}))
+        .filter(entry => entry && entry.id && entry.placeholder !== true)
+        .map(entry => ({...entry,author:/^\[your name\]$/i.test(String(entry.author || '')) ? 'The Editors' : (entry.author || settings.editor)}));
       persist();
       renderHome();
-      return { ok: true, count: saved.length };
+      if (document.getElementById('studio-management')?.style.display !== 'none') renderStudioList();
+      return {ok:true,count:entries.length};
     }
-
     function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function safeImageSource(value) {
+      const src = String(value || '').trim();
+      if (/^https?:\/\//i.test(src)) return src;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src)) return src;
+      return '';
+    }
+    function emptyState(title, detail = 'New editorial work is being prepared.') {
+      return `<div class="empty-state"><strong>${escapeHtml(title)}</strong>${escapeHtml(detail)}</div>`;
+    }
+    function normalizeIngredient(value) {
+      return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+        .replace(/\([^)]*\)/g,' ').replace(/\b(fresh|dried|chopped|minced|sliced|grated|large|small|medium|optional|to taste)\b/g,' ')
+        .replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/s$/,'');
+    }
+    function recipeIngredientName(item) {
+      return typeof item === 'string' ? item : String(item?.name || '');
+    }
+    function recipeMinutes(recipe) {
+      if (recipe.prepMinutes !== undefined || recipe.cookMinutes !== undefined) return Number(recipe.prepMinutes || 0) + Number(recipe.cookMinutes || 0);
+      const parse = value => Number(String(value || '').match(/\d+/)?.[0] || 0);
+      return parse(recipe.prepTime) + parse(recipe.cookTime);
+    }
+    function browserVoterKey(namespace) {
+      const keyName = 'tt-voter-' + namespace;
+      try { let key = localStorage.getItem(keyName); if (!key) { key = crypto.randomUUID(); localStorage.setItem(keyName,key); } return key; }
+      catch { return crypto.randomUUID(); }
+    }
+    function updatePageMetadata(title = '', description = '', image = '') {
+      const fullTitle = title ? `${title} — TABLE & TERRAIN` : 'TABLE & TERRAIN — Independent Culinary & Culture Publication';
+      const fullDescription = description || 'Food, recipes, restaurants, hospitality, and the places that shape what we eat.';
+      document.title = fullTitle;
+      const put = (selector,value) => { const el = document.querySelector(selector); if (el) el.setAttribute('content',value); };
+      put('meta[name="description"]',fullDescription);
+      put('meta[property="og:title"]',fullTitle);
+      put('meta[property="og:description"]',fullDescription);
+      put('meta[name="twitter:title"]',fullTitle);
+      put('meta[name="twitter:description"]',fullDescription);
+      if (image && /^https?:\/\//i.test(image)) { put('meta[property="og:image"]',image); put('meta[name="twitter:image"]',image); }
     }
 
     async function renderCommunityPosts() {
@@ -1597,158 +1469,128 @@
       host.innerHTML=(data||[]).map(x=>'<article style="border-top:1px solid var(--sand);padding:18px 0;"><span class="eyebrow muted">'+escapeHtml(x.display_name)+' · '+new Date(x.created_at).toLocaleDateString()+'</span><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(x.body).replace(/\n/g,'<br>')+'</p></article>').join('')||'<p class="meta-line">Be the first to post.</p>';
     }
 
-    async function submitCommunityPost(event) {
+    async function submitCommunityPost(event){
       event.preventDefault();
-      const msg=document.getElementById('community-message');
-      const {error}=await supabaseClient.from('community_posts').insert({
-        display_name:document.getElementById('community-name').value.trim(),
-        title:document.getElementById('community-title').value.trim(),
-        body:document.getElementById('community-body').value.trim()
-      });
-      if(error){msg.textContent=error.message;return;}
-      event.target.reset();msg.textContent='Your post is live.';await renderCommunityPosts();
+      const msg=document.getElementById('community-message'),button=event.currentTarget.querySelector('button[type="submit"]');
+      const values={display_name:document.getElementById('community-name').value.trim(),title:document.getElementById('community-title').value.trim(),body:document.getElementById('community-body').value.trim()};
+      if(!values.display_name||!values.title||!values.body){msg.textContent='Please complete all three fields.';return;}
+      if(values.body.length>4000){msg.textContent='Please keep your post under 4,000 characters.';return;}
+      button.disabled=true;msg.textContent='Submitting…';
+      try{
+        const {error}=await supabaseClient.from('community_posts').insert(values);if(error)throw error;
+        event.currentTarget.reset();msg.textContent='Thanks — your contribution has been received.';await renderCommunityPosts();
+      }catch(error){console.error('Community submission failed:',error);msg.textContent='Your post could not be submitted just now. Please try again.';}
+      finally{button.disabled=false;}
     }
-
-    async function loadComments(postId) {
-      const host=document.getElementById('article-comments'); if(!host)return;
+    async function loadComments(postId){
+      const host=document.getElementById('article-comments');if(!host)return;
       const {data,error}=await supabaseClient.from('article_comments').select('display_name,body,created_at').eq('post_id',postId).order('created_at');
       if(error){host.textContent='Comments are temporarily unavailable.';return;}
-      host.innerHTML='<h3 style="font-size:28px;margin:28px 0 12px;">Comments</h3>'+
-        (data||[]).map(x=>'<div style="border-top:1px solid var(--sand);padding:14px 0;"><strong>'+escapeHtml(x.display_name)+'</strong><p>'+escapeHtml(x.body)+'</p></div>').join('')+
-        '<form onsubmit="submitComment(event,'+JSON.stringify(postId)+')" style="display:grid;gap:10px;margin-top:18px;"><input id="comment-name" maxlength="60" placeholder="Your name" required><textarea id="comment-body" maxlength="2000" rows="3" placeholder="Write a comment…" required></textarea><button class="btn-dark" type="submit">Post Comment</button><span id="comment-message" class="meta-line"></span></form>';
+      host.innerHTML=`<h3 style="font-size:28px;margin:28px 0 12px;">Reader Comments</h3>${(data||[]).map(item=>`<div style="border-top:1px solid var(--sand);padding:14px 0;"><strong>${escapeHtml(item.display_name)}</strong><p>${escapeHtml(item.body)}</p></div>`).join('')||'<p class="meta-line">No comments yet. Start the conversation.</p>'}<form onsubmit="submitComment(event,'${escapeHtml(postId)}')" style="display:grid;gap:10px;margin-top:18px;"><input id="comment-name" maxlength="60" placeholder="Your name" required><textarea id="comment-body" maxlength="2000" rows="3" placeholder="Write a comment…" required></textarea><button class="btn-dark" type="submit">Post Comment</button><span id="comment-message" class="meta-line" role="status" aria-live="polite"></span></form>`;
     }
-
-    async function submitComment(event,postId) {
+    async function submitComment(event,postId){
       event.preventDefault();
-      const {error}=await supabaseClient.from('article_comments').insert({
-        post_id:postId,display_name:document.getElementById('comment-name').value.trim(),body:document.getElementById('comment-body').value.trim()
-      });
       const msg=document.getElementById('comment-message');
-      if(error){msg.textContent=error.message;return;}
-      await loadComments(postId);
+      const values={post_id:postId,display_name:document.getElementById('comment-name').value.trim(),body:document.getElementById('comment-body').value.trim()};
+      if(!values.display_name||!values.body){msg.textContent='Please enter your name and comment.';return;}
+      try{const {error}=await supabaseClient.from('article_comments').insert(values);if(error)throw error;msg.textContent='Comment posted.';await loadComments(postId);}
+      catch(error){console.error('Comment submission failed:',error);msg.textContent='Your comment could not be posted. Please try again.';}
     }
-
-    function openDetail(id) {
-      const e = entries.find(item => item.id === id);
-      if (!e) return;
-      if (e.type === 'photo') { openLightbox(e.image, e.title); return; }
-
-      const allPub = published();
-      const idx = allPub.findIndex(x => x.id === id);
-      const prev = idx > 0 ? allPub[idx - 1] : null;
-      const next = idx >= 0 && idx < allPub.length - 1 ? allPub[idx + 1] : null;
-
-      let recipeBlock = '';
-      if (e.type === 'recipe') {
-        activeRecipeServings = e.baseServings || 4;
-        recipeBlock = `
+    function openDetail(id, updateRoute = true) {
+      const entry=entries.find(item=>item.id===id);
+      if(!entry || entry.status!=='published')return;
+      if(entry.type==='photo'){openLightbox(entry.image,entry.title);return;}
+      const pub=published(),idx=pub.findIndex(item=>item.id===id);
+      const prev=idx>0?pub[idx-1]:null,next=idx>=0&&idx<pub.length-1?pub[idx+1]:null;
+      const safeId=encodeURIComponent(String(entry.id));
+      const src=safeImageSource(entry.image);
+      const imageBlock=src ? `<div class="article-hero"><img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}"></div>` : '';
+      let recipeBlock='',dishLogBlock='';
+      if(entry.type==='recipe'){
+        activeRecipeServings=Number(entry.servings||entry.baseServings||4);
+        const prepLabel=entry.prepMinutes!==undefined ? Number(entry.prepMinutes)+' min' : (entry.prepTime||'—');
+        const cookLabel=entry.cookMinutes!==undefined ? Number(entry.cookMinutes)+' min' : (entry.cookTime||'—');
+        const sides=Array.isArray(entry.recommendedSides)?entry.recommendedSides:[];
+        const swaps=entry.substitutes&&typeof entry.substitutes==='object'?Object.entries(entry.substitutes):[];
+        const steps=Array.isArray(entry.steps)?entry.steps:[];
+        recipeBlock=`
           <div class="recipe-meta-grid">
-            <div><div class="recipe-meta-label">Prep Time</div><div class="recipe-meta-val">${e.prepTime || '20 min'}</div></div>
-            <div><div class="recipe-meta-label">Cook Time</div><div class="recipe-meta-val">${e.cookTime || '30 min'}</div></div>
-            <div><div class="recipe-meta-label">Difficulty</div><div class="recipe-meta-val">${e.difficulty || 'Easy'}</div></div>
-            <div><div class="recipe-meta-label">Season / Cuisine</div><div class="recipe-meta-val">${e.season || ''} ${e.cuisine ? '· ' + e.cuisine : ''}</div></div>
+            <div><div class="recipe-meta-label">Prep Time</div><div class="recipe-meta-val">${escapeHtml(prepLabel)}</div></div>
+            <div><div class="recipe-meta-label">Cook Time</div><div class="recipe-meta-val">${escapeHtml(cookLabel)}</div></div>
+            <div><div class="recipe-meta-label">Difficulty</div><div class="recipe-meta-val">${escapeHtml(entry.difficulty||'—')}</div></div>
+            <div><div class="recipe-meta-label">Season / Cuisine</div><div class="recipe-meta-val">${escapeHtml(entry.season||'')}${entry.cuisine?' · '+escapeHtml(entry.cuisine):''}</div></div>
           </div>
           <div class="recipe-columns">
-            <div>
-              <div class="eyebrow forest" style="margin-bottom: 10px;">Ingredients</div>
-              <div class="servings-control">
-                <span style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em;">Servings</span>
-                <button onclick="adjustServings('${e.id}', -1)">−</button>
-                <strong id="servings-count">${activeRecipeServings}</strong>
-                <button onclick="adjustServings('${e.id}', 1)">+</button>
-              </div>
-              <ul class="ingredient-list" id="recipe-ingredients-ul">
-                ${renderIngredients(e, activeRecipeServings)}
-              </ul>
+            <div><div class="eyebrow forest" style="margin-bottom:10px;">Ingredients</div>
+              <div class="servings-control"><span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">Servings</span><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),-1)">−</button><strong id="servings-count">${activeRecipeServings}</strong><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),1)">+</button></div>
+              <ul class="ingredient-list" id="recipe-ingredients-ul">${renderIngredients(entry,activeRecipeServings)}</ul>
+              ${entry.pantryStaples?.length?`<p class="meta-line" style="margin-top:14px;">Pantry staples: ${escapeHtml(entry.pantryStaples.join(', '))}</p>`:''}
+              ${swaps.length?`<div class="related-content"><span class="eyebrow forest">Useful substitutions</span>${swaps.map(([key,value])=>`<p style="margin-top:8px;font-size:13px;"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(value)}</p>`).join('')}</div>`:''}
             </div>
-            <div>
-              <div class="eyebrow forest" style="margin-bottom: 14px;">Method</div>
-              <ol class="step-list">
-                ${(e.steps || []).map(s => `<li>${s}</li>`).join('')}
-              </ol>
-              ${e.notes ? `<div style="background: var(--cream); padding: 18px; margin-top: 24px; border-left: 2px solid var(--forest); font-size: 14px;"><strong>Notes:</strong> ${e.notes}</div>` : ''}
+            <div><div class="eyebrow forest" style="margin-bottom:14px;">Method</div>
+              ${steps.length?`<ol class="step-list">${steps.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ol>`:'<p class="meta-line">The method will be added with the full recipe.</p>'}
+              ${entry.notes?`<div style="background:var(--cream);padding:18px;margin-top:24px;border-left:2px solid var(--forest);font-size:14px;"><strong>Notes:</strong> ${escapeHtml(entry.notes)}</div>`:''}
+              ${sides.length?`<div class="related-content"><span class="eyebrow forest">Recommended sides</span><ul style="margin:10px 0 0 18px;">${sides.map(side=>`<li>${escapeHtml(side)}</li>`).join('')}</ul></div>`:''}
             </div>
-          </div>
-        `;
+          </div>`;
+        dishLogBlock=`<section class="dish-log-box" aria-label="Reader recipe log"><span class="eyebrow forest">Reader Dish Log</span><h3 style="font-size:26px;margin:5px 0;">Made this recipe?</h3><p class="meta-line"><span id="dish-log-count">${dishLogStats[entry.id]?.count||0}</span> reader logs so far. Add a quick note about how it went.</p><div class="dish-log-controls"><select id="dish-log-vibe" aria-label="Choose a recipe vibe"><option value="weeknight_win">Weeknight Win</option><option value="crowd_pleaser">Crowd Pleaser</option><option value="swapped_ingredient">Swapped an Ingredient</option></select><button type="button" class="btn-dark" id="dish-log-button" onclick="logMadeThis(decodeURIComponent('${safeId}'))">I Made This</button></div><p id="dish-log-message" class="meta-line" role="status" aria-live="polite"></p></section>`;
       }
-
-      const paragraphs = (Array.isArray(e.body) ? e.body : String(e.body || '').split(/\n\s*\n/))
-        .filter(Boolean)
-        .map(p => `<p>${p}</p>`).join('');
-
-      document.getElementById('detail-container').innerHTML = `
-        <div style="margin-bottom: 24px;">
-          <button class="section-link" onclick="navigate('${e.type === 'photo' ? 'photography' : e.type === 'person' ? 'people' : e.type === 'restaurant' ? 'restaurants' : e.type === 'recipe' ? 'recipes' : e.type === 'travel' ? 'travel' : 'journal'}')">← Back</button>
-        </div>
-        <div class="article-header">
-          <span class="eyebrow">${e.category || e.type}${e.city ? ' · ' + e.city : ''}</span>
-          <h1>${e.title}</h1>
-          <div class="article-subtitle">${e.subtitle || ''}</div>
-          <div class="meta-line">By ${e.author || settings.editor} · ${e.date || ''}${e.readTime ? ' · ' + e.readTime : ''}${placeholderBadge(e)}</div>
-        </div>
-        <div class="article-hero"><img src="${e.image}" alt="${e.title}"></div>
-        <div class="article-credit">${e.credit || 'Editorial photograph'}</div>
-        <div class="article-shell">
-          <div class="article-body">
-            ${paragraphs}
-            ${e.quote ? `<blockquote class="pull-quote">${e.quote}</blockquote>` : ''}
-          </div>
-          ${recipeBlock}
-          <div class="article-share-nav">
-            <span class="eyebrow muted">Share this story</span>
-            <div style="display:flex; gap:10px;">
-              <button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href); this.textContent='Copied Link'">Copy Link</button>
-              <button class="btn-outline" onclick="openStudio('${e.id}')">Edit in Studio</button>
-            </div>
-          </div>
+      const paragraphs=(Array.isArray(entry.body)?entry.body:String(entry.body||'').split(/\n\s*\n/)).filter(Boolean).map(p=>`<p>${escapeHtml(p)}</p>`).join('');
+      const related=(entry.relatedIds||[]).map(relatedId=>pub.find(item=>item.id===relatedId)).filter(Boolean);
+      const relatedBlock=related.length?`<section class="related-content"><span class="eyebrow forest">Keep exploring</span><div>${related.map(item=>`<a href="#story=${encodeURIComponent(item.id)}" onclick="event.preventDefault();openDetail(decodeURIComponent('${encodeURIComponent(item.id)}'))">${escapeHtml(item.title)}</a>`).join('')}</div></section>`:'';
+      document.getElementById('detail-container').innerHTML=`
+        <div style="margin-bottom:24px;"><button class="section-link" onclick="navigate('${entry.type==='person'?'people':entry.type==='restaurant'?'restaurants':entry.type==='recipe'?'recipes':entry.type==='travel'?'travel':'journal'}')">← Back</button></div>
+        <div class="article-header"><span class="eyebrow">${escapeHtml(entry.category||entry.type)}${entry.city?' · '+escapeHtml(entry.city):''}</span><h1>${escapeHtml(entry.title)}</h1><div class="article-subtitle">${escapeHtml(entry.subtitle||'')}</div><div class="meta-line">By ${escapeHtml(entry.author||settings.editor)} · ${escapeHtml(entry.date||'')}${entry.readTime?' · '+escapeHtml(entry.readTime):''}</div></div>
+        ${imageBlock}${entry.credit?`<div class="article-credit">${escapeHtml(entry.credit)}</div>`:''}
+        <div class="article-shell"><div class="article-body">${paragraphs}${entry.quote?`<blockquote class="pull-quote">${escapeHtml(entry.quote)}</blockquote>`:''}</div>
+          ${recipeBlock}${dishLogBlock}${relatedBlock}
+          <div class="article-share-nav"><span class="eyebrow muted">Share this story</span><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href).then(()=>this.textContent='Copied Link')">Copy Link</button><button class="btn-outline" onclick="openStudio(decodeURIComponent('${safeId}'))">Edit in Studio</button></div></div>
           <div id="article-comments"></div>
-          <div class="prev-next">
-            <div>${prev ? `<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${prev.id}')">${prev.title}</div>` : ''}</div>
-            <div style="text-align:right;">${next ? `<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${next.id}')">${next.title}</div>` : ''}</div>
-          </div>
-        </div>
-      `;
-
+          <div class="prev-next"><div>${prev?`<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(prev.id)}'))">${escapeHtml(prev.title)}</div>`:''}</div><div style="text-align:right;">${next?`<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(next.id)}'))">${escapeHtml(next.title)}</div>`:''}</div></div>
+        </div>`;
       showPage('detail');
+      updatePageMetadata(entry.title,entry.subtitle||'A Table & Terrain story.',src);
+      if(updateRoute){const h='#story='+encodeURIComponent(entry.id);if(location.hash!==h)history.pushState({},'',h);}
       loadComments(id);
+      if(entry.type==='recipe')loadDishLogStats(id);
     }
-
-    function renderIngredients(recipe, servings) {
-      const ratio = servings / (recipe.baseServings || 4);
-      return (recipe.ingredients || []).map(i => {
-        const scaled = Math.round(i.qty * ratio * 100) / 100;
-        return `<li><strong>${scaled} ${i.unit}</strong> ${i.name}</li>`;
+    function renderIngredients(recipe,servings){
+      const base=Number(recipe.servings||recipe.baseServings||4),ratio=servings/(base||4);
+      return (recipe.ingredients||[]).map(item=>{
+        if(typeof item==='string')return `<li>${escapeHtml(item)}</li>`;
+        const qty=Number(item.qty),scaled=Number.isFinite(qty)?Math.round(qty*ratio*100)/100:'';
+        return `<li>${scaled!==''?`<strong>${scaled} ${escapeHtml(item.unit||'')}</strong> `:''}${escapeHtml(item.name||'')}</li>`;
       }).join('');
     }
-
-    function adjustServings(id, delta) {
-      const r = entries.find(x => x.id === id);
-      if (!r) return;
-      activeRecipeServings = Math.max(1, activeRecipeServings + delta);
-      document.getElementById('servings-count').textContent = activeRecipeServings;
-      document.getElementById('recipe-ingredients-ul').innerHTML = renderIngredients(r, activeRecipeServings);
+    function adjustServings(id,delta){
+      const recipe=entries.find(item=>item.id===id);if(!recipe)return;
+      activeRecipeServings=Math.max(1,activeRecipeServings+delta);
+      document.getElementById('servings-count').textContent=activeRecipeServings;
+      document.getElementById('recipe-ingredients-ul').innerHTML=renderIngredients(recipe,activeRecipeServings);
     }
-
-    function showPage(name) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById(`page-${name}`);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === name));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function showPage(name){
+      document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+      const target=document.getElementById(`page-${name}`);if(target)target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(link=>link.classList.toggle('active',link.dataset.page===name));
+      window.scrollTo({top:0,behavior:'smooth'});if(name==='home')updatePageMetadata();
     }
-
-    function navigate(page) {
-      if (page === 'home') renderHome();
-      if (page === 'journal') renderJournal();
-      if (page === 'recipes') renderRecipes();
-      if (page === 'restaurants') renderRestaurants();
-      if (page === 'people') renderPeople();
-      if (page === 'travel') renderTravel();
-      if (page === 'photography') renderPhotography();
-      if (page === 'community') renderCommunityPosts();
+    function navigate(page,updateRoute=true){
+      const valid=['home','journal','recipes','restaurants','people','travel','photography','about','community','detail'];
+      if(!valid.includes(page))page='home';
+      if(page==='home')renderHome();if(page==='journal')renderJournal();if(page==='recipes')renderRecipes();if(page==='restaurants')renderRestaurants();if(page==='people')renderPeople();if(page==='travel')renderTravel();if(page==='photography')renderPhotography();if(page==='community')renderCommunityPosts();
       showPage(page);
+      if(updateRoute){const h='#'+page;if(location.hash!==h)history.pushState({},'',h);}
     }
-
+    function routeFromLocation(){
+      const route=decodeURIComponent((location.hash||'').replace(/^#/,'')); 
+      if(route.startsWith('story=')){
+        const id=route.slice(6);
+        if(entries.some(item=>item.id===id&&item.status==='published'))openDetail(id,false);else navigate('home',false);
+        return;
+      }
+      const page=route.split(/[?&]/)[0];
+      navigate(['home','journal','recipes','restaurants','people','travel','photography','about','community'].includes(page)?page:'home',false);
+    }
     function openLightbox(src, cap) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-cap').textContent = cap || '';
@@ -1869,7 +1711,7 @@
 
     function saveSettings() {
       settings.name = document.getElementById('setting-name').value || 'TABLE & TERRAIN';
-      settings.editor = document.getElementById('setting-editor').value || '[Your Name]';
+      settings.editor = document.getElementById('setting-editor').value || 'The Editors';
       persist();
       applyBrand();
     }
@@ -1883,38 +1725,61 @@
       `).join('');
     }
 
-    function newEntry() {
-      document.getElementById('entry-id').value = '';
-      document.getElementById('entry-type').value = 'journal';
-      document.getElementById('entry-status').value = 'published';
-      document.getElementById('entry-title').value = '';
-      document.getElementById('entry-subtitle').value = '';
-      document.getElementById('entry-image').value = '';
-      document.getElementById('entry-meta').value = '';
-      document.getElementById('entry-date').value = new Date().toISOString().slice(0, 10);
-      document.getElementById('entry-body').value = '';
-      document.getElementById('entry-quote').value = '';
-      document.getElementById('entry-hero').checked = false;
-      document.getElementById('entry-pick').checked = false;
+    function newEntry(){
+      document.getElementById('entry-id').value='';
+      document.getElementById('entry-type').value='journal';
+      document.getElementById('entry-status').value='draft';
+      document.getElementById('entry-title').value='';
+      document.getElementById('entry-subtitle').value='';
+      document.getElementById('entry-image').value='';
+      document.getElementById('entry-meta').value='';
+      document.getElementById('entry-date').value=new Date().toISOString().slice(0,10);
+      document.getElementById('entry-body').value='';
+      document.getElementById('entry-quote').value='';
+      document.getElementById('entry-related').value='';
+      document.getElementById('entry-prep-minutes').value='';
+      document.getElementById('entry-cook-minutes').value='';
+      document.getElementById('entry-recipe-difficulty').value='Easy';
+      document.getElementById('entry-recipe-servings').value='4';
+      document.getElementById('entry-recipe-ingredients').value='';
+      document.getElementById('entry-pantry-staples').value='';
+      document.getElementById('entry-substitutes').value='';
+      document.getElementById('entry-recommended-sides').value='';
+      document.getElementById('entry-recipe-steps').value='';
+      document.getElementById('entry-recipe-notes').value='';
+      document.getElementById('entry-hero').checked=false;document.getElementById('entry-pick').checked=false;
+      document.getElementById('studio-save-message').textContent='';toggleRecipeFields();
     }
-
-    function loadEntryIntoForm(id) {
-      const e = entries.find(x => x.id === id);
-      if (!e) return;
-      document.getElementById('entry-id').value = e.id;
-      document.getElementById('entry-type').value = e.type;
-      document.getElementById('entry-status').value = e.status || 'published';
-      document.getElementById('entry-title').value = e.title || '';
-      document.getElementById('entry-subtitle').value = e.subtitle || '';
-      document.getElementById('entry-image').value = e.image || '';
-      document.getElementById('entry-meta').value = e.city || e.category || e.season || '';
-      document.getElementById('entry-date').value = e.date || '';
-      document.getElementById('entry-body').value = Array.isArray(e.body) ? e.body.join('\n\n') : (e.body || '');
-      document.getElementById('entry-quote').value = e.quote || '';
-      document.getElementById('entry-hero').checked = !!e.isHero;
-      document.getElementById('entry-pick').checked = !!e.isPick;
+    function loadEntryIntoForm(id){
+      const e=entries.find(item=>item.id===id);if(!e)return;
+      document.getElementById('entry-id').value=e.id;
+      document.getElementById('entry-type').value=e.type;
+      document.getElementById('entry-status').value=e.status||'draft';
+      document.getElementById('entry-title').value=e.title||'';
+      document.getElementById('entry-subtitle').value=e.subtitle||'';
+      document.getElementById('entry-image').value=e.image||'';
+      document.getElementById('entry-meta').value=e.city||e.category||e.season||'';
+      document.getElementById('entry-date').value=e.date||'';
+      document.getElementById('entry-body').value=Array.isArray(e.body)?e.body.join('\n\n'):(e.body||'');
+      document.getElementById('entry-quote').value=e.quote||'';
+      document.getElementById('entry-related').value=(e.relatedIds||[]).join(', ');
+      document.getElementById('entry-prep-minutes').value=e.prepMinutes??'';
+      document.getElementById('entry-cook-minutes').value=e.cookMinutes??'';
+      document.getElementById('entry-recipe-difficulty').value=e.difficulty||'Easy';
+      document.getElementById('entry-recipe-servings').value=e.servings||e.baseServings||4;
+      document.getElementById('entry-recipe-ingredients').value=(e.ingredients||[]).map(recipeIngredientName).join('\n');
+      document.getElementById('entry-pantry-staples').value=(e.pantryStaples||[]).join('\n');
+      document.getElementById('entry-substitutes').value=JSON.stringify(e.substitutes||{},null,2);
+      document.getElementById('entry-recommended-sides').value=(e.recommendedSides||[]).join('\n');
+      document.getElementById('entry-recipe-steps').value=(e.steps||[]).join('\n');
+      document.getElementById('entry-recipe-notes').value=e.notes||'';
+      document.getElementById('entry-hero').checked=!!e.isHero;document.getElementById('entry-pick').checked=!!e.isPick;
+      document.getElementById('studio-save-message').textContent='';toggleRecipeFields();
     }
-
+    function toggleRecipeFields(){
+      const panel=document.getElementById('recipe-structured-fields');
+      if(panel)panel.style.display=document.getElementById('entry-type').value==='recipe'?'block':'none';
+    }
     function handleImageUpload(evt) {
       const file = evt.target.files[0];
       if (!file) return;
@@ -1923,44 +1788,65 @@
       reader.readAsDataURL(file);
     }
 
-    async function saveEntry(evt) {
-      evt.preventDefault();
-      if (!(await refreshAuth())) { alert('Please sign in as the owner.'); return; }
-      const id = document.getElementById('entry-id').value || 'id_' + Date.now();
-      const type = document.getElementById('entry-type').value;
-      const isHero = document.getElementById('entry-hero').checked;
-      if (isHero) entries.forEach(x => x.isHero = false);
-
-      const obj = {
-        id,
-        type,
-        status: document.getElementById('entry-status').value,
-        title: document.getElementById('entry-title').value,
-        subtitle: document.getElementById('entry-subtitle').value,
-        image: document.getElementById('entry-image').value || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80',
-        category: document.getElementById('entry-meta').value || type,
-        city: type === 'restaurant' ? document.getElementById('entry-meta').value : undefined,
-        date: document.getElementById('entry-date').value,
-        body: document.getElementById('entry-body').value.split(/\n\s*\n/).filter(Boolean),
-        quote: document.getElementById('entry-quote').value,
-        author: settings.editor,
-        isHero,
-        isPick: document.getElementById('entry-pick').checked,
-        placeholder: false
+    async function saveEntry(event){
+      event.preventDefault();
+      const message=document.getElementById('studio-save-message');
+      const submit=document.querySelector('#studio-form button[type="submit"]');
+      if(!(await refreshAuth())){message.textContent='Please sign in using the authorized owner account.';return;}
+      const id=document.getElementById('entry-id').value||'story-'+crypto.randomUUID();
+      const type=document.getElementById('entry-type').value;
+      const title=document.getElementById('entry-title').value.trim();
+      const bodyText=document.getElementById('entry-body').value.trim();
+      if(!['journal','recipe','restaurant','person','travel','photo'].includes(type)){message.textContent='Choose a valid content type.';return;}
+      if(!title||!bodyText){message.textContent='A headline and body text are required before saving.';return;}
+      const lines=field=>document.getElementById(field).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+      let substitutes={};
+      if(type==='recipe'){
+        const raw=document.getElementById('entry-substitutes').value.trim();
+        if(raw){try{substitutes=JSON.parse(raw);if(!substitutes||Array.isArray(substitutes)||typeof substitutes!=='object')throw new Error('Use a JSON object.');}
+          catch(error){message.textContent='Substitutes must be a valid JSON object: '+error.message;return;}}
+        if(!lines('entry-recipe-ingredients').length){message.textContent='Add at least one recipe ingredient.';return;}
+      }
+      const category=document.getElementById('entry-meta').value.trim()||type;
+      const obj={
+        id,type,status:document.getElementById('entry-status').value,title,
+        subtitle:document.getElementById('entry-subtitle').value.trim(),
+        image:document.getElementById('entry-image').value.trim(),
+        category,city:type==='restaurant'?category:undefined,
+        date:document.getElementById('entry-date').value,
+        body:bodyText.split(/\n\s*\n/).map(v=>v.trim()).filter(Boolean),
+        quote:document.getElementById('entry-quote').value.trim(),
+        author:settings.editor||'The Editors',
+        isHero:document.getElementById('entry-hero').checked,
+        isPick:document.getElementById('entry-pick').checked,
+        relatedIds:document.getElementById('entry-related').value.split(',').map(v=>v.trim()).filter(Boolean)
       };
-
-      const existingIdx = entries.findIndex(x => x.id === id);
-      if (existingIdx >= 0) entries[existingIdx] = { ...entries[existingIdx], ...obj };
-      else entries.unshift(obj);
-
-      const {error}=await supabaseClient.from('editorial_posts').upsert({id,content:obj,status:obj.status,created_by:currentUser.id});
-      if(error){alert('Database save failed: '+error.message);return;}
-      persist();
-      renderStudioList();
-      navigate('home');
-      document.getElementById('entry-id').value = id;
+      if(type==='recipe'){
+        obj.prepMinutes=Number(document.getElementById('entry-prep-minutes').value||0);
+        obj.cookMinutes=Number(document.getElementById('entry-cook-minutes').value||0);
+        obj.difficulty=document.getElementById('entry-recipe-difficulty').value;
+        obj.servings=Number(document.getElementById('entry-recipe-servings').value||4);
+        obj.ingredients=lines('entry-recipe-ingredients');
+        obj.pantryStaples=lines('entry-pantry-staples');
+        obj.substitutes=substitutes;
+        obj.recommendedSides=lines('entry-recommended-sides');
+        obj.steps=lines('entry-recipe-steps');
+        obj.notes=document.getElementById('entry-recipe-notes').value.trim();
+      }
+      if(obj.image&&!safeImageSource(obj.image)){message.textContent='Image URLs must use HTTP(S) or a supported image upload.';return;}
+      if(obj.image.startsWith('data:')&&obj.image.length>7_000_000){message.textContent='Please use an image smaller than 5 MB.';return;}
+      submit.disabled=true;submit.textContent='Saving…';message.textContent='Saving to the publication database…';
+      try{
+        const {error}=await supabaseClient.from('editorial_posts').upsert({id,content:obj,status:obj.status,created_by:currentUser.id});
+        if(error)throw error;
+        const loaded=await loadEditorialPosts();if(!loaded.ok)throw loaded.error||new Error('The saved story could not be reloaded.');
+        renderStudioList();message.textContent='Saved successfully to Supabase.';
+        document.getElementById('entry-id').value=id;navigate('home');
+      }catch(error){
+        console.error('Publication save failed:',error);
+        message.textContent='Could not save this entry. '+(error?.message||'Please try again.');
+      }finally{submit.disabled=false;submit.textContent='Save Entry';}
     }
-
     function previewCurrentEntry() {
       const id = document.getElementById('entry-id').value;
       if (id) { closeStudio(); openDetail(id); }
@@ -2085,6 +1971,109 @@
         'CSV backup created. Keep this file private; it contains email addresses and personal unsubscribe links.';
     }
 
+
+    function renderTestKitchenPoll(){
+      const labels={banana_bread:'Brown Butter Banana Bread',chili_oil_noodles:'Crispy Chili Oil Noodles'};
+      const total=testKitchenCounts.banana_bread+testKitchenCounts.chili_oil_noodles;
+      const voted=readStoredJson('tt-poll-voted-'+TEST_KITCHEN_POLL_SLUG,false);
+      const host=document.getElementById('test-kitchen-results');if(!host)return;
+      host.innerHTML=['banana_bread','chili_oil_noodles'].map(key=>{
+        const count=testKitchenCounts[key]||0,pct=total?Math.round(count*100/total):0;
+        return `<div class="poll-result-row"><div><span>${escapeHtml(labels[key])}</span><div class="poll-track"><div class="poll-fill" style="width:${pct}%"></div></div></div><div class="poll-percent">${pct}%</div></div>`;
+      }).join('')+`<p class="meta-line">${total} ${total===1?'vote':'votes'} so far.${voted?' Your vote has been recorded.':''}</p>`;
+      ['poll-choice-banana','poll-choice-noodles'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=!!voted;});
+    }
+    async function loadTestKitchenPoll(){
+      const {data,error}=await supabaseClient.from('test_kitchen_votes').select('choice_key').eq('poll_slug',TEST_KITCHEN_POLL_SLUG);
+      if(error){document.getElementById('test-kitchen-results').textContent='The reader poll is temporarily unavailable.';return;}
+      testKitchenCounts={banana_bread:0,chili_oil_noodles:0};
+      (data||[]).forEach(row=>{if(Object.hasOwn(testKitchenCounts,row.choice_key))testKitchenCounts[row.choice_key]++;});
+      renderTestKitchenPoll();
+    }
+    async function castTestKitchenVote(choice){
+      const msg=document.getElementById('test-kitchen-message');
+      if(!['banana_bread','chili_oil_noodles'].includes(choice))return;
+      if(readStoredJson('tt-poll-voted-'+TEST_KITCHEN_POLL_SLUG,false)){msg.textContent='You have already voted in this poll.';renderTestKitchenPoll();return;}
+      msg.textContent='Recording your vote…';
+      const {error}=await supabaseClient.from('test_kitchen_votes').insert({poll_slug:TEST_KITCHEN_POLL_SLUG,choice_key:choice,voter_key:browserVoterKey('poll-'+TEST_KITCHEN_POLL_SLUG)});
+      if(error){
+        msg.textContent=error.code==='23505'?'Your vote has already been counted.':'Your vote could not be saved. Please try again.';
+        if(error.code==='23505')try{localStorage.setItem('tt-poll-voted-'+TEST_KITCHEN_POLL_SLUG,'true');}catch{}
+        await loadTestKitchenPoll();return;
+      }
+      try{localStorage.setItem('tt-poll-voted-'+TEST_KITCHEN_POLL_SLUG,'true');}catch{}
+      msg.textContent='Thank you — your vote has been recorded.';await loadTestKitchenPoll();
+    }
+    async function loadDishLogStats(recipeId=''){
+      let query=supabaseClient.from('reader_dish_logs').select('recipe_id,vibe');if(recipeId)query=query.eq('recipe_id',recipeId);
+      const {data,error}=await query;if(error){console.warn('Recipe activity unavailable:',error.message);return;}
+      if(recipeId)delete dishLogStats[recipeId];else dishLogStats={};
+      (data||[]).forEach(row=>{
+        if(!dishLogStats[row.recipe_id])dishLogStats[row.recipe_id]={count:0,vibes:{weeknight_win:0,crowd_pleaser:0,swapped_ingredient:0}};
+        dishLogStats[row.recipe_id].count++;dishLogStats[row.recipe_id].vibes[row.vibe]=(dishLogStats[row.recipe_id].vibes[row.vibe]||0)+1;
+      });
+      if(recipeId){const count=document.getElementById('dish-log-count');if(count)count.textContent=String(dishLogStats[recipeId]?.count||0);}
+      else renderHome();
+      const button=document.getElementById('dish-log-button'),msg=document.getElementById('dish-log-message');
+      if(recipeId&&readStoredJson('tt-made-'+recipeId,false)&&button){button.disabled=true;button.textContent='Already logged';if(msg)msg.textContent='Your reader log is saved on this browser.';}
+    }
+    async function logMadeThis(recipeId){
+      const msg=document.getElementById('dish-log-message'),button=document.getElementById('dish-log-button'),vibe=document.getElementById('dish-log-vibe')?.value;
+      if(!recipeId||!['weeknight_win','crowd_pleaser','swapped_ingredient'].includes(vibe))return;
+      if(readStoredJson('tt-made-'+recipeId,false)){if(msg)msg.textContent='You have already logged this recipe on this browser.';return;}
+      if(button){button.disabled=true;button.textContent='Saving…';}
+      try{
+        const {error}=await supabaseClient.from('reader_dish_logs').insert({recipe_id:recipeId,vibe,voter_key:browserVoterKey('recipe-'+recipeId)});
+        if(error&&error.code!=='23505')throw error;
+        try{localStorage.setItem('tt-made-'+recipeId,'true');}catch{}
+        if(msg)msg.textContent='Thanks for cooking along — your dish log has been counted.';
+        if(button)button.textContent='Already logged';await loadDishLogStats(recipeId);
+      }catch(error){console.error('Reader dish log failed:',error);if(msg)msg.textContent='Your dish log could not be saved. Please try again.';if(button){button.disabled=false;button.textContent='I Made This';}}
+    }
+    function togglePantryChip(button){
+      const ingredient=button.dataset.ingredient;
+      if(selectedPantryIngredients.has(ingredient)){selectedPantryIngredients.delete(ingredient);button.classList.remove('is-active');button.setAttribute('aria-pressed','false');}
+      else{selectedPantryIngredients.add(ingredient);button.classList.add('is-active');button.setAttribute('aria-pressed','true');}
+    }
+    function matchIngredient(ingredient,pantry){
+      const normalized=normalizeIngredient(ingredient);
+      return !!normalized&&pantry.some(value=>{const candidate=normalizeIngredient(value);return candidate===normalized||candidate.includes(normalized)||normalized.includes(candidate);});
+    }
+    async function searchPantryRecipes(){
+      const output=document.getElementById('pantry-output'),note=document.getElementById('pantry-assistant-note'),button=document.getElementById('find-recipes-btn');
+      note.hidden=true;note.textContent='';
+      const typed=document.getElementById('pantry-input').value.split(',').map(value=>value.trim()).filter(Boolean);
+      const ingredients=[...new Set([...selectedPantryIngredients,...typed])],maxMinutes=Number(document.getElementById('pantry-max-time').value||45);
+      if(!ingredients.length){output.innerHTML=emptyState('Add at least one ingredient.','Choose a few chips or type a comma-separated list.');return;}
+      const pantry=ingredients.map(normalizeIngredient).filter(Boolean);
+      const matches=published('recipe').map(recipe=>{
+        const list=(recipe.ingredients||[]).map(recipeIngredientName).filter(Boolean),staples=(recipe.pantryStaples||[]).map(String);
+        const missing=list.filter(item=>!matchIngredient(item,pantry)&&!matchIngredient(item,staples));
+        const have=list.filter(item=>!missing.includes(item));
+        return {recipe,missing,have,total:recipeMinutes(recipe)||999,difficulty:recipe.difficulty||'Medium'};
+      }).filter(match=>match.recipe.ingredients?.length&&match.total<=maxMinutes)
+        .sort((a,b)=>a.missing.length-b.missing.length||a.total-b.total||
+          (a.difficulty==='Easy'?0:a.difficulty==='Medium'?1:2)-(b.difficulty==='Easy'?0:b.difficulty==='Medium'?1:2)).slice(0,3);
+      if(!matches.length){output.innerHTML=emptyState('No published structured recipes fit that search yet.','Try a longer time limit or check back after more recipes are added to the Test Kitchen.');return;}
+      const catalog=matches.map(m=>({id:m.recipe.id,title:m.recipe.title,difficulty:m.difficulty,totalMinutes:m.total,have:m.have,missing:m.missing,substitutes:m.recipe.substitutes||{},recommendedSides:m.recipe.recommendedSides||[]}));
+      output.innerHTML=matches.map((m,index)=>{
+        const swaps=m.missing.map(item=>{const found=Object.entries(m.recipe.substitutes||{}).find(([key])=>normalizeIngredient(key)===normalizeIngredient(item));return found?`<li><strong>${escapeHtml(item)}:</strong> ${escapeHtml(found[1])}</li>`:'';}).filter(Boolean).join('');
+        const sides=(m.recipe.recommendedSides||[]).slice(0,2);
+        return `<article class="pantry-match"><span class="eyebrow forest">Match 0${index+1} · ${escapeHtml(m.difficulty)} · ${m.total} min</span><h3>${escapeHtml(m.recipe.title)}</h3><p><strong>You have:</strong> ${escapeHtml(m.have.join(', ')||'No listed ingredients yet')}</p><p><strong>Still needed:</strong> ${escapeHtml(m.missing.join(', ')||'Nothing — you have the listed ingredients and pantry staples.')}</p><p>${m.missing.length?'A practical match with '+m.missing.length+' missing '+(m.missing.length===1?'ingredient.':'ingredients.'):'Strong match: everything on the recipe list is covered.'}</p>${swaps?`<p><strong>Possible swaps</strong></p><ul>${swaps}</ul>`:''}${sides.length?`<p><strong>Suggested sides:</strong> ${escapeHtml(sides.join(' · '))}</p>`:''}<button type="button" class="section-link" style="margin-top:10px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(m.recipe.id)}'))">Open recipe →</button></article>`;
+      }).join('');
+      button.disabled=true;button.textContent='Matching…';
+      try{
+        const response=await fetch(PANTRY_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY},body:JSON.stringify({ingredients,maxMinutes,recipes:catalog})});
+        const data=await response.json().catch(()=>({}));
+        if(response.ok&&data.assistantNote){note.textContent=data.assistantNote;note.hidden=false;}
+        else if(data.code==='missing_api_key'){note.textContent='Instant recipe matching is working. The AI chef’s extra notes will switch on after the private OpenAI key is added to Supabase.';note.hidden=false;}
+      }catch(error){console.info('Optional AI note service unavailable; local recipe matching remains active.');}
+      finally{button.disabled=false;button.textContent='Find easiest recipes';}
+    }
+    document.querySelectorAll('#ingredient-chips [data-ingredient]').forEach(button=>{
+      button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>togglePantryChip(button));
+    });
+
     function exportData() {
       const blob = new Blob([JSON.stringify({ settings, entries }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2115,8 +2104,14 @@
         renderNewsletterSubscribers();
       }
     });
-    // Public visitors only receive rows permitted by the published-post RLS policy.
-    loadEditorialPosts().catch(error => console.warn('Public editorial content could not be loaded:', error));
+    window.addEventListener('hashchange', routeFromLocation);
+    loadEditorialPosts().then(result => {
+      if (result.ok) {
+        loadDishLogStats().catch(console.error);
+        loadTestKitchenPoll().catch(console.error);
+        routeFromLocation();
+      }
+    }).catch(error => console.warn('Public editorial content could not be loaded:', error));
     handleNewsletterUnsubscribeRoute();
   </script>
 </body>
