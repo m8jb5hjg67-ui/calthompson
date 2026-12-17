@@ -1827,9 +1827,9 @@
       button.disabled = true;
       button.textContent = 'Removing…';
       try {
-        const { error } = await supabaseClient.rpc('unsubscribe_newsletter', {
-          subscriber_token: pendingNewsletterUnsubscribeToken
-        });
+        const { error } = await supabaseClient
+          .from('newsletter_unsubscribe_requests')
+          .insert({ subscriber_token: pendingNewsletterUnsubscribeToken });
         if (error) throw error;
         message.textContent = 'You’re unsubscribed. Your address has been removed from The Dispatch list.';
         pendingNewsletterUnsubscribeToken = null;
