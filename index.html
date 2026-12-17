@@ -1717,12 +1717,20 @@
     }
 
     function renderStudioList() {
-      document.getElementById('studio-entries-list').innerHTML = entries.map(e => `
-        <div class="studio-item" onclick="loadEntryIntoForm('${e.id}')">
-          <div class="eyebrow muted">${e.type} · ${e.status}</div>
-          <div class="serif" style="font-size:19px;">${e.title}</div>
-        </div>
-      `).join('');
+      const host = document.getElementById('studio-entries-list');
+      if (!host) return;
+      if (!entries.length) {
+        host.innerHTML = '<p class="meta-line">No saved entries yet. Start with + New Entry.</p>';
+        return;
+      }
+      host.innerHTML = entries.map(entry => {
+        const safeId = encodeURIComponent(String(entry.id)).replace(/'/g, '%27');
+        return `
+          <div class="studio-item" onclick="loadEntryIntoForm(decodeURIComponent('${safeId}'))">
+            <div class="eyebrow muted">${escapeHtml(entry.type)} · ${escapeHtml(entry.status)}</div>
+            <div class="serif" style="font-size:19px;">${escapeHtml(entry.title)}</div>
+          </div>`;
+      }).join('');
     }
 
     function newEntry(){
@@ -2105,6 +2113,7 @@
       }
     });
     window.addEventListener('hashchange', routeFromLocation);
+    window.addEventListener('popstate', routeFromLocation);
     loadEditorialPosts().then(result => {
       if (result.ok) {
         loadDishLogStats().catch(console.error);
