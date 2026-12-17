@@ -116,7 +116,7 @@ create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   new.updated_at = now();
   return new;
@@ -202,7 +202,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   delete from public.newsletter_subscribers
   where unsubscribe_token = new.subscriber_token;
@@ -212,7 +212,7 @@ begin
 
   return null;
 end;
-$;
+$$;
 
 revoke all on function public.process_newsletter_unsubscribe_request() from public, anon, authenticated;
 
@@ -220,3 +220,61 @@ drop trigger if exists process_newsletter_unsubscribe_request on public.newslett
 create trigger process_newsletter_unsubscribe_request
 after insert on public.newsletter_unsubscribe_requests
 for each row execute function public.process_newsletter_unsubscribe_request();
+
+
+
+-- Reader engagement: one poll vote and one "I made this" log per browser UUID.
+-- RLS restricts reading to the countable fields and inserts to approved choices.
+
+create table if not exists public.test_kitchen_votes (
+  id uuid primary key default gen_random_uuid(),
+  poll_slug text not null,
+  choice_key text not null check (choice_key in ('banana_bread','chili_oil_noodles')),
+  voter_key uuid not null,
+  created_at timestamptz not null default now(),
+  constraint test_kitchen_votes_one_per_browser unique (poll_slug, voter_key),
+  constraint test_kitchen_votes_poll_slug check (poll_slug = 'winter-2026')
+);
+alter table public.test_kitchen_votes enable row level security;
+revoke all on table public.test_kitchen_votes from anon, authenticated;
+grant select (poll_slug, choice_key) on public.test_kitchen_votes to anon, authenticated;
+grant insert (poll_slug, choice_key, voter_key) on public.test_kitchen_votes to anon, authenticated;
+drop policy if exists "Readers can see Test Kitchen poll totals" on public.test_kitchen_votes;
+create policy "Readers can see Test Kitchen poll totals" on public.test_kitchen_votes
+for select to anon, authenticated using (true);
+drop policy if exists "Readers can vote in the active Test Kitchen poll" on public.test_kitchen_votes;
+create policy "Readers can vote in the active Test Kitchen poll" on public.test_kitchen_votes
+for insert to anon, authenticated with check (
+  poll_slug = 'winter-2026'
+  and choice_key in ('banana_bread','chili_oil_noodles')
+  and voter_key is not null
+);
+create index if not exists test_kitchen_votes_poll_choice_idx
+on public.test_kitchen_votes (poll_slug, choice_key);
+
+create table if not exists public.reader_dish_logs (
+  id uuid primary key default gen_random_uuid(),
+  recipe_id text not null references public.editorial_posts(id) on delete cascade,
+  vibe text not null check (vibe in ('weeknight_win','crowd_pleaser','swapped_ingredient')),
+  voter_key uuid not null,
+  created_at timestamptz not null default now(),
+  constraint reader_dish_logs_one_per_recipe_per_browser unique (recipe_id, voter_key)
+);
+alter table public.reader_dish_logs enable row level security;
+revoke all on table public.reader_dish_logs from anon, authenticated;
+grant select (recipe_id, vibe) on public.reader_dish_logs to anon, authenticated;
+grant insert (recipe_id, vibe, voter_key) on public.reader_dish_logs to anon, authenticated;
+drop policy if exists "Readers can see published recipe activity" on public.reader_dish_logs;
+create policy "Readers can see published recipe activity" on public.reader_dish_logs
+for select to anon, authenticated using (
+  exists (select 1 from public.editorial_posts p
+    where p.id = recipe_id and p.status = 'published' and p.content ->> 'type' = 'recipe')
+);
+drop policy if exists "Readers can log making published recipes" on public.reader_dish_logs;
+create policy "Readers can log making published recipes" on public.reader_dish_logs
+for insert to anon, authenticated with check (
+  vibe in ('weeknight_win','crowd_pleaser','swapped_ingredient')
+  and exists (select 1 from public.editorial_posts p
+    where p.id = recipe_id and p.status = 'published' and p.content ->> 'type' = 'recipe')
+);
+create index if not exists reader_dish_logs_recipe_vibe_idx on public.reader_dish_logs (recipe_id, vibe);
