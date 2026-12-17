@@ -179,15 +179,42 @@ using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
 create index if not exists newsletter_subscribers_created_at_idx
 on public.newsletter_subscribers (created_at desc);
 
-create or replace function public.unsubscribe_newsletter(subscriber_token uuid)
-returns void
-language sql
+create table if not exists public.newsletter_unsubscribe_requests (
+  id uuid primary key default gen_random_uuid(),
+  subscriber_token uuid not null,
+  requested_at timestamptz not null default now()
+);
+
+alter table public.newsletter_unsubscribe_requests enable row level security;
+revoke all on table public.newsletter_unsubscribe_requests from anon, authenticated;
+grant insert (subscriber_token) on table public.newsletter_unsubscribe_requests to anon, authenticated;
+
+drop policy if exists "Anyone can request a newsletter unsubscribe" on public.newsletter_unsubscribe_requests;
+create policy "Anyone can request a newsletter unsubscribe"
+on public.newsletter_unsubscribe_requests for insert
+to anon, authenticated
+with check (subscriber_token is not null);
+
+create or replace function public.process_newsletter_unsubscribe_request()
+returns trigger
+language plpgsql
 security definer
 set search_path = ''
-as $$
+as $
+begin
   delete from public.newsletter_subscribers
-  where unsubscribe_token = subscriber_token;
-$$;
+  where unsubscribe_token = new.subscriber_token;
 
-revoke all on function public.unsubscribe_newsletter(uuid) from public;
-grant execute on function public.unsubscribe_newsletter(uuid) to anon, authenticated;
+  delete from public.newsletter_unsubscribe_requests
+  where id = new.id;
+
+  return null;
+end;
+$;
+
+revoke all on function public.process_newsletter_unsubscribe_request() from public, anon, authenticated;
+
+drop trigger if exists process_newsletter_unsubscribe_request on public.newsletter_unsubscribe_requests;
+create trigger process_newsletter_unsubscribe_request
+after insert on public.newsletter_unsubscribe_requests
+for each row execute function public.process_newsletter_unsubscribe_request();
