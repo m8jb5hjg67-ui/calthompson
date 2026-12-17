@@ -23,6 +23,11 @@ function allowRequest(ip: string) {
   }
   if (bucket.count >= MAX_REQUESTS_PER_WINDOW) return false;
   bucket.count += 1;
+  if (requestBuckets.size > 1_500) {
+    for (const [key, value] of requestBuckets) {
+      if (now - value.startedAt > WINDOW_MS * 2) requestBuckets.delete(key);
+    }
+  }
   return true;
 }
 
@@ -69,9 +74,18 @@ Deno.serve(async (request: Request) => {
     });
   }
 
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(contentLength) && contentLength > 32_000) {
+    return jsonResponse(413, { error: "That request is too large. Please shorten the ingredient list." });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (rawBody.length > 32_000) {
+      return jsonResponse(413, { error: "That request is too large. Please shorten the ingredient list." });
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return jsonResponse(400, { error: "Send a valid JSON request." });
   }
