@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TABLE &amp; TERRAIN — Independent Culinary &amp; Culture Publication</title>
+  <meta name="description" content="An independent culinary and culture publication exploring gastronomy, recipes, restaurants, people, travel, and photography.">
+  <meta property="og:title" content="TABLE &amp; TERRAIN — Independent Culinary &amp; Culture Publication">
+  <meta property="og:description" content="Long-form food journalism, original recipes, restaurant profiles, and visual essays.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1B19'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23FBF9F5'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FBF9F5;
+      --cream: #F3EFE7;
+      --sand: #E5DED2;
+      --charcoal: #1C1B19;
+      --ink-soft: #4B4742;
+      --muted: #78716A;
+      --burgundy: #6B272E;
+      --forest: #2C3E32;
+      --terracotta: #A65E46;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max: 1320px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; background: var(--ivory); color: var(--charcoal); }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--charcoal);
+      background: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--sand); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, textarea, select { font-family: inherit; font-size: 14px; color: var(--charcoal); }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .eyebrow.burgundy { color: var(--burgundy); }
+    .eyebrow.forest { color: var(--forest); }
+    .eyebrow.muted { color: var(--muted); }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .placeholder-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--sand);
+      color: var(--muted);
+      background: var(--ivory);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Header / Masthead */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .header-meta { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+    }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .btn-studio {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--charcoal);
+      transition: all 0.25s var(--ease);
+    }
+    .btn-studio:hover { background: var(--charcoal); color: var(--ivory); }
+
+    .nav-bar {
+      border-top: 1px solid rgba(229, 222, 210, 0.65);
+      padding: 10px 28px;
+    }
+    .nav-links {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .nav-link {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--charcoal);
+      border-bottom-color: var(--charcoal);
+    }
+
+    /* Page Sections */
+    .page { display: none; padding: 48px 0 96px; animation: fadeIn 0.35s var(--ease); }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--charcoal);
+      padding-bottom: 14px;
+      margin-bottom: 36px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: clamp(28px, 3vw, 40px); }
+    .section-link {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--sand);
+      padding-bottom: 2px;
+    }
+    .section-link:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+    /* Home Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 72px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--sand);
+    }
+    .hero-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .hero-media img { transition: transform 0.7s var(--ease); }
+    .hero-media:hover img { transform: scale(1.03); }
+    .hero-content h1 {
+      font-size: clamp(38px, 4.4vw, 60px);
+      margin: 14px 0 18px;
+      cursor: pointer;
+    }
+    .hero-content h1:hover { color: var(--burgundy); }
+    .hero-excerpt {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 48ch;
+    }
+    .meta-line {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Editorial Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .grid-asymmetric { display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; }
+
+    .card { cursor: pointer; }
+    .card-img { overflow: hidden; margin-bottom: 16px; background: var(--sand); }
+    .card-img.ratio-4-3 { aspect-ratio: 4 / 3; }
+    .card-img.ratio-3-4 { aspect-ratio: 3 / 4; }
+    .card-img.ratio-16-10 { aspect-ratio: 16 / 10; }
+    .card-img img { transition: transform 0.6s var(--ease); }
+    .card:hover .card-img img { transform: scale(1.035); }
+    .card h3 { font-size: 25px; margin: 8px 0 10px; line-height: 1.18; }
+    .card:hover h3 { color: var(--burgundy); }
+    .card p { font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; }
+
+    .band-cream {
+      background: var(--cream);
+      padding: 64px 0;
+      margin: 64px 0;
+      border-top: 1px solid var(--sand);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    /* Editor's Picks Strip */
+    .picks-list { border-top: 1px solid var(--sand); }
+    .pick-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 20px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--sand);
+      cursor: pointer;
+    }
+    .pick-num { font-family: var(--serif); font-size: 26px; color: var(--muted); }
+    .pick-row h4 { font-size: 24px; }
+    .pick-row:hover h4 { color: var(--burgundy); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--sand);
+    }
+    .filter-input, .filter-select {
+      padding: 9px 14px;
+      border: 1px solid var(--sand);
+      background: #fff;
+      min-width: 170px;
+    }
+    .filter-pill {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--sand);
+      color: var(--ink-soft);
+      transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-color: var(--charcoal);
+    }
+
+    /* Photography Masonry */
+    .photo-grid {
+      columns: 3 300px;
+      column-gap: 24px;
+    }
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .photo-item img { width: 100%; height: auto; }
+    .photo-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Newsletter */
+    .newsletter-box {
+      background: var(--forest);
+      color: var(--ivory);
+      padding: 64px 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: 72px;
+    }
+    .newsletter-box h2 { font-size: clamp(30px, 3.2vw, 44px); margin: 10px 0 12px; }
+    .newsletter-box p { color: rgba(251, 249, 245, 0.8); max-width: 46ch; }
+    .newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 210px;
+      padding: 13px 16px;
+      border: 1px solid rgba(251, 249, 245, 0.35);
+      background: transparent;
+      color: var(--ivory);
+    }
+    .newsletter-form input::placeholder { color: rgba(251, 249, 245, 0.6); }
+    .btn-light {
+      padding: 13px 24px;
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .btn-dark {
+      padding: 11px 22px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .btn-outline {
+      padding: 10px 20px;
+      border: 1px solid var(--charcoal);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Article / Detail View */
+    .article-shell { max-width: 780px; margin: 0 auto; }
+    .article-header { text-align: center; margin-bottom: 40px; }
+    .article-header h1 { font-size: clamp(36px, 5vw, 56px); margin: 16px 0; }
+    .article-subtitle { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink-soft); margin-bottom: 20px; }
+    .article-hero { aspect-ratio: 16 / 10; margin: 0 auto 14px; max-width: 1040px; overflow: hidden; }
+    .article-credit { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 44px; }
+    .article-body { font-family: var(--serif); font-size: 20px; line-height: 1.75; color: var(--charcoal); }
+    .article-body p { margin-bottom: 24px; }
+    .article-body p:first-of-type::first-letter {
+      font-size: 62px;
+      float: left;
+      line-height: 0.82;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--burgundy);
+    }
+    .pull-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.3;
+      color: var(--burgundy);
+      border-left: 2px solid var(--burgundy);
+      padding: 8px 0 8px 28px;
+      margin: 40px 0;
+    }
+
+    /* Recipe Box */
+    .recipe-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--charcoal);
+      border-bottom: 1px solid var(--sand);
+      padding: 18px 0;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .recipe-meta-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .recipe-meta-val { font-family: var(--serif); font-size: 22px; margin-top: 4px; }
+    .recipe-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 44px;
+      margin-top: 32px;
+    }
+    .servings-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--sand);
+      padding: 4px 10px;
+      margin-bottom: 18px;
+    }
+    .servings-control button { font-size: 18px; padding: 0 6px; }
+    .ingredient-list { list-style: none; }
+    .ingredient-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--sand);
+      font-size: 14px;
+    }
+    .step-list { list-style: none; counter-reset: steps; }
+    .step-list li {
+      counter-increment: steps;
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 22px;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    /* Article Footer Nav */
+    .article-share-nav {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--charcoal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .prev-next {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--sand);
+    }
+
+    /* About Page */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* CMS Studio Modal / Overlay */
+    .studio-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 27, 25, 0.55);
+      z-index: 100;
+      overflow-y: auto;
+      padding: 32px 16px;
+    }
+    .studio-overlay.open { display: block; }
+    .studio-panel {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--ivory);
+      border: 1px solid var(--charcoal);
+      padding: 36px;
+    }
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--charcoal);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+    }
+    .studio-list {
+      border-right: 1px solid var(--sand);
+      padding-right: 20px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .studio-item {
+      padding: 12px;
+      border-bottom: 1px solid var(--sand);
+      cursor: pointer;
+    }
+    .studio-item:hover, .studio-item.selected { background: var(--cream); }
+    .studio-form-row { margin-bottom: 16px; }
+    .studio-form-row label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .studio-form-row input,
+    .studio-form-row textarea,
+    .studio-form-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--sand);
+      background: #fff;
+    }
+    .studio-form-row textarea { min-height: 110px; resize: vertical; }
+    .studio-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 27, 25, 0.94);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      flex-direction: column;
+      color: var(--ivory);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 78vh; width: auto; height: auto; }
+    .lightbox-cap { margin-top: 16px; font-size: 13px; color: rgba(251, 249, 245, 0.85); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--charcoal);
+      background: var(--cream);
+      padding: 56px 0 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--sand);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+
+    /* Community, reader feedback, recipe tools and quiet Studio access */
+    .tool-panel { background: #F3EFE7; border: 1px solid var(--sand); padding: 26px; margin: 30px 0 38px; }
+    .tool-panel h3 { font-size: 27px; margin: 5px 0 8px; }
+    .tool-panel p { color: var(--ink-soft); font-size: 13px; max-width: 70ch; }
+    .tool-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+    .tool-row input, .tool-row select { padding: 11px 13px; border: 1px solid var(--sand); background: white; min-width: 180px; }
+    .tool-result { margin-top: 14px; padding: 14px 16px; background: var(--ivory); border-left: 2px solid var(--forest); font-size: 14px; color: var(--ink-soft); }
+    .yield-box { background: var(--cream); border: 1px solid var(--sand); padding: 16px; margin: 10px 0 18px; }
+    .yield-box strong { display: block; font-family: var(--serif); font-size: 24px; margin-top: 2px; }
+    .yield-box input { width: 76px; border: 1px solid var(--sand); padding: 7px; background: white; text-align: center; }
+    .feedback-section { margin-top: 58px; padding-top: 32px; border-top: 1px solid var(--charcoal); }
+    .feedback-section h3 { font-size: 30px; margin: 6px 0 8px; }
+    .feedback-form { display: grid; grid-template-columns: 1fr 150px; gap: 12px; margin: 20px 0 24px; }
+    .feedback-form input, .feedback-form select, .feedback-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--sand); background: white; }
+    .feedback-form textarea { grid-column: 1 / -1; min-height: 90px; resize: vertical; }
+    .feedback-form button { justify-self: start; }
+    .feedback-item { padding: 16px 0; border-top: 1px solid var(--sand); }
+    .feedback-item p { font-size: 14px; color: var(--ink-soft); margin-top: 5px; }
+    .stars { color: var(--terracotta); letter-spacing: 2px; }
+    .community-intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: end; margin-bottom: 38px; }
+    .community-intro h1 { font-size: clamp(42px, 6vw, 76px); margin: 12px 0; }
+    .community-intro p { color: var(--ink-soft); max-width: 55ch; }
+    .community-compose { background: var(--cream); padding: 24px; border: 1px solid var(--sand); margin-bottom: 34px; }
+    .community-compose input, .community-compose textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--sand); background: white; margin: 7px 0 12px; }
+    .community-compose textarea { min-height: 76px; resize: vertical; }
+    .community-feed { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+    .community-post { border: 1px solid var(--sand); background: white; padding: 16px; min-width: 0; }
+    .community-post video { width: 100%; max-height: 420px; background: #171614; display: block; margin: 12px 0; }
+    .community-post-caption { color: var(--ink-soft); font-size: 14px; margin: 8px 0 12px; white-space: pre-wrap; }
+    .community-post-actions { display: flex; gap: 14px; align-items: center; border-top: 1px solid var(--sand); padding-top: 12px; }
+    .community-post-actions button { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+    .community-comments { margin-top: 14px; border-top: 1px solid var(--sand); padding-top: 12px; }
+    .community-comments input { width: 100%; border: 1px solid var(--sand); padding: 9px; margin: 8px 0; }
+    .community-comment { font-size: 12px; color: var(--ink-soft); padding: 6px 0; border-bottom: 1px solid #eee9e1; }
+    .studio-access { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #918980; border: 1px solid #d8d0c4; padding: 4px 7px; opacity: .68; }
+    .studio-access:hover { opacity: 1; color: var(--charcoal); border-color: var(--charcoal); }
+    .studio-auth-panel { max-width: 470px; margin: 7vh auto; background: var(--ivory); border: 1px solid var(--charcoal); padding: 32px; }
+    .studio-auth-panel input { width: 100%; padding: 12px; border: 1px solid var(--sand); background: white; margin: 6px 0 15px; }
+    .studio-auth-message { font-size: 13px; color: var(--burgundy); margin-top: 12px; }
+    .studio-note { background: var(--cream); padding: 12px 14px; border-left: 2px solid var(--terracotta); font-size: 12px; color: var(--ink-soft); margin: 0 0 20px; }
+    .studio-social-row { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--sand); padding:12px 0; font-size:13px; }
+    @media (max-width: 700px) { .community-intro, .community-feed, .feedback-form { grid-template-columns: 1fr; } .feedback-form textarea { grid-column:auto; } }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-asymmetric, .about-grid, .newsletter-box, .studio-grid, .recipe-columns, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .studio-list { border-right: none; border-bottom: 1px solid var(--sand); padding-right: 0; padding-bottom: 20px; max-height: 240px; }
+      .header-meta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-2, .recipe-meta-grid, .prev-next, .studio-2col { grid-template-columns: 1fr; }
+      .newsletter-box { padding: 36px 24px; }
+      .header-top { padding: 14px 16px; }
+      .container { padding: 0 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Masthead -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-meta" id="header-issue">Issue No. 01 · Independent Print &amp; Digital</div>
+      <div class="wordmark" id="site-wordmark" onclick="navigate('home')">TABLE &amp; TERRAIN</div>
+      <div class="header-actions"><span class="header-meta">Independent food, craft &amp; culture</span></div>
+    </div>
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <div class="nav-links" id="nav-links">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
+        <button class="nav-link" data-page="journal" onclick="navigate('journal')">Journal</button>
+        <button class="nav-link" data-page="recipes" onclick="navigate('recipes')">Recipes</button>
+        <button class="nav-link" data-page="restaurants" onclick="navigate('restaurants')">Restaurants</button>
+        <button class="nav-link" data-page="people" onclick="navigate('people')">People</button>
+        <button class="nav-link" data-page="travel" onclick="navigate('travel')">Travel</button>
+        <button class="nav-link" data-page="photography" onclick="navigate('photography')">Photography</button>
+        <button class="nav-link" data-page="community" onclick="navigate('community')">Community</button>
+        <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="container">
+        <div id="home-hero"></div>
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Dispatches</span>
+            <h2>Latest from the Journal</h2>
+          </div>
+          <button class="section-link" onclick="navigate('journal')">All Journal Articles →</button>
+        </div>
+        <div class="grid-3" id="home-journal"></div>
+      </div>
+
+      <div class="band-cream">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow forest">From the Test Kitchen</span>
+              <h2>Featured Recipes</h2>
+            </div>
+            <button class="section-link" onclick="navigate('recipes')">Browse All Recipes →</button>
+          </div>
+          <div class="grid-3" id="home-recipes"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="grid-asymmetric" style="margin-bottom: 72px;">
+          <div>
+            <div class="section-head">
+              <div>
+                <span class="eyebrow burgundy">Tables &amp; Voices</span>
+                <h2>Restaurants &amp; Profiles</h2>
+              </div>
+              <button class="section-link" onclick="navigate('restaurants')">Explore →</button>
+            </div>
+            <div class="grid-2" id="home-restaurants-people"></div>
+          </div>
+          <div>
+            <div class="section-head">
+              <div>
+                <span class="eyebrow muted">Seasonal Selection</span>
+                <h2>Editor's Picks</h2>
+              </div>
+            </div>
+            <div class="picks-list" id="home-picks"></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Field Notes &amp; Frames</span>
+            <h2>Travel &amp; Photography</h2>
+          </div>
+          <button class="section-link" onclick="navigate('photography')">View Gallery →</button>
+        </div>
+        <div class="grid-3" id="home-travel"></div>
+
+        <div class="newsletter-box">
+          <div>
+            <span class="eyebrow" style="color: var(--sand);">The Weekly Dispatch</span>
+            <h2>Essays, seasonal recipes, and quiet restaurant notes.</h2>
+            <p>Sent every Sunday morning. No clutter, no algorithms—just thoughtful writing on food, craft, and place.</p>
+          </div>
+          <div>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+              <input type="email" id="newsletter-email" placeholder="Your email address" required>
+              <button type="submit" class="btn-light">Subscribe</button>
+            </form>
+            <div id="newsletter-msg" style="font-size: 12px; margin-top: 10px; color: var(--sand);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL PAGE -->
+    <section id="page-journal" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Long-Form Writing</span>
+            <h2>The Journal</h2>
+          </div>
+          <span class="meta-line">Essays, food culture, agricultural history, and criticism.</span>
+        </div>
+        <div class="grid-3" id="list-journal"></div>
+      </div>
+    </section>
+
+    <!-- RECIPES PAGE -->
+    <section id="page-recipes" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow forest">Original Formulas</span>
+            <h2>Recipes</h2>
+          </div>
+          <span class="meta-line">Search by ingredient, season, or cuisine.</span>
+        </div>
+        <div class="filter-bar">
+          <input type="text" class="filter-input" id="recipe-search" placeholder="Search ingredient or title..." oninput="renderRecipes()">
+          <select class="filter-select" id="recipe-season" onchange="renderRecipes()">
+            <option value="">All Seasons</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+            <option value="Autumn">Autumn</option>
+            <option value="Winter">Winter</option>
+          </select>
+          <select class="filter-select" id="recipe-cuisine" onchange="renderRecipes()">
+            <option value="">All Cuisines</option>
+            <option value="Mediterranean">Mediterranean</option>
+            <option value="Nordic">Nordic</option>
+            <option value="Japanese">Japanese</option>
+            <option value="French">French</option>
+            <option value="American">American</option>
+          </select>
+          <select class="filter-select" id="recipe-category" onchange="renderRecipes()">
+            <option value="">All Categories</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Baking">Baking</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Pantry">Pantry</option>
+          </select>
+        </div>
+        <div class="tool-panel" aria-labelledby="substitute-heading">
+          <span class="eyebrow forest">Test Kitchen Tool</span>
+          <h3 id="substitute-heading">Ingredient Substitution Assistant</h3>
+          <p>Enter an ingredient to see practical kitchen alternatives, with notes on how the swap may affect texture or flavor. This is an offline reference tool, not a generative AI service.</p>
+          <div class="tool-row">
+            <input id="substitute-ingredient" type="text" placeholder="e.g. buttermilk, egg, heavy cream" aria-label="Ingredient to substitute">
+            <button class="btn-dark" onclick="findSubstitute()">Find a substitute</button>
+          </div>
+          <div id="substitute-result" class="tool-result" aria-live="polite">A useful substitution starts with the role the ingredient plays in the recipe.</div>
+        </div>
+        <div class="grid-3" id="list-recipes"></div>
+      </div>
+    </section>
+
+    <!-- RESTAURANTS PAGE -->
+    <section id="page-restaurants" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow burgundy">Dining Rooms</span>
+            <h2>Restaurants</h2>
+          </div>
+          <span class="meta-line">Editorial discoveries, profiles, and regional notes.</span>
+        </div>
+        <div class="filter-bar" id="restaurant-city-filters"></div>
+        <div class="grid-3" id="list-restaurants"></div>
+      </div>
+    </section>
+
+    <!-- PEOPLE PAGE -->
+    <section id="page-people" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Conversations</span>
+            <h2>People</h2>
+          </div>
+          <span class="meta-line">Chefs, bakers, farmers, producers, and hosts.</span>
+        </div>
+        <div class="grid-3" id="list-people"></div>
+      </div>
+    </section>
+
+    <!-- TRAVEL PAGE -->
+    <section id="page-travel" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Geography &amp; Appetite</span>
+            <h2>Travel</h2>
+          </div>
+          <span class="meta-line">Markets, culinary itineraries, and regional traditions.</span>
+        </div>
+        <div class="grid-2" id="list-travel"></div>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY PAGE -->
+    <section id="page-photography" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow muted">Visual Archive</span>
+            <h2>Photography</h2>
+          </div>
+          <span class="meta-line">Click any frame to view full size.</span>
+        </div>
+        <div class="photo-grid" id="list-photography"></div>
+      </div>
+    </section>
+
+
+    <!-- COMMUNITY PAGE -->
+    <section id="page-community" class="page">
+      <div class="container">
+        <div class="community-intro">
+          <div>
+            <span class="eyebrow burgundy">From the community</span>
+            <h1>At the table,<br><em>together.</em></h1>
+            <p>A place for cooks to share the process: a loaf coming out of the oven, a market discovery, a dish worth making again, or a small technique that changed everything.</p>
+          </div>
+          <div class="meta-line">FOOD FILMS · KITCHEN NOTES · GOOD IDEAS</div>
+        </div>
+        <div class="community-compose">
+          <span class="eyebrow forest">Share a food film</span>
+          <h2 style="font-size:30px; margin:6px 0 4px;">What are you making?</h2>
+          <form id="community-post-form" onsubmit="createCommunityPost(event)">
+            <input id="community-author" type="text" maxlength="32" placeholder="Display name (optional)" aria-label="Display name">
+            <textarea id="community-caption" maxlength="500" placeholder="Add a caption, recipe note, or technique..." required></textarea>
+            <label class="eyebrow muted" for="community-video">Choose a short food video</label>
+            <input id="community-video" type="file" accept="video/*" required>
+            <div class="meta-line" style="margin:8px 0 14px;">Local prototype: videos are saved only in this browser. Do not share private details, school information, or your location in public posts.</div>
+            <button class="btn-dark" type="submit">Publish video</button>
+            <span id="community-post-message" class="meta-line" style="margin-left:12px;"></span>
+          </form>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">Kitchen community</span><h2>Recent food films</h2></div><span class="meta-line" id="community-post-count">A small collection of cooking in progress.</span></div>
+        <div id="community-feed" class="community-feed"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="page-about" class="page">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="Editorial kitchen preparation" style="aspect-ratio: 3/4;">
+            <p class="meta-line" style="margin-top: 10px;">Placeholder photography — replace in Studio.</p>
+          </div>
+          <div>
+            <span class="eyebrow">About the Publication</span>
+            <h1 style="font-size: clamp(36px, 4vw, 52px); margin: 14px 0 24px;" id="about-title">Table &amp; Terrain</h1>
+            <div class="article-body">
+              <p>An independent publication dedicated to the people, landscapes, ideas, and quiet craft behind what we eat. Built to move at the pace of a print magazine rather than a newsfeed.</p>
+              <p>Every essay, recipe, restaurant profile, and visual study is reported, written, and edited independently—with room to grow over time into seasonal print editions, audio conversations, gatherings, and culinary guides.</p>
+            </div>
+            <div style="border-top: 1px solid var(--sand); margin-top: 36px; padding-top: 24px;">
+              <div class="eyebrow muted" style="margin-bottom: 8px;">Editor &amp; Publisher</div>
+              <p style="font-family: var(--serif); font-size: 24px;" id="about-editor">[Your Name]</p>
+              <p class="meta-line" style="margin-top: 6px;">Update the publication name and editor credit anytime inside <strong>Studio (CMS)</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDIVIDUAL DETAIL VIEW (Article / Recipe / Restaurant / Profile / Travel) -->
+    <section id="page-detail" class="page">
+      <div class="container" id="detail-container"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="wordmark" style="text-align: left; font-size: 26px; margin-bottom: 12px;" id="footer-wordmark">TABLE &amp; TERRAIN</div>
+          <p style="font-size: 13px; color: var(--ink-soft); max-width: 34ch;">An independent culinary &amp; culture publication exploring food, hospitality, craft, and place.</p>
+        </div>
+        <div>
+          <div class="eyebrow muted" style="margin-bottom: 12px;">Sections</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <a href="#journal" onclick="event.preventDefault();navigate('journal')">Journal</a>
+            <a href="#recipes" onclick="event.preventDefault();navigate('recipes')">Recipes</a>
+            <a href="#restaurants" onclick="event.preventDefault();navigate('restaurants')">Restaurants</a>
+            <a href="#people" onclick="event.preventDefault();navigate('people')">People</a>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow muted" style="margin-bottom: 12px;">Explore</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <a href="#travel" onclick="event.preventDefault();navigate('travel')">Travel</a>
+            <a href="#photography" onclick="event.preventDefault();navigate('photography')">Photography</a>
+            <a href="#about" onclick="event.preventDefault();navigate('about')">About</a>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow muted" style="margin-bottom: 12px;">Future Editions</div>
+          <p style="font-size: 13px; color: var(--ink-soft);">Print issues, audio interviews, events, and regional dining guides.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footer-copy">© 2026 Table &amp; Terrain. All sample entries are clearly labeled placeholders.</span>
+        <span>Built for independent publishing. <button class="studio-access" onclick="openStudio()" aria-label="Open editorial Studio">Studio</button></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Studio authentication gate. Configure Supabase URL + anon key in the script below. -->
+  <div class="studio-overlay" id="studio-auth-overlay">
+    <div class="studio-auth-panel">
+      <div class="studio-header" style="margin-bottom:20px;">
+        <div><span class="eyebrow">Private access</span><h2 style="font-size:30px;">Editorial Studio</h2></div>
+        <button class="btn-outline" onclick="closeStudioAuth()">Close</button>
+      </div>
+      <p style="font-size:13px; color:var(--ink-soft); margin-bottom:18px;">Sign in with the authorized editor account. Your password is verified by Supabase and is never stored in this HTML file.</p>
+      <form onsubmit="signInToStudio(event)">
+        <label class="eyebrow muted" for="studio-email">Email</label>
+        <input id="studio-email" type="email" autocomplete="username" required>
+        <label class="eyebrow muted" for="studio-password">Password</label>
+        <input id="studio-password" type="password" autocomplete="current-password" required>
+        <button class="btn-dark" type="submit">Sign in</button>
+      </form>
+      <div id="studio-auth-message" class="studio-auth-message" role="status"></div>
+      <p class="meta-line" style="margin-top:18px;">Studio access must be configured with Supabase before sign-in can work. Never put a password or private service key in the page source.</p>
+    </div>
+  </div>
+
+  <!-- CMS STUDIO MODAL -->
+  <div class="studio-overlay" id="studio-overlay">
+    <div class="studio-panel">
+      <div class="studio-header">
+        <div>
+          <span class="eyebrow">Editorial Management</span>
+          <h2 style="font-size: 32px;">Publication Studio</h2>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button class="btn-outline" onclick="exportData()">Export JSON</button>
+          <button class="btn-outline" onclick="signOutStudio()">Sign out</button>
+          <button class="btn-dark" onclick="closeStudio()">Close Studio</button>
+        </div>
+      </div>
+
+      <div class="studio-note">This static GitHub Pages edition saves editorial changes in this browser only. To publish changes for every visitor, export the content and deploy the updated site, or connect a shared database. Community videos, likes and comments are also local to this browser in this prototype.</div>
+      <!-- Brand Settings -->
+      <div style="background: var(--cream); padding: 18px; margin-bottom: 24px; border: 1px solid var(--sand);">
+        <div class="studio-2col">
+          <div class="studio-form-row" style="margin:0;">
+            <label>Publication Name</label>
+            <input type="text" id="setting-name" oninput="saveSettings()">
+          </div>
+          <div class="studio-form-row" style="margin:0;">
+            <label>Editor / Author Name</label>
+            <input type="text" id="setting-editor" oninput="saveSettings()">
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-list">
+          <button class="btn-dark" style="width: 100%; margin-bottom: 14px;" onclick="newEntry()">+ New Entry</button>
+          <div id="studio-entries-list"></div>
+        </div>
+        <div>
+          <form id="studio-form" onsubmit="saveEntry(event)">
+            <input type="hidden" id="entry-id">
+            <div class="studio-2col">
+              <div class="studio-form-row">
+                <label>Content Type</label>
+                <select id="entry-type">
+                  <option value="journal">Journal Article</option>
+                  <option value="recipe">Recipe</option>
+                  <option value="restaurant">Restaurant Profile</option>
+                  <option value="person">Person / Interview</option>
+                  <option value="travel">Travel Feature</option>
+                  <option value="photo">Photography Entry</option>
+                </select>
+              </div>
+              <div class="studio-form-row">
+                <label>Status</label>
+                <select id="entry-status">
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                  <option value="scheduled">Scheduled</option>
+                </select>
+              </div>
+            </div>
+            <div class="studio-form-row">
+              <label>Headline / Title</label>
+              <input type="text" id="entry-title" required>
+            </div>
+            <div class="studio-form-row">
+              <label>Subtitle / Short Introduction</label>
+              <input type="text" id="entry-subtitle">
+            </div>
+            <div class="studio-2col">
+              <div class="studio-form-row">
+                <label>Hero Image URL (or upload below)</label>
+                <input type="text" id="entry-image" placeholder="https://...">
+              </div>
+              <div class="studio-form-row">
+                <label>Upload Local Photo</label>
+                <input type="file" accept="image/*" onchange="handleImageUpload(event)">
+              </div>
+            </div>
+            <div class="studio-2col">
+              <div class="studio-form-row">
+                <label>Category / City / Season</label>
+                <input type="text" id="entry-meta" placeholder="e.g. Autumn · Mediterranean · Dinner">
+              </div>
+              <div class="studio-form-row">
+                <label>Publication Date</label>
+                <input type="date" id="entry-date">
+              </div>
+            </div>
+            <div class="studio-form-row">
+              <label>Body Text (separate paragraphs with a blank line)</label>
+              <textarea id="entry-body" style="min-height: 140px;"></textarea>
+            </div>
+            <div class="studio-form-row">
+              <label>Pull Quote (optional)</label>
+              <input type="text" id="entry-quote">
+            </div>
+            <div style="display: flex; gap: 18px; align-items: center; margin-bottom: 18px; font-size: 13px;">
+              <label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" id="entry-hero"> Feature as Homepage Hero</label>
+              <label style="display:flex; gap:6px; align-items:center;"><input type="checkbox" id="entry-pick"> Editor's Pick</label>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn-dark">Save &amp; Publish</button>
+              <button type="button" class="btn-outline" onclick="previewCurrentEntry()">Preview</button>
+              <button type="button" class="btn-outline" style="color: var(--burgundy); border-color: var(--burgundy);" onclick="deleteCurrentEntry()">Delete</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div style="margin-top:30px; border-top:1px solid var(--charcoal); padding-top:20px;">
+        <span class="eyebrow burgundy">Community moderation</span>
+        <h3 style="font-size:25px; margin:6px 0 12px;">Food films</h3>
+        <div id="studio-community-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Secure Studio authentication. Create a Supabase project, add the editor account,
+    // disable public sign-ups, then paste the Project URL + anon/publishable key here.
+    // The anon key is designed for browser use; NEVER paste a service_role key here.
+    const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL_HERE';
+    const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY_HERE';
+    const STUDIO_ADMIN_EMAIL = 'cjvthompson13@gmail.com';
+    let supabaseClient = null;
+    if (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('PASTE_')) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+    let pendingStudioEditId = null;
+
+    const STORAGE_KEY = 'table_terrain_cms_v1';
+    const SETTINGS_KEY = 'table_terrain_settings_v1';
+
+    const DEFAULT_SETTINGS = {
+      name: 'TABLE & TERRAIN',
+      editor: '[Your Name]'
+    };
+
+    const DEFAULT_ENTRIES = [
+      {
+        id: 'j1',
+        type: 'journal',
+        status: 'published',
+        isHero: true,
+        isPick: true,
+        placeholder: true,
+        title: 'The Quiet Architecture of Morning Bakeries',
+        subtitle: 'Why the best bread rooms feel less like retail shops and more like workshops shaped by heat, flour, and patience.',
+        author: '[Your Name]',
+        date: '2026-11-18',
+        readTime: '6 min read',
+        category: 'Food Culture',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        quote: 'A good bakery announces itself three blocks away—not with signage, but with the warmth of crust cooling on cedar racks.',
+        body: [
+          'This is a placeholder essay demonstrating the long-form reading layout for the Journal section. Replace it directly in Studio (CMS) with your own reporting, observations, and photography.',
+          'Across independent grain-focused bakeries, the boundary between kitchen and dining room is disappearing. Customers watch dough folded by hand before a single loaf reaches the counter, turning a daily errand into a brief pause.',
+          'When you write your own essays here, separate paragraphs with a blank line inside Studio and add an optional pull quote to give the piece magazine-level pacing.'
+        ]
+      },
+      {
+        id: 'j2',
+        type: 'journal',
+        status: 'published',
+        isPick: true,
+        placeholder: true,
+        title: 'Notes on Late-Season Citrus and Bitter Greens',
+        subtitle: 'A short study in acidity, storage crops, and the quiet brightness of winter cooking.',
+        author: '[Your Name]',
+        date: '2026-11-04',
+        readTime: '5 min read',
+        category: 'Ingredients',
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: [
+          'Placeholder article for the Journal grid. Use this template for ingredient essays, agricultural dispatches, or historical notes.'
+        ]
+      },
+      {
+        id: 'j3',
+        type: 'journal',
+        status: 'published',
+        placeholder: true,
+        title: 'Hospitality Without Performance',
+        subtitle: 'What defines a memorable dining room when the tasting-menu script is set aside.',
+        author: '[Your Name]',
+        date: '2026-10-22',
+        readTime: '7 min read',
+        category: 'Hospitality',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: [
+          'Placeholder article exploring restaurant culture and service philosophy.'
+        ]
+      },
+      {
+        id: 'r1',
+        type: 'recipe',
+        status: 'published',
+        isPick: true,
+        placeholder: true,
+        title: 'Charred Leeks with Brown Butter & Hazelnuts',
+        subtitle: 'A deeply savory autumn side dish finished with lemon zest and flaky salt.',
+        author: '[Your Name]',
+        date: '2026-11-12',
+        season: 'Autumn',
+        cuisine: 'French',
+        category: 'Vegetables',
+        difficulty: 'Easy',
+        prepTime: '15 min',
+        cookTime: '30 min',
+        baseServings: 4,
+        image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        ingredients: [
+          { qty: 4, unit: 'whole', name: 'medium leeks, trimmed and rinsed' },
+          { qty: 4, unit: 'tbsp', name: 'unsalted butter' },
+          { qty: 0.5, unit: 'cup', name: 'toasted hazelnuts, roughly chopped' },
+          { qty: 1, unit: 'tsp', name: 'fresh lemon zest' },
+          { qty: 2, unit: 'tbsp', name: 'extra-virgin olive oil' }
+        ],
+        steps: [
+          'Heat the oven to 425°F (220°C). Halve the leeks lengthwise and toss with olive oil and a generous pinch of salt.',
+          'Roast cut-side down on a sheet pan until deeply caramelized at the edges, about 25–30 minutes.',
+          'Meanwhile, melt butter in a small skillet over medium heat until nutty and amber. Remove from heat and stir in hazelnuts and lemon zest.',
+          'Spoon the warm brown butter over the leeks and serve immediately.'
+        ],
+        notes: 'Placeholder recipe. Use the servings selector above to test automatic ingredient scaling.',
+        body: ['A reliable formula designed to highlight sweet roasted alliums with minimal intervention.']
+      },
+      {
+        id: 'r2',
+        type: 'recipe',
+        status: 'published',
+        placeholder: true,
+        title: 'Crusty Country Sourdough Boule',
+        subtitle: 'An approachable naturally leavened loaf with an open, blistered crumb.',
+        author: '[Your Name]',
+        date: '2026-10-30',
+        season: 'Winter',
+        cuisine: 'American',
+        category: 'Baking',
+        difficulty: 'Intermediate',
+        prepTime: '45 min',
+        cookTime: '45 min',
+        baseServings: 1,
+        image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        ingredients: [
+          { qty: 450, unit: 'g', name: 'unbleached bread flour' },
+          { qty: 50, unit: 'g', name: 'whole wheat flour' },
+          { qty: 375, unit: 'g', name: 'warm water' },
+          { qty: 100, unit: 'g', name: 'active sourdough starter' },
+          { qty: 10, unit: 'g', name: 'fine sea salt' }
+        ],
+        steps: [
+          'Whisk starter and water together, then fold in flours until no dry spots remain. Rest 45 minutes.',
+          'Add salt and perform 4 sets of stretch-and-folds spaced 30 minutes apart.',
+          'Shape into a tight boule, cold-proof overnight, and bake in a preheated Dutch oven at 475°F.'
+        ],
+        notes: 'Placeholder recipe. Replace with your own tested hydration and flour blends.',
+        body: ['Sample baking formula demonstrating structured steps and metric scaling.']
+      },
+      {
+        id: 'r3',
+        type: 'recipe',
+        status: 'published',
+        placeholder: true,
+        title: 'Citrus & Fennel Shaved Salad',
+        subtitle: 'Crisp winter fennel, blood orange segments, and toasted coriander vinaigrette.',
+        author: '[Your Name]',
+        date: '2026-10-15',
+        season: 'Winter',
+        cuisine: 'Mediterranean',
+        category: 'Vegetables',
+        difficulty: 'Easy',
+        prepTime: '20 min',
+        cookTime: '0 min',
+        baseServings: 4,
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        ingredients: [
+          { qty: 2, unit: 'bulbs', name: 'fennel, shaved paper-thin' },
+          { qty: 3, unit: 'whole', name: 'oranges, peeled and sliced' },
+          { qty: 3, unit: 'tbsp', name: 'olive oil' },
+          { qty: 1, unit: 'tbsp', name: 'white wine vinegar' }
+        ],
+        steps: [
+          'Arrange shaved fennel and citrus across a wide chilled platter.',
+          'Drizzle with olive oil, vinegar, cracked pepper, and reserved fennel fronds.'
+        ],
+        notes: 'Placeholder recipe.',
+        body: ['Sample seasonal salad entry.']
+      },
+      {
+        id: 'rest1',
+        type: 'restaurant',
+        status: 'published',
+        placeholder: true,
+        title: '[Sample Room] — Candlelit Coastal Kitchen',
+        subtitle: 'A wood-fired dining room focused on line-caught fish and cellar-aged cider.',
+        author: '[Your Name]',
+        date: '2026-11-01',
+        city: 'Portland',
+        category: 'Restaurant Profile',
+        image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: ['This is a placeholder restaurant profile. No real review or visit is invented—replace with your own dining room discoveries, chef notes, and photography inside Studio.']
+      },
+      {
+        id: 'rest2',
+        type: 'restaurant',
+        status: 'published',
+        placeholder: true,
+        title: '[Sample Room] — Corner Pasta Bar',
+        subtitle: 'Twelve counter seats, hand-rolled shapes, and a concise regional wine list.',
+        author: '[Your Name]',
+        date: '2026-10-18',
+        city: 'New York',
+        category: 'Restaurant Profile',
+        image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: ['Placeholder restaurant profile demonstrating city filtering.']
+      },
+      {
+        id: 'p1',
+        type: 'person',
+        status: 'published',
+        placeholder: true,
+        title: '[Profile Placeholder]: The Ceramicist & the Table',
+        subtitle: 'On shaping stoneware plates that feel quiet in the hand and frame food without competing.',
+        author: '[Your Name]',
+        date: '2026-10-28',
+        category: 'Interview',
+        image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1000&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: ['Placeholder profile template for interviews with chefs, farmers, bakers, and producers.']
+      },
+      {
+        id: 't1',
+        type: 'travel',
+        status: 'published',
+        isPick: true,
+        placeholder: true,
+        title: 'A Weekend Market Guide: [Destination Placeholder]',
+        subtitle: 'Following morning deliveries from harbor docks to hillside bakeries.',
+        author: '[Your Name]',
+        date: '2026-11-08',
+        category: 'Travel Dispatch',
+        image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: ['Placeholder travel guide ready for your own culinary itineraries and market photography.']
+      },
+      {
+        id: 't2',
+        type: 'travel',
+        status: 'published',
+        placeholder: true,
+        title: 'Notes from a Highland Cider Orchard',
+        subtitle: 'Late October harvest, wooden presses, and cold-weather hospitality.',
+        author: '[Your Name]',
+        date: '2026-10-12',
+        category: 'Field Essay',
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+        credit: 'Placeholder photography via Unsplash',
+        body: ['Placeholder travel essay.']
+      },
+      {
+        id: 'ph1',
+        type: 'photo',
+        status: 'published',
+        placeholder: true,
+        title: 'Stoneware & Broth',
+        subtitle: 'Kitchen study, natural light.',
+        image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80',
+        credit: 'Placeholder frame'
+      },
+      {
+        id: 'ph2',
+        type: 'photo',
+        status: 'published',
+        placeholder: true,
+        title: 'Afternoon Espresso',
+        subtitle: 'Counter study.',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        credit: 'Placeholder frame'
+      },
+      {
+        id: 'ph3',
+        type: 'photo',
+        status: 'published',
+        placeholder: true,
+        title: 'Fresh Herbs on Linen',
+        subtitle: 'Market haul.',
+        image: 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80',
+        credit: 'Placeholder frame'
+      }
+    ];
+
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_ENTRIES;
+    let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || DEFAULT_SETTINGS;
+    let currentRestaurantCity = '';
+    let activeRecipeServings = 4;
+    const FEEDBACK_KEY = 'table_terrain_feedback_v1';
+    const COMMUNITY_KEY = 'table_terrain_community_v1';
+    let feedbackItems = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+    let communityPosts = JSON.parse(localStorage.getItem(COMMUNITY_KEY) || '[]');
+    let communityVideoUrls = {};
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+
+    function applyBrand() {
+      document.title = `${settings.name} — Independent Culinary & Culture Publication`;
+      document.getElementById('site-wordmark').textContent = settings.name;
+      document.getElementById('footer-wordmark').textContent = settings.name;
+      document.getElementById('about-title').textContent = settings.name;
+      document.getElementById('about-editor').textContent = settings.editor;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${settings.name}. Sample entries are clearly labeled placeholders.`;
+      document.getElementById('setting-name').value = settings.name;
+      document.getElementById('setting-editor').value = settings.editor;
+    }
+
+    function published(type) {
+      return entries.filter(e => e.status === 'published' && (!type || e.type === type));
+    }
+
+    function placeholderBadge(e) {
+      return e.placeholder ? `<span class="placeholder-tag">Placeholder</span>` : '';
+    }
+
+    function renderCard(e, ratio = 'ratio-4-3') {
+      return `
+        <article class="card" onclick="openDetail('${e.id}')">
+          <div class="card-img ${ratio}">
+            <img src="${e.image}" alt="${e.title}" loading="lazy">
+          </div>
+          <span class="eyebrow ${e.type === 'restaurant' ? 'burgundy' : e.type === 'recipe' ? 'forest' : ''}">${e.category || e.type}${e.city ? ' · ' + e.city : ''}</span>
+          <h3>${e.title}</h3>
+          <p>${e.subtitle || ''}</p>
+          <div class="meta-line">${e.date || ''}${e.readTime ? ' · ' + e.readTime : ''}${placeholderBadge(e)}</div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const hero = published().find(e => e.isHero) || published('journal')[0];
+      if (hero) {
+        document.getElementById('home-hero').innerHTML = `
+          <div class="hero-grid">
+            <div class="hero-media" onclick="openDetail('${hero.id}')">
+              <img src="${hero.image}" alt="${hero.title}">
+            </div>
+            <div class="hero-content">
+              <span class="eyebrow">Cover Story · ${hero.category || 'Journal'}</span>
+              <h1 onclick="openDetail('${hero.id}')">${hero.title}</h1>
+              <p class="hero-excerpt">${hero.subtitle || ''}</p>
+              <div class="meta-line">By ${hero.author || settings.editor} · ${hero.date || ''} · ${hero.readTime || '5 min read'}${placeholderBadge(hero)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('home-journal').innerHTML = published('journal').slice(0, 3).map(e => renderCard(e)).join('');
+      document.getElementById('home-recipes').innerHTML = published('recipe').slice(0, 3).map(e => renderCard(e, 'ratio-3-4')).join('');
+
+      const rp = [...published('restaurant').slice(0, 1), ...published('person').slice(0, 1)];
+      document.getElementById('home-restaurants-people').innerHTML = rp.map(e => renderCard(e, 'ratio-4-3')).join('');
+
+      const picks = published().filter(e => e.isPick).slice(0, 4);
+      document.getElementById('home-picks').innerHTML = picks.map((e, i) => `
+        <div class="pick-row" onclick="openDetail('${e.id}')">
+          <div class="pick-num">0${i + 1}</div>
+          <div>
+            <span class="eyebrow muted">${e.type}</span>
+            <h4>${e.title}</h4>
+          </div>
+          <span class="meta-line">→</span>
+        </div>
+      `).join('');
+
+      const travelMix = [...published('travel').slice(0, 2), ...published('photo').slice(0, 1)];
+      document.getElementById('home-travel').innerHTML = travelMix.map(e => e.type === 'photo'
+        ? `<article class="card" onclick="openLightbox('${e.image}','${e.title}')"><div class="card-img ratio-4-3"><img src="${e.image}" alt="${e.title}" loading="lazy"></div><span class="eyebrow muted">Photography</span><h3>${e.title}</h3><p>${e.subtitle || ''}</p></article>`
+        : renderCard(e, 'ratio-4-3')
+      ).join('');
+    }
+
+    function renderJournal() {
+      document.getElementById('list-journal').innerHTML = published('journal').map(e => renderCard(e)).join('');
+    }
+
+    function renderRecipes() {
+      const q = (document.getElementById('recipe-search')?.value || '').toLowerCase();
+      const season = document.getElementById('recipe-season')?.value || '';
+      const cuisine = document.getElementById('recipe-cuisine')?.value || '';
+      const cat = document.getElementById('recipe-category')?.value || '';
+
+      const filtered = published('recipe').filter(r => {
+        const ingText = (r.ingredients || []).map(i => i.name).join(' ').toLowerCase();
+        const matchQ = !q || r.title.toLowerCase().includes(q) || (r.subtitle || '').toLowerCase().includes(q) || ingText.includes(q);
+        const matchS = !season || r.season === season;
+        const matchC = !cuisine || r.cuisine === cuisine;
+        const matchCat = !cat || r.category === cat;
+        return matchQ && matchS && matchC && matchCat;
+      });
+
+      document.getElementById('list-recipes').innerHTML = filtered.length
+        ? filtered.map(e => renderCard(e, 'ratio-3-4')).join('')
+        : `<p class="meta-line">No recipes match those filters yet.</p>`;
+    }
+
+    function renderRestaurants() {
+      const all = published('restaurant');
+      const cities = [...new Set(all.map(r => r.city).filter(Boolean))];
+      document.getElementById('restaurant-city-filters').innerHTML =
+        `<button class="filter-pill ${currentRestaurantCity === '' ? 'active' : ''}" onclick="currentRestaurantCity='';renderRestaurants()">All Cities</button>` +
+        cities.map(c => `<button class="filter-pill ${currentRestaurantCity === c ? 'active' : ''}" onclick="currentRestaurantCity='${c}';renderRestaurants()">${c}</button>`).join('');
+
+      const list = currentRestaurantCity ? all.filter(r => r.city === currentRestaurantCity) : all;
+      document.getElementById('list-restaurants').innerHTML = list.map(e => renderCard(e)).join('');
+    }
+
+    function renderPeople() {
+      document.getElementById('list-people').innerHTML = published('person').map(e => renderCard(e, 'ratio-3-4')).join('');
+    }
+
+    function renderTravel() {
+      document.getElementById('list-travel').innerHTML = published('travel').map(e => renderCard(e, 'ratio-16-10')).join('');
+    }
+
+    function renderPhotography() {
+      document.getElementById('list-photography').innerHTML = published('photo').map(e => `
+        <div class="photo-item" onclick="openLightbox('${e.image}','${e.title} — ${e.credit || ''}')">
+          <img src="${e.image}" alt="${e.title}" loading="lazy">
+          <div class="photo-caption">
+            <span>${e.title}</span>
+            <span>${e.credit || ''}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDetail(id) {
+      const e = entries.find(item => item.id === id);
+      if (!e) return;
+      if (e.type === 'photo') { openLightbox(e.image, e.title); return; }
+
+      const allPub = published();
+      const idx = allPub.findIndex(x => x.id === id);
+      const prev = idx > 0 ? allPub[idx - 1] : null;
+      const next = idx >= 0 && idx < allPub.length - 1 ? allPub[idx + 1] : null;
+
+      let recipeBlock = '';
+      if (e.type === 'recipe') {
+        activeRecipeServings = e.baseServings || 4;
+        recipeBlock = `
+          <div class="recipe-meta-grid">
+            <div><div class="recipe-meta-label">Prep Time</div><div class="recipe-meta-val">${e.prepTime || '20 min'}</div></div>
+            <div><div class="recipe-meta-label">Cook Time</div><div class="recipe-meta-val">${e.cookTime || '30 min'}</div></div>
+            <div><div class="recipe-meta-label">Difficulty</div><div class="recipe-meta-val">${e.difficulty || 'Easy'}</div></div>
+            <div><div class="recipe-meta-label">Season / Cuisine</div><div class="recipe-meta-val">${e.season || ''} ${e.cuisine ? '· ' + e.cuisine : ''}</div></div>
+          </div>
+          <div class="recipe-columns">
+            <div>
+              <div class="eyebrow forest" style="margin-bottom: 10px;">Ingredients</div>
+              <div class="yield-box">
+                <div style="display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap;">
+                  <div><span class="recipe-meta-label">Yield · Adjust recipe</span><strong id="recipe-yield">${activeRecipeServings} ${activeRecipeServings === 1 ? 'portion' : 'portions'}</strong></div>
+                  <div class="servings-control" style="margin:0;">
+                    <button type="button" aria-label="Decrease servings" onclick="adjustServings('${e.id}', -1)">−</button>
+                    <input id="servings-input" type="number" min="1" max="100" value="${activeRecipeServings}" aria-label="Number of servings" onchange="setRecipeServings('${e.id}', this.value)">
+                    <button type="button" aria-label="Increase servings" onclick="adjustServings('${e.id}', 1)">+</button>
+                  </div>
+                </div>
+                <div class="meta-line" style="margin-top:7px;">Ingredient quantities update automatically from the original yield of ${e.baseServings || 4}.</div>
+              </div>
+              <ul class="ingredient-list" id="recipe-ingredients-ul">
+                ${renderIngredients(e, activeRecipeServings)}
+              </ul>
+            </div>
+            <div>
+              <div class="eyebrow forest" style="margin-bottom: 14px;">Method</div>
+              <ol class="step-list">
+                ${(e.steps || []).map(s => `<li>${s}</li>`).join('')}
+              </ol>
+              ${e.notes ? `<div style="background: var(--cream); padding: 18px; margin-top: 24px; border-left: 2px solid var(--forest); font-size: 14px;"><strong>Notes:</strong> ${e.notes}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      const paragraphs = (Array.isArray(e.body) ? e.body : String(e.body || '').split(/\n\s*\n/))
+        .filter(Boolean)
+        .map(p => `<p>${p}</p>`).join('');
+
+      document.getElementById('detail-container').innerHTML = `
+        <div style="margin-bottom: 24px;">
+          <button class="section-link" onclick="navigate('${e.type === 'photo' ? 'photography' : e.type === 'person' ? 'people' : e.type === 'restaurant' ? 'restaurants' : e.type === 'recipe' ? 'recipes' : e.type === 'travel' ? 'travel' : 'journal'}')">← Back</button>
+        </div>
+        <div class="article-header">
+          <span class="eyebrow">${e.category || e.type}${e.city ? ' · ' + e.city : ''}</span>
+          <h1>${e.title}</h1>
+          <div class="article-subtitle">${e.subtitle || ''}</div>
+          <div class="meta-line">By ${e.author || settings.editor} · ${e.date || ''}${e.readTime ? ' · ' + e.readTime : ''}${placeholderBadge(e)}</div>
+        </div>
+        <div class="article-hero"><img src="${e.image}" alt="${e.title}"></div>
+        <div class="article-credit">${e.credit || 'Editorial photograph'}</div>
+        <div class="article-shell">
+          <div class="article-body">
+            ${paragraphs}
+            ${e.quote ? `<blockquote class="pull-quote">${e.quote}</blockquote>` : ''}
+          </div>
+          ${recipeBlock}
+          ${renderFeedback(e)}
+          <div class="article-share-nav">
+            <span class="eyebrow muted">Share this story</span>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href); this.textContent='Copied Link'">Copy Link</button>
+              <button class="btn-outline" onclick="openStudio('${e.id}')">Edit in Studio</button>
+            </div>
+          </div>
+          <div class="prev-next">
+            <div>${prev ? `<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${prev.id}')">${prev.title}</div>` : ''}</div>
+            <div style="text-align:right;">${next ? `<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${next.id}')">${next.title}</div>` : ''}</div>
+          </div>
+        </div>
+      `;
+
+      showPage('detail');
+    }
+
+    function renderIngredients(recipe, servings) {
+      const ratio = servings / (recipe.baseServings || 4);
+      return (recipe.ingredients || []).map(i => {
+        const scaled = Math.round(i.qty * ratio * 100) / 100;
+        return `<li><strong>${scaled} ${i.unit}</strong> ${i.name}</li>`;
+      }).join('');
+    }
+
+    function updateRecipeScale(id) {
+      const r = entries.find(x => x.id === id);
+      if (!r) return;
+      const count = document.getElementById('servings-count');
+      const input = document.getElementById('servings-input');
+      const yieldLabel = document.getElementById('recipe-yield');
+      const list = document.getElementById('recipe-ingredients-ul');
+      if (count) count.textContent = activeRecipeServings;
+      if (input) input.value = activeRecipeServings;
+      if (yieldLabel) yieldLabel.textContent = `${activeRecipeServings} ${activeRecipeServings === 1 ? 'portion' : 'portions'}`;
+      if (list) list.innerHTML = renderIngredients(r, activeRecipeServings);
+    }
+    function setRecipeServings(id, value) {
+      activeRecipeServings = Math.min(100, Math.max(1, Math.round(Number(value) || 1)));
+      updateRecipeScale(id);
+    }
+    function adjustServings(id, delta) {
+      activeRecipeServings = Math.min(100, Math.max(1, activeRecipeServings + delta));
+      updateRecipeScale(id);
+    }
+
+
+    function findSubstitute() {
+      const input = document.getElementById('substitute-ingredient');
+      const output = document.getElementById('substitute-result');
+      const key = (input.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!key) { output.textContent = 'Type an ingredient first. For best results, enter one ingredient at a time.'; return; }
+      const swaps = {
+        'buttermilk': 'For 1 cup: stir 1 tablespoon lemon juice or white vinegar into milk, then rest 5–10 minutes. Works well in pancakes, biscuits and cakes.',
+        'heavy cream': 'For sauces and soups, use ¾ cup milk plus ¼ cup melted butter per cup. It will not whip like cream.',
+        'egg': 'For many baked goods, use 1 tablespoon ground flaxseed mixed with 3 tablespoons water per egg; rest until gelled. Best in muffins and cookies, not meringues.',
+        'eggs': 'For many baked goods, use 1 tablespoon ground flaxseed mixed with 3 tablespoons water per egg; rest until gelled. Best in muffins and cookies, not meringues.',
+        'sour cream': 'Use plain Greek yogurt in equal measure. It is tangier and usually a little lighter; avoid boiling it in hot sauces.',
+        'creme fraiche': 'Use full-fat sour cream or a thick plain Greek yogurt in equal measure. Add off the heat to reduce the chance of splitting.',
+        'crème fraîche': 'Use full-fat sour cream or a thick plain Greek yogurt in equal measure. Add off the heat to reduce the chance of splitting.',
+        'brown sugar': 'For 1 cup packed brown sugar, mix 1 cup granulated sugar with 1 tablespoon molasses (light) or 2 tablespoons (dark).',
+        'baking powder': 'For 1 teaspoon baking powder, combine ¼ teaspoon baking soda with ½ teaspoon cream of tartar. Mix just before using.',
+        'fresh herbs': 'Use about one-third as much dried herb as fresh. Add dried herbs earlier so they have time to rehydrate.',
+        'fresh basil': 'Use about one-third as much dried basil as fresh, or try fresh parsley for a different but bright finish.',
+        'butter': 'For sautéing, olive oil can replace butter at roughly ¾ the volume. In pastry and cookies, butter provides structure and flavor, so results will change.',
+        'yogurt': 'Use sour cream in equal measure in dips and many baked goods. For a dairy-free option, choose an unsweetened plant-based yogurt with similar thickness.',
+        'parmesan': 'For a similar savory finish, try Grana Padano or Pecorino (saltier and sharper). For a dairy-free option, use toasted breadcrumbs plus nutritional yeast.',
+        'cornstarch': 'Use about 2 tablespoons all-purpose flour for each 1 tablespoon cornstarch as a thickener; simmer longer and expect a less glossy finish.'
+      };
+      output.textContent = swaps[key] || `I do not have a tested swap for “${input.value.trim()}” in this quick reference yet. Consider the ingredient’s job (fat, moisture, acidity, protein, lift or thickening) before substituting; tell me the recipe and I can reason through options. Since this is an offline tool, it does not send data to an AI service.`;
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function saveFeedback() { localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackItems)); }
+    function renderFeedback(entry) {
+      const items = feedbackItems.filter(x => x.entryId === entry.id);
+      const reviewable = ['journal','restaurant','travel','person'].includes(entry.type);
+      const avg = items.filter(x => x.rating).length
+        ? (items.filter(x => x.rating).reduce((sum, x) => sum + x.rating, 0) / items.filter(x => x.rating).length).toFixed(1)
+        : null;
+      return `
+        <section class="feedback-section" aria-labelledby="feedback-heading">
+          <span class="eyebrow">Reader table</span><h3 id="feedback-heading">Comments${reviewable ? ' &amp; reviews' : ''}</h3>
+          <div class="meta-line">${items.length} ${items.length === 1 ? 'response' : 'responses'}${avg ? ` · ${avg}/5 average reader rating` : ''}</div>
+          <form class="feedback-form" onsubmit="addFeedback(event, '${escapeHTML(entry.id)}', ${reviewable})">
+            <input type="text" name="displayName" maxlength="40" placeholder="Your name" aria-label="Your name" required>
+            ${reviewable ? '<select name="rating" aria-label="Rating"><option value="5">★★★★★ · Excellent</option><option value="4">★★★★ · Very good</option><option value="3">★★★ · Good</option><option value="2">★★ · Fair</option><option value="1">★ · Needs work</option></select>' : '<span></span>'}
+            <textarea name="comment" maxlength="1000" placeholder="Add a thoughtful comment..." required></textarea>
+            <button class="btn-dark" type="submit">Post ${reviewable ? 'review' : 'comment'}</button>
+          </form>
+          <div>${items.length ? items.slice().reverse().map(x => `<div class="feedback-item"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><strong>${escapeHTML(x.name)}</strong><span class="meta-line">${escapeHTML(x.date)} ${x.rating ? `<span class="stars">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span>` : ''}</span></div><p>${escapeHTML(x.comment)}</p></div>`).join('') : '<p class="meta-line">Be the first to leave a note.</p>'}</div>
+        </section>`;
+    }
+    function addFeedback(event, entryId, allowRating) {
+      event.preventDefault();
+      const form = event.target;
+      feedbackItems.push({ entryId, name: form.displayName.value.trim(), comment: form.comment.value.trim(), rating: allowRating ? Number(form.rating.value) : null, date: new Date().toLocaleDateString() });
+      saveFeedback();
+      const entry = entries.find(x => x.id === entryId);
+      if (entry) openDetail(entryId);
+    }
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('This browser does not support local video storage.'));
+        const req = indexedDB.open('table-terrain-media', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('videos')) req.result.createObjectStore('videos'); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('Could not open local media storage.'));
+      });
+    }
+    async function saveLocalVideo(key, blob) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('videos', 'readwrite');
+        tx.objectStore('videos').put(blob, key);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+    async function getLocalVideo(key) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('videos', 'readonly');
+        const req = tx.objectStore('videos').get(key);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error); };
+      });
+    }
+    async function deleteLocalVideo(key) {
+      if (!key) return;
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('videos', 'readwrite'); tx.objectStore('videos').delete(key);
+          tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (_) {}
+    }
+    function saveCommunity() { localStorage.setItem(COMMUNITY_KEY, JSON.stringify(communityPosts)); }
+    async function createCommunityPost(event) {
+      event.preventDefault();
+      const form = event.target;
+      const file = document.getElementById('community-video').files[0];
+      const message = document.getElementById('community-post-message');
+      if (!file) { message.textContent = 'Choose a video first.'; return; }
+      if (!file.type.startsWith('video/')) { message.textContent = 'Please choose a video file.'; return; }
+      if (file.size > 35 * 1024 * 1024) { message.textContent = 'Please keep videos under 35 MB for this browser-only demo.'; return; }
+      const id = 'community_' + Date.now();
+      try {
+        await saveLocalVideo(id, file);
+        communityPosts.unshift({ id, author: document.getElementById('community-author').value.trim() || 'Guest cook', caption: document.getElementById('community-caption').value.trim(), videoKey: id, likes: 0, comments: [], date: new Date().toLocaleDateString() });
+        saveCommunity(); form.reset(); message.textContent = 'Added to this browser’s local community feed.';
+        renderCommunity();
+      } catch (err) { message.textContent = err.message || 'Could not save this video in the browser.'; }
+    }
+    async function renderCommunity() {
+      const feed = document.getElementById('community-feed');
+      if (!feed) return;
+      document.getElementById('community-post-count').textContent = `${communityPosts.length} ${communityPosts.length === 1 ? 'video' : 'videos'} saved in this browser`;
+      if (!communityPosts.length) { feed.innerHTML = '<p class="meta-line">No food films yet. Share the first kitchen moment.</p>'; return; }
+      const cards = await Promise.all(communityPosts.map(async post => {
+        let src = '';
+        try {
+          const blob = await getLocalVideo(post.videoKey);
+          if (blob) {
+            if (communityVideoUrls[post.videoKey]) URL.revokeObjectURL(communityVideoUrls[post.videoKey]);
+            communityVideoUrls[post.videoKey] = URL.createObjectURL(blob);
+            src = communityVideoUrls[post.videoKey];
+          }
+        } catch (_) {}
+        return `<article class="community-post">
+          <div style="display:flex;justify-content:space-between;gap:12px;"><div><strong>${escapeHTML(post.author)}</strong><div class="meta-line">${escapeHTML(post.date || '')}</div></div><span class="eyebrow muted">Food film</span></div>
+          ${src ? `<video src="${src}" controls playsinline preload="metadata"></video>` : '<div class="tool-result">The local video file is not available in this browser.</div>'}
+          <div class="community-post-caption">${escapeHTML(post.caption)}</div>
+          <div class="community-post-actions"><button onclick="likeCommunityPost('${post.id}')">♡ Like · ${post.likes || 0}</button><span class="meta-line">${(post.comments || []).length} comments</span></div>
+          <div class="community-comments">${(post.comments || []).map(c => `<div class="community-comment"><strong>${escapeHTML(c.name)}:</strong> ${escapeHTML(c.text)}</div>`).join('')}
+            <form onsubmit="addCommunityComment(event, '${post.id}')"><input name="reply" maxlength="300" placeholder="Add a comment..." required><button class="section-link" type="submit">Comment →</button></form>
+          </div>
+        </article>`;
+      }));
+      feed.innerHTML = cards.join('');
+    }
+    function likeCommunityPost(id) {
+      const post = communityPosts.find(x => x.id === id); if (!post) return;
+      post.likes = (post.likes || 0) + 1; saveCommunity(); renderCommunity();
+    }
+    function addCommunityComment(event, id) {
+      event.preventDefault();
+      const post = communityPosts.find(x => x.id === id); if (!post) return;
+      const text = event.target.reply.value.trim();
+      post.comments = post.comments || []; post.comments.push({ name: 'Guest cook', text });
+      saveCommunity(); renderCommunity();
+    }
+    function renderStudioCommunityPosts() {
+      const target = document.getElementById('studio-community-list');
+      if (!target) return;
+      target.innerHTML = communityPosts.length ? communityPosts.map(p => `<div class="studio-social-row"><span><strong>${escapeHTML(p.author)}</strong> — ${escapeHTML(p.caption.slice(0,90))}</span><button class="btn-outline" style="color:var(--burgundy);" onclick="deleteCommunityPost('${p.id}')">Remove</button></div>`).join('') : '<p class="meta-line">No community videos saved in this browser.</p>';
+    }
+    async function deleteCommunityPost(id) {
+      const post = communityPosts.find(x => x.id === id); if (!post) return;
+      if (!confirm('Remove this community video from this browser?')) return;
+      await deleteLocalVideo(post.videoKey);
+      if (communityVideoUrls[post.videoKey]) { URL.revokeObjectURL(communityVideoUrls[post.videoKey]); delete communityVideoUrls[post.videoKey]; }
+      communityPosts = communityPosts.filter(x => x.id !== id); saveCommunity(); renderStudioCommunityPosts(); renderCommunity();
+    }
+
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`page-${name}`);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigate(page) {
+      if (page === 'home') renderHome();
+      if (page === 'journal') renderJournal();
+      if (page === 'recipes') renderRecipes();
+      if (page === 'restaurants') renderRestaurants();
+      if (page === 'people') renderPeople();
+      if (page === 'travel') renderTravel();
+      if (page === 'photography') renderPhotography();
+      if (page === 'community') renderCommunity();
+      showPage(page);
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      document.getElementById('newsletter-msg').textContent = `Thank you — ${email} has been noted for the weekly dispatch (demo mode).`;
+      e.target.reset();
+    }
+
+    /* CMS STUDIO */
+    async function openStudio(editId) {
+      pendingStudioEditId = editId || null;
+      const authOverlay = document.getElementById('studio-auth-overlay');
+      const authMessage = document.getElementById('studio-auth-message');
+      if (!supabaseClient) {
+        authOverlay.classList.add('open');
+        authMessage.textContent = 'Setup required: add your Supabase Project URL and anon/publishable key in the configuration near the top of this script. Then create the authorized editor user in Supabase Authentication.';
+        return;
+      }
+      try {
+        const { data } = await supabaseClient.auth.getSession();
+        const user = data?.session?.user;
+        if (user && String(user.email || '').toLowerCase() === STUDIO_ADMIN_EMAIL.toLowerCase()) {
+          showStudioPanel(); return;
+        }
+      } catch (_) {}
+      authOverlay.classList.add('open');
+      authMessage.textContent = '';
+    }
+    function showStudioPanel() {
+      document.getElementById('studio-auth-overlay').classList.remove('open');
+      document.getElementById('studio-overlay').classList.add('open');
+      renderStudioList(); renderStudioCommunityPosts();
+      if (pendingStudioEditId) loadEntryIntoForm(pendingStudioEditId); else newEntry();
+    }
+    async function signInToStudio(event) {
+      event.preventDefault();
+      const message = document.getElementById('studio-auth-message');
+      if (!supabaseClient) {
+        message.textContent = 'Studio authentication is not connected yet. Configure Supabase in the page source first; a password-only check inside public HTML would not be secure.';
+        return;
+      }
+      const email = document.getElementById('studio-email').value.trim().toLowerCase();
+      const password = document.getElementById('studio-password').value;
+      if (email !== STUDIO_ADMIN_EMAIL.toLowerCase()) { message.textContent = 'This account is not authorized for Studio.'; return; }
+      message.textContent = 'Signing in…';
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      document.getElementById('studio-password').value = '';
+      if (error || !data?.user || String(data.user.email || '').toLowerCase() !== STUDIO_ADMIN_EMAIL.toLowerCase()) {
+        message.textContent = 'Sign-in failed. Check the authorized email and password.'; return;
+      }
+      showStudioPanel();
+    }
+    async function signOutStudio() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      closeStudio();
+      document.getElementById('studio-auth-message').textContent = 'Signed out.';
+    }
+    function closeStudioAuth() { document.getElementById('studio-auth-overlay').classList.remove('open'); }
+    function closeStudio() { document.getElementById('studio-overlay').classList.remove('open'); }
+
+    function saveSettings() {
+      settings.name = document.getElementById('setting-name').value || 'TABLE & TERRAIN';
+      settings.editor = document.getElementById('setting-editor').value || '[Your Name]';
+      persist();
+      applyBrand();
+    }
+
+    function renderStudioList() {
+      document.getElementById('studio-entries-list').innerHTML = entries.map(e => `
+        <div class="studio-item" onclick="loadEntryIntoForm('${e.id}')">
+          <div class="eyebrow muted">${e.type} · ${e.status}</div>
+          <div class="serif" style="font-size:19px;">${e.title}</div>
+        </div>
+      `).join('');
+    }
+
+    function newEntry() {
+      document.getElementById('entry-id').value = '';
+      document.getElementById('entry-type').value = 'journal';
+      document.getElementById('entry-status').value = 'published';
+      document.getElementById('entry-title').value = '';
+      document.getElementById('entry-subtitle').value = '';
+      document.getElementById('entry-image').value = '';
+      document.getElementById('entry-meta').value = '';
+      document.getElementById('entry-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('entry-body').value = '';
+      document.getElementById('entry-quote').value = '';
+      document.getElementById('entry-hero').checked = false;
+      document.getElementById('entry-pick').checked = false;
+    }
+
+    function loadEntryIntoForm(id) {
+      const e = entries.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('entry-id').value = e.id;
+      document.getElementById('entry-type').value = e.type;
+      document.getElementById('entry-status').value = e.status || 'published';
+      document.getElementById('entry-title').value = e.title || '';
+      document.getElementById('entry-subtitle').value = e.subtitle || '';
+      document.getElementById('entry-image').value = e.image || '';
+      document.getElementById('entry-meta').value = e.city || e.category || e.season || '';
+      document.getElementById('entry-date').value = e.date || '';
+      document.getElementById('entry-body').value = Array.isArray(e.body) ? e.body.join('\n\n') : (e.body || '');
+      document.getElementById('entry-quote').value = e.quote || '';
+      document.getElementById('entry-hero').checked = !!e.isHero;
+      document.getElementById('entry-pick').checked = !!e.isPick;
+    }
+
+    function handleImageUpload(evt) {
+      const file = evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById('entry-image').value = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEntry(evt) {
+      evt.preventDefault();
+      const id = document.getElementById('entry-id').value || 'id_' + Date.now();
+      const type = document.getElementById('entry-type').value;
+      const isHero = document.getElementById('entry-hero').checked;
+      if (isHero) entries.forEach(x => x.isHero = false);
+
+      const obj = {
+        id,
+        type,
+        status: document.getElementById('entry-status').value,
+        title: document.getElementById('entry-title').value,
+        subtitle: document.getElementById('entry-subtitle').value,
+        image: document.getElementById('entry-image').value || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80',
+        category: document.getElementById('entry-meta').value || type,
+        city: type === 'restaurant' ? document.getElementById('entry-meta').value : undefined,
+        date: document.getElementById('entry-date').value,
+        body: document.getElementById('entry-body').value.split(/\n\s*\n/).filter(Boolean),
+        quote: document.getElementById('entry-quote').value,
+        author: settings.editor,
+        isHero,
+        isPick: document.getElementById('entry-pick').checked,
+        placeholder: false
+      };
+
+      const existingIdx = entries.findIndex(x => x.id === id);
+      if (existingIdx >= 0) entries[existingIdx] = { ...entries[existingIdx], ...obj };
+      else entries.unshift(obj);
+
+      persist();
+      renderStudioList();
+      navigate('home');
+      document.getElementById('entry-id').value = id;
+    }
+
+    function previewCurrentEntry() {
+      const id = document.getElementById('entry-id').value;
+      if (id) { closeStudio(); openDetail(id); }
+    }
+
+    function deleteCurrentEntry() {
+      const id = document.getElementById('entry-id').value;
+      if (!id) return;
+      entries = entries.filter(x => x.id !== id);
+      persist();
+      renderStudioList();
+      newEntry();
+      navigate('home');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify({ settings, entries }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'publication-content.json';
+      a.click();
+    }
+
+    document.getElementById('substitute-ingredient')?.addEventListener('keydown', e => { if (e.key === 'Enter') findSubstitute(); });
+    applyBrand();
+    renderHome();
+    renderCommunity();
+  </script>
+</body>
+</html>
