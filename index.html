@@ -598,6 +598,7 @@
         <button class="nav-link" data-page="travel" onclick="navigate('travel')">Travel</button>
         <button class="nav-link" data-page="photography" onclick="navigate('photography')">Photography</button>
         <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+        <button class="nav-link" data-page="community" onclick="navigate('community')">Community</button>
       </div>
     </nav>
   </header>
@@ -815,6 +816,16 @@
       </div>
     </section>
 
+    <section id="page-community" class="page"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Readers &amp; Contributors</span><h2>Community</h2></div><span class="meta-line">Share a question, recommendation, or food story.</span></div>
+      <form onsubmit="submitCommunityPost(event)" style="display:grid;gap:12px;max-width:760px;margin:24px 0;">
+        <input id="community-name" maxlength="60" placeholder="Your name" required>
+        <input id="community-title" maxlength="120" placeholder="Post title" required>
+        <textarea id="community-body" maxlength="4000" rows="5" placeholder="What would you like to share?" required></textarea>
+        <div><button class="btn-dark" type="submit">Submit to Community</button> <span id="community-message" class="meta-line"></span></div>
+      </form><div id="community-posts"></div>
+    </div></section>
+
     <!-- INDIVIDUAL DETAIL VIEW (Article / Recipe / Restaurant / Profile / Travel) -->
     <section id="page-detail" class="page">
       <div class="container" id="detail-container"></div>
@@ -886,6 +897,15 @@
         </div>
       </div>
 
+      <div id="studio-login" style="display:none;max-width:440px;margin:30px auto;padding:24px;border:1px solid var(--sand);">
+        <h3>Editor sign in</h3><p class="meta-line">Studio access is restricted to the publication owner.</p>
+        <form onsubmit="signInOwner(event)">
+          <input id="owner-email" type="email" placeholder="Email" autocomplete="username" required style="width:100%;padding:12px;margin:8px 0;">
+          <input id="owner-password" type="password" placeholder="Password" autocomplete="current-password" required style="width:100%;padding:12px;margin:8px 0;">
+          <button class="btn-dark" type="submit">Sign In</button><p id="auth-message" class="meta-line"></p>
+        </form>
+      </div>
+      <div id="studio-management"><div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><button class="btn-outline" onclick="signOutOwner()">Sign Out</button></div>
       <div class="studio-grid">
         <div class="studio-list">
           <button class="btn-dark" style="width: 100%; margin-bottom: 14px;" onclick="newEntry()">+ New Entry</button>
@@ -963,6 +983,7 @@
           </form>
         </div>
       </div>
+      </div><!-- /studio-management -->
     </div>
   </div>
 
