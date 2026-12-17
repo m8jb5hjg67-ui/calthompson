@@ -887,8 +887,8 @@
         <p class="meta-line" style="margin-bottom:18px;">Use the email address and password for your authorized Supabase owner account.</p>
         <form onsubmit="signInOwner(event)">
           <div class="studio-form-row">
-            <label for="owner-email">Username / account email</label>
-            <input id="owner-email" type="email" placeholder="Your account email" autocomplete="username" required>
+            <label for="owner-email">Account email</label>
+            <input id="owner-email" type="email" placeholder="The email on your owner account" autocomplete="email" required>
           </div>
           <div class="studio-form-row">
             <label for="owner-password">Password</label>
@@ -1005,7 +1005,7 @@
   <script>
     const STORAGE_KEY = 'table_terrain_cms_v1';
     const SETTINGS_KEY = 'table_terrain_settings_v1';
-    const SUPABASE_URL = 'https://feypygknzoihggnmipi.supabase.co';
+    const SUPABASE_URL = 'https://feypygknzoihgggnmipi.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_DvY4K42paDjlmzkTllk6vQ_8jwMAmGM';
     const OWNER_USER_ID = '8b55038d-af8e-4019-b69b-67043c1bd6c3';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -1486,12 +1486,22 @@
     }
 
     async function loadEditorialPosts() {
-      const { data, error } = await supabaseClient.from('editorial_posts').select('content,status');
-      if (error) { console.error('Editorial posts:', error.message); return; }
-      if (data && data.length) {
-        entries = data.map(row => ({...row.content, status:row.status}));
-        renderHome();
+      const { data, error } = await supabaseClient
+        .from('editorial_posts')
+        .select('content,status')
+        .order('created_at', { ascending: false });
+      if (error) {
+        console.error('Editorial posts:', error.message);
+        return { ok: false, error };
       }
+
+      // Keep the clearly labelled starter examples until they are replaced by real stories.
+      const saved = (data || []).map(row => ({ ...row.content, status: row.status }));
+      const savedIds = new Set(saved.map(entry => entry.id));
+      entries = [...saved, ...DEFAULT_ENTRIES.filter(entry => !savedIds.has(entry.id))];
+      persist();
+      renderHome();
+      return { ok: true, count: saved.length };
     }
 
     function escapeHtml(value) {
@@ -1666,8 +1676,8 @@
 
     function subscribeNewsletter(e) {
       e.preventDefault();
-      const email = document.getElementById('newsletter-email').value;
-      document.getElementById('newsletter-msg').textContent = `Thank you — ${email} has been noted for the weekly dispatch (demo mode).`;
+      document.getElementById('newsletter-msg').textContent =
+        'Newsletter sign-ups are not enabled yet. Please check back for the first edition.';
       e.target.reset();
     }
 
