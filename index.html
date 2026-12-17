@@ -1067,6 +1067,7 @@
           <p class="meta-line" style="margin-top:8px;">A private workspace for managing the publication.</p>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
+          <button class="btn-outline" onclick="closeStudio()">Close Studio</button>
           <button class="btn-outline" onclick="exportData()" id="studio-export" style="display:none;">Export JSON</button>
         </div>
       </div>
@@ -1748,7 +1749,7 @@
         ${imageBlock}${entry.credit?`<div class="article-credit">${escapeHtml(entry.credit)}</div>`:''}
         <div class="article-shell"><div class="article-body">${paragraphs}${entry.quote?`<blockquote class="pull-quote">${escapeHtml(entry.quote)}</blockquote>`:''}</div>
           ${recipeBlock}${dishLogBlock}${relatedBlock}
-          <div class="article-share-nav"><span class="eyebrow muted">Share this story</span><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href).then(()=>this.textContent='Copied Link')">Copy Link</button><button class="btn-outline" onclick="openStudio(decodeURIComponent('${safeId}'))">Edit in Studio</button></div></div>
+          <div class="article-share-nav"><span class="eyebrow muted">Share this story</span><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href).then(()=>this.textContent='Copied Link')">Copy Link</button></div></div>
           <div id="article-comments"></div>
           <div class="prev-next"><div>${prev?`<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(prev.id)}'))">${escapeHtml(prev.title)}</div>`:''}</div><div style="text-align:right;">${next?`<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(next.id)}'))">${escapeHtml(next.title)}</div>`:''}</div></div>
         </div>`;
