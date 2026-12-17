@@ -43,7 +43,9 @@ grant usage on schema public to anon, authenticated;
 grant select on public.editorial_posts to anon, authenticated;
 grant insert, update, delete on public.editorial_posts to authenticated;
 grant select, insert on public.article_comments to anon, authenticated;
-grant select, insert on public.community_posts to anon, authenticated;
+grant select on public.community_posts to anon, authenticated;
+revoke insert on table public.community_posts from anon, authenticated;
+grant insert (display_name, title, body, image_url) on public.community_posts to anon, authenticated;
 grant update (is_hidden), delete on public.community_posts to authenticated;
 
 -- Public visitors see published work. Only the owner sees drafts and scheduled work.
@@ -118,10 +120,12 @@ on public.community_posts for delete to authenticated
 using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
 
 drop policy if exists "Anyone can submit Community posts" on public.community_posts;
-create policy "Anyone can submit Community posts"
+drop policy if exists "Anyone can submit visible Community posts" on public.community_posts;
+create policy "Anyone can submit visible Community posts"
 on public.community_posts for insert to anon, authenticated
 with check (
-  char_length(trim(display_name)) between 1 and 60
+  is_hidden = false
+  and char_length(trim(display_name)) between 1 and 60
   and char_length(trim(title)) between 1 and 120
   and char_length(trim(body)) between 1 and 4000
 );
