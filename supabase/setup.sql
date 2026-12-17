@@ -24,8 +24,15 @@ create table if not exists public.community_posts (
   display_name text not null check (char_length(trim(display_name)) between 1 and 60),
   title text not null check (char_length(trim(title)) between 1 and 120),
   body text not null check (char_length(trim(body)) between 1 and 4000),
+  image_url text check (image_url is null or image_url ~ '^https://'),
+  is_hidden boolean not null default false,
   created_at timestamptz not null default now()
 );
+alter table public.community_posts add column if not exists image_url text;
+alter table public.community_posts add column if not exists is_hidden boolean not null default false;
+alter table public.community_posts drop constraint if exists community_posts_image_url_https;
+alter table public.community_posts add constraint community_posts_image_url_https
+  check (image_url is null or image_url ~ '^https://');
 
 alter table public.editorial_posts enable row level security;
 alter table public.article_comments enable row level security;
@@ -37,6 +44,7 @@ grant select on public.editorial_posts to anon, authenticated;
 grant insert, update, delete on public.editorial_posts to authenticated;
 grant select, insert on public.article_comments to anon, authenticated;
 grant select, insert on public.community_posts to anon, authenticated;
+grant update (is_hidden), delete on public.community_posts to authenticated;
 
 -- Public visitors see published work. Only the owner sees drafts and scheduled work.
 drop policy if exists "Public can read published editorial posts" on public.editorial_posts;
@@ -90,9 +98,24 @@ with check (
 );
 
 drop policy if exists "Anyone can read Community posts" on public.community_posts;
-create policy "Anyone can read Community posts"
+drop policy if exists "Anyone can read visible Community posts" on public.community_posts;
+create policy "Anyone can read visible Community posts"
 on public.community_posts for select to anon, authenticated
-using (true);
+using (
+  is_hidden = false
+  or (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+);
+
+drop policy if exists "Only publication owner can moderate Community posts" on public.community_posts;
+create policy "Only publication owner can moderate Community posts"
+on public.community_posts for update to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid)
+with check ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
+
+drop policy if exists "Only publication owner can delete Community posts" on public.community_posts;
+create policy "Only publication owner can delete Community posts"
+on public.community_posts for delete to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
 
 drop policy if exists "Anyone can submit Community posts" on public.community_posts;
 create policy "Anyone can submit Community posts"
@@ -111,6 +134,57 @@ create index if not exists article_comments_post_created_idx
 on public.article_comments (post_id, created_at asc);
 create index if not exists community_posts_created_at_idx
 on public.community_posts (created_at desc);
+
+-- Owner-managed product catalogue. Checkout runs through each listing's HTTPS URL.
+create table if not exists public.market_products (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(trim(title)) between 1 and 120),
+  description text not null check (char_length(trim(description)) between 1 and 4000),
+  price_text text not null check (char_length(trim(price_text)) between 1 and 80),
+  category text not null default 'Goods' check (char_length(trim(category)) between 1 and 60),
+  image_url text check (image_url is null or image_url ~ '^https://'),
+  product_url text check (product_url is null or product_url ~ '^https://'),
+  status text not null default 'draft' check (status in ('draft','published')),
+  created_by uuid not null references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.market_products enable row level security;
+grant select on public.market_products to anon, authenticated;
+grant insert, update, delete on public.market_products to authenticated;
+
+drop policy if exists "Published products are public; owner can read all" on public.market_products;
+create policy "Published products are public; owner can read all"
+on public.market_products for select to anon, authenticated
+using (
+  status = 'published'
+  or (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+);
+drop policy if exists "Only publication owner can create products" on public.market_products;
+create policy "Only publication owner can create products"
+on public.market_products for insert to authenticated
+with check (
+  (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+  and created_by = (select auth.uid())
+);
+drop policy if exists "Only publication owner can update products" on public.market_products;
+create policy "Only publication owner can update products"
+on public.market_products for update to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid)
+with check (
+  (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+  and created_by = (select auth.uid())
+);
+drop policy if exists "Only publication owner can delete products" on public.market_products;
+create policy "Only publication owner can delete products"
+on public.market_products for delete to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
+create index if not exists market_products_status_created_at_idx
+on public.market_products (status, created_at desc);
+drop trigger if exists market_products_set_updated_at on public.market_products;
+create trigger market_products_set_updated_at
+before update on public.market_products
+for each row execute function public.set_updated_at();
 
 create or replace function public.set_updated_at()
 returns trigger
