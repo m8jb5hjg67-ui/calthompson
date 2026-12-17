@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TABLE &amp; TERRAIN — Independent Culinary &amp; Culture Publication</title>
@@ -974,6 +975,11 @@
   <script>
     const STORAGE_KEY = 'table_terrain_cms_v1';
     const SETTINGS_KEY = 'table_terrain_settings_v1';
+    const SUPABASE_URL = 'https://feypygknzoihggnmipi.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_DvY4K42paDjlmzkTllk6vQ_8jwMAmGM';
+    const OWNER_USER_ID = '8b55038d-af8e-4019-b69b-67043c1bd6c3';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUser = null;
 
     const DEFAULT_SETTINGS = {
       name: 'TABLE & TERRAIN',
