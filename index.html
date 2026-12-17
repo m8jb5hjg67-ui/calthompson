@@ -1410,6 +1410,97 @@
       `).join('');
     }
 
+
+    async function refreshAuth() {
+      const { data } = await supabaseClient.auth.getUser();
+      currentUser = data?.user || null;
+      const owner = currentUser?.id === OWNER_USER_ID;
+      const login = document.getElementById('studio-login');
+      const manager = document.getElementById('studio-management');
+      if (login) login.style.display = owner ? 'none' : 'block';
+      if (manager) manager.style.display = owner ? 'block' : 'none';
+      if (owner) await loadEditorialPosts();
+      return owner;
+    }
+
+    async function signInOwner(event) {
+      event.preventDefault();
+      const msg = document.getElementById('auth-message');
+      msg.textContent = 'Signing in…';
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('owner-email').value,
+        password: document.getElementById('owner-password').value
+      });
+      if (error) { msg.textContent = error.message; return; }
+      if (data.user.id !== OWNER_USER_ID) {
+        await supabaseClient.auth.signOut();
+        msg.textContent = 'This account is not authorized for Studio.';
+        return;
+      }
+      msg.textContent = 'Signed in.';
+      await refreshAuth();
+      renderStudioList();
+      newEntry();
+    }
+
+    async function signOutOwner() {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      await refreshAuth();
+    }
+
+    async function loadEditorialPosts() {
+      const { data, error } = await supabaseClient.from('editorial_posts').select('content,status');
+      if (error) { console.error('Editorial posts:', error.message); return; }
+      if (data && data.length) {
+        entries = data.map(row => ({...row.content, status:row.status}));
+        renderHome();
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    async function renderCommunityPosts() {
+      const host=document.getElementById('community-posts');
+      if(!host) return;
+      const {data,error}=await supabaseClient.from('community_posts').select('display_name,title,body,created_at').order('created_at',{ascending:false});
+      if(error){host.textContent='Community is temporarily unavailable. Please try again.';return;}
+      host.innerHTML=(data||[]).map(x=>'<article style="border-top:1px solid var(--sand);padding:18px 0;"><span class="eyebrow muted">'+escapeHtml(x.display_name)+' · '+new Date(x.created_at).toLocaleDateString()+'</span><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(x.body).replace(/\n/g,'<br>')+'</p></article>').join('')||'<p class="meta-line">Be the first to post.</p>';
+    }
+
+    async function submitCommunityPost(event) {
+      event.preventDefault();
+      const msg=document.getElementById('community-message');
+      const {error}=await supabaseClient.from('community_posts').insert({
+        display_name:document.getElementById('community-name').value.trim(),
+        title:document.getElementById('community-title').value.trim(),
+        body:document.getElementById('community-body').value.trim()
+      });
+      if(error){msg.textContent=error.message;return;}
+      event.target.reset();msg.textContent='Your post is live.';await renderCommunityPosts();
+    }
+
+    async function loadComments(postId) {
+      const host=document.getElementById('article-comments'); if(!host)return;
+      const {data,error}=await supabaseClient.from('article_comments').select('display_name,body,created_at').eq('post_id',postId).order('created_at');
+      if(error){host.textContent='Comments are temporarily unavailable.';return;}
+      host.innerHTML='<h3 style="font-size:28px;margin:28px 0 12px;">Comments</h3>'+
+        (data||[]).map(x=>'<div style="border-top:1px solid var(--sand);padding:14px 0;"><strong>'+escapeHtml(x.display_name)+'</strong><p>'+escapeHtml(x.body)+'</p></div>').join('')+
+        '<form onsubmit="submitComment(event,'+JSON.stringify(postId)+')" style="display:grid;gap:10px;margin-top:18px;"><input id="comment-name" maxlength="60" placeholder="Your name" required><textarea id="comment-body" maxlength="2000" rows="3" placeholder="Write a comment…" required></textarea><button class="btn-dark" type="submit">Post Comment</button><span id="comment-message" class="meta-line"></span></form>';
+    }
+
+    async function submitComment(event,postId) {
+      event.preventDefault();
+      const {error}=await supabaseClient.from('article_comments').insert({
+        post_id:postId,display_name:document.getElementById('comment-name').value.trim(),body:document.getElementById('comment-body').value.trim()
+      });
+      const msg=document.getElementById('comment-message');
+      if(error){msg.textContent=error.message;return;}
+      await loadComments(postId);
+    }
+
     function openDetail(id) {
       const e = entries.find(item => item.id === id);
       if (!e) return;
@@ -1483,6 +1574,7 @@
               <button class="btn-outline" onclick="openStudio('${e.id}')">Edit in Studio</button>
             </div>
           </div>
+          <div id="article-comments"></div>
           <div class="prev-next">
             <div>${prev ? `<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${prev.id}')">${prev.title}</div>` : ''}</div>
             <div style="text-align:right;">${next ? `<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px; cursor:pointer; margin-top:4px;" onclick="openDetail('${next.id}')">${next.title}</div>` : ''}</div>
@@ -1491,6 +1583,7 @@
       `;
 
       showPage('detail');
+      loadComments(id);
     }
 
     function renderIngredients(recipe, servings) {
@@ -1525,6 +1618,7 @@
       if (page === 'people') renderPeople();
       if (page === 'travel') renderTravel();
       if (page === 'photography') renderPhotography();
+      if (page === 'community') renderCommunityPosts();
       showPage(page);
     }
 
@@ -1542,8 +1636,9 @@
     }
 
     /* CMS STUDIO */
-    function openStudio(editId) {
+    async function openStudio(editId) {
       document.getElementById('studio-overlay').classList.add('open');
+      if (!(await refreshAuth())) return;
       renderStudioList();
       if (editId) loadEntryIntoForm(editId);
       else newEntry();
@@ -1609,8 +1704,9 @@
       reader.readAsDataURL(file);
     }
 
-    function saveEntry(evt) {
+    async function saveEntry(evt) {
       evt.preventDefault();
+      if (!(await refreshAuth())) { alert('Please sign in as the owner.'); return; }
       const id = document.getElementById('entry-id').value || 'id_' + Date.now();
       const type = document.getElementById('entry-type').value;
       const isHero = document.getElementById('entry-hero').checked;
@@ -1638,6 +1734,8 @@
       if (existingIdx >= 0) entries[existingIdx] = { ...entries[existingIdx], ...obj };
       else entries.unshift(obj);
 
+      const {error}=await supabaseClient.from('editorial_posts').upsert({id,content:obj,status:obj.status,created_by:currentUser.id});
+      if(error){alert('Database save failed: '+error.message);return;}
       persist();
       renderStudioList();
       navigate('home');
@@ -1649,8 +1747,11 @@
       if (id) { closeStudio(); openDetail(id); }
     }
 
-    function deleteCurrentEntry() {
+    async function deleteCurrentEntry() {
+      if (!(await refreshAuth())) return;
       const id = document.getElementById('entry-id').value;
+      const {error}=await supabaseClient.from('editorial_posts').delete().eq('id',id);
+      if(error){alert('Database delete failed: '+error.message);return;}
       if (!id) return;
       entries = entries.filter(x => x.id !== id);
       persist();
@@ -1670,6 +1771,9 @@
 
     applyBrand();
     renderHome();
+    refreshAuth().catch(console.error);
+    supabaseClient.auth.onAuthStateChange(() => { refreshAuth().catch(console.error); });
+    loadEditorialPosts().catch(console.error);
   </script>
 </body>
 </html>
