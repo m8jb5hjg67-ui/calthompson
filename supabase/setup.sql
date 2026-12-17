@@ -129,3 +129,65 @@ before update on public.editorial_posts
 for each row execute function public.set_updated_at();
 
 -- There are intentionally no public UPDATE or DELETE policies for comments or Community posts.
+
+
+-- The Dispatch newsletter list. Public visitors may insert only the email column;
+-- no public SELECT/UPDATE/DELETE access is granted. RLS restricts list reads/removal
+-- to the designated owner. The personal unsubscribe RPC deletes only the row matched
+-- by an unguessable, randomly generated per-subscriber UUID token.
+
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  consent_at timestamptz not null default now(),
+  consent_version text not null default 'newsletter-opt-in-v1',
+  source text not null default 'website-footer',
+  unsubscribe_token uuid not null unique default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  constraint newsletter_email_normalized check (email = lower(btrim(email))),
+  constraint newsletter_email_length check (char_length(email) between 6 and 254),
+  constraint newsletter_email_format check (email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$')
+);
+
+alter table public.newsletter_subscribers enable row level security;
+revoke all on table public.newsletter_subscribers from anon, authenticated;
+grant insert (email) on table public.newsletter_subscribers to anon, authenticated;
+grant select, delete on table public.newsletter_subscribers to authenticated;
+
+drop policy if exists "Visitors can subscribe with a valid email" on public.newsletter_subscribers;
+create policy "Visitors can subscribe with a valid email"
+on public.newsletter_subscribers for insert
+to anon, authenticated
+with check (
+  email = lower(btrim(email))
+  and char_length(email) between 6 and 254
+  and email ~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$'
+);
+
+drop policy if exists "Only the publication owner can view newsletter subscribers" on public.newsletter_subscribers;
+create policy "Only the publication owner can view newsletter subscribers"
+on public.newsletter_subscribers for select
+to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
+
+drop policy if exists "Only the publication owner can delete newsletter subscribers" on public.newsletter_subscribers;
+create policy "Only the publication owner can delete newsletter subscribers"
+on public.newsletter_subscribers for delete
+to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
+
+create index if not exists newsletter_subscribers_created_at_idx
+on public.newsletter_subscribers (created_at desc);
+
+create or replace function public.unsubscribe_newsletter(subscriber_token uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from public.newsletter_subscribers
+  where unsubscribe_token = subscriber_token;
+$$;
+
+revoke all on function public.unsubscribe_newsletter(uuid) from public;
+grant execute on function public.unsubscribe_newsletter(uuid) to anon, authenticated;
