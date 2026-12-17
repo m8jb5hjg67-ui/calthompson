@@ -872,28 +872,12 @@
     <div class="studio-panel">
       <div class="studio-header">
         <div>
-          <div>
           <div class="studio-kicker eyebrow">Private workspace · Owner access only</div>
           <h2 id="studio-title" style="font-size: 36px;">Publication Studio</h2>
           <p class="meta-line" style="margin-top:8px;">Sign in to manage stories, recipes, photography, and publication settings.</p>
-          </div>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
           <button class="btn-outline" onclick="exportData()" id="studio-export" style="display:none;">Export JSON</button>
-        </div>
-      </div>
-
-      <!-- Brand Settings -->
-      <div style="background: var(--cream); padding: 18px; margin-bottom: 24px; border: 1px solid var(--sand);">
-        <div class="studio-2col">
-          <div class="studio-form-row" style="margin:0;">
-            <label>Publication Name</label>
-            <input type="text" id="setting-name" oninput="saveSettings()">
-          </div>
-          <div class="studio-form-row" style="margin:0;">
-            <label>Editor / Author Name</label>
-            <input type="text" id="setting-editor" oninput="saveSettings()">
-          </div>
         </div>
       </div>
 
@@ -915,6 +899,21 @@
         </form>
       </div>
       <div id="studio-management" style="display:none"><div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:18px;"><span class="eyebrow forest" style="align-self:center;">Authenticated owner</span><button class="btn-outline" onclick="signOutOwner()">Sign Out</button></div>
+      <!-- Brand Settings -->
+      <div style="background: var(--cream); padding: 18px; margin-bottom: 24px; border: 1px solid var(--sand);">
+        <div class="studio-2col">
+          <div class="studio-form-row" style="margin:0;">
+            <label>Publication Name</label>
+            <input type="text" id="setting-name" oninput="saveSettings()">
+          </div>
+          <div class="studio-form-row" style="margin:0;">
+            <label>Editor / Author Name</label>
+            <input type="text" id="setting-editor" oninput="saveSettings()">
+          </div>
+        </div>
+      </div>
+
+
       <div class="studio-grid">
         <div class="studio-list">
           <button class="btn-dark" style="width: 100%; margin-bottom: 14px;" onclick="newEntry()">+ New Entry</button>
