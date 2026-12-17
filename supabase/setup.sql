@@ -179,6 +179,8 @@ using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
 create index if not exists newsletter_subscribers_created_at_idx
 on public.newsletter_subscribers (created_at desc);
 
+drop function if exists public.unsubscribe_newsletter(uuid);
+
 create table if not exists public.newsletter_unsubscribe_requests (
   id uuid primary key default gen_random_uuid(),
   subscriber_token uuid not null,
