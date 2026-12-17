@@ -1,7 +1,6 @@
--- TABLE & TERRAIN: secure publishing, public comments, and Community submissions
--- Run this entire file in Supabase Dashboard -> SQL Editor -> New query -> Run.
--- Only the Auth user below can create/edit/delete editorial posts.
--- Anyone (including signed-out visitors) can read published posts, comment, and submit Community posts.
+-- TABLE & TERRAIN: idempotent database setup
+-- Run in Supabase SQL Editor. Safe to re-run; existing editorial rows are preserved.
+-- The owner account is authorized by auth.uid(), not by client-side UI checks.
 
 create table if not exists public.editorial_posts (
   id text primary key,
@@ -12,43 +11,6 @@ create table if not exists public.editorial_posts (
   updated_at timestamptz not null default now()
 );
 
-alter table public.editorial_posts enable row level security;
-
-drop policy if exists "Public can read published editorial posts" on public.editorial_posts;
-create policy "Public can read published editorial posts"
-on public.editorial_posts for select
-using (status = 'published');
-
-drop policy if exists "Owner can read all editorial posts" on public.editorial_posts;
-create policy "Owner can read all editorial posts"
-on public.editorial_posts for select to authenticated
-using (auth.uid() = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
-
-drop policy if exists "Only owner can create editorial posts" on public.editorial_posts;
-create policy "Only owner can create editorial posts"
-on public.editorial_posts for insert to authenticated
-with check (
-  auth.uid() = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
-  and created_by = auth.uid()
-);
-
-drop policy if exists "Only owner can update editorial posts" on public.editorial_posts;
-create policy "Only owner can update editorial posts"
-on public.editorial_posts for update to authenticated
-using (auth.uid() = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid)
-with check (
-  auth.uid() = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
-  and created_by = auth.uid()
-);
-
-drop policy if exists "Only owner can delete editorial posts" on public.editorial_posts;
-create policy "Only owner can delete editorial posts"
-on public.editorial_posts for delete to authenticated
-using (auth.uid() = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
-
-create index if not exists editorial_posts_status_created_at_idx
-on public.editorial_posts (status, created_at desc);
-
 create table if not exists public.article_comments (
   id uuid primary key default gen_random_uuid(),
   post_id text not null references public.editorial_posts(id) on delete cascade,
@@ -56,28 +18,6 @@ create table if not exists public.article_comments (
   body text not null check (char_length(trim(body)) between 1 and 2000),
   created_at timestamptz not null default now()
 );
-
-alter table public.article_comments enable row level security;
-
-drop policy if exists "Anyone can read comments" on public.article_comments;
-create policy "Anyone can read comments"
-on public.article_comments for select
-using (true);
-
-drop policy if exists "Anyone can comment on published posts" on public.article_comments;
-create policy "Anyone can comment on published posts"
-on public.article_comments for insert
-with check (
-  char_length(trim(display_name)) between 1 and 60
-  and char_length(trim(body)) between 1 and 2000
-  and exists (
-    select 1 from public.editorial_posts p
-    where p.id = post_id and p.status = 'published'
-  )
-);
-
-create index if not exists article_comments_post_created_idx
-on public.article_comments (post_id, created_at asc);
 
 create table if not exists public.community_posts (
   id uuid primary key default gen_random_uuid(),
@@ -87,20 +27,104 @@ create table if not exists public.community_posts (
   created_at timestamptz not null default now()
 );
 
+alter table public.editorial_posts enable row level security;
+alter table public.article_comments enable row level security;
 alter table public.community_posts enable row level security;
+
+-- The Data API needs SQL privileges as well as RLS policies.
+grant usage on schema public to anon, authenticated;
+grant select on public.editorial_posts to anon, authenticated;
+grant insert, update, delete on public.editorial_posts to authenticated;
+grant select, insert on public.article_comments to anon, authenticated;
+grant select, insert on public.community_posts to anon, authenticated;
+
+-- Public visitors see published work. Only the owner sees drafts and scheduled work.
+drop policy if exists "Public can read published editorial posts" on public.editorial_posts;
+drop policy if exists "Owner can read all editorial posts" on public.editorial_posts;
+drop policy if exists "Published posts are public; owner can read all" on public.editorial_posts;
+create policy "Published posts are public; owner can read all"
+on public.editorial_posts for select
+to anon, authenticated
+using (
+  status = 'published'
+  or (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+);
+
+drop policy if exists "Only owner can create editorial posts" on public.editorial_posts;
+create policy "Only owner can create editorial posts"
+on public.editorial_posts for insert to authenticated
+with check (
+  (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+  and created_by = (select auth.uid())
+);
+
+drop policy if exists "Only owner can update editorial posts" on public.editorial_posts;
+create policy "Only owner can update editorial posts"
+on public.editorial_posts for update to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid)
+with check (
+  (select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid
+  and created_by = (select auth.uid())
+);
+
+drop policy if exists "Only owner can delete editorial posts" on public.editorial_posts;
+create policy "Only owner can delete editorial posts"
+on public.editorial_posts for delete to authenticated
+using ((select auth.uid()) = '8b55038d-af8e-4019-b69b-67043c1bd6c3'::uuid);
+
+drop policy if exists "Anyone can read comments" on public.article_comments;
+create policy "Anyone can read comments"
+on public.article_comments for select to anon, authenticated
+using (true);
+
+drop policy if exists "Anyone can comment on published posts" on public.article_comments;
+create policy "Anyone can comment on published posts"
+on public.article_comments for insert to anon, authenticated
+with check (
+  char_length(trim(display_name)) between 1 and 60
+  and char_length(trim(body)) between 1 and 2000
+  and exists (
+    select 1 from public.editorial_posts p
+    where p.id = post_id and p.status = 'published'
+  )
+);
 
 drop policy if exists "Anyone can read Community posts" on public.community_posts;
 create policy "Anyone can read Community posts"
-on public.community_posts for select
+on public.community_posts for select to anon, authenticated
 using (true);
 
 drop policy if exists "Anyone can submit Community posts" on public.community_posts;
 create policy "Anyone can submit Community posts"
-on public.community_posts for insert
+on public.community_posts for insert to anon, authenticated
 with check (
   char_length(trim(display_name)) between 1 and 60
   and char_length(trim(title)) between 1 and 120
   and char_length(trim(body)) between 1 and 4000
 );
 
--- No public update/delete policies are created: visitors can submit, but cannot alter or remove posts.
+create index if not exists editorial_posts_status_created_at_idx
+on public.editorial_posts (status, created_at desc);
+create index if not exists editorial_posts_created_by_idx
+on public.editorial_posts (created_by);
+create index if not exists article_comments_post_created_idx
+on public.article_comments (post_id, created_at asc);
+create index if not exists community_posts_created_at_idx
+on public.community_posts (created_at desc);
+
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists editorial_posts_set_updated_at on public.editorial_posts;
+create trigger editorial_posts_set_updated_at
+before update on public.editorial_posts
+for each row execute function public.set_updated_at();
+
+-- There are intentionally no public UPDATE or DELETE policies for comments or Community posts.
