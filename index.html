@@ -1222,7 +1222,7 @@
       try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
     }
     let entries = (Array.isArray(readStoredJson(STORAGE_KEY, [])) ? readStoredJson(STORAGE_KEY, []) : [])
-      .filter(entry => entry && entry.id && entry.placeholder !== true && !/\[your name\]|placeholder essay|placeholder article/i.test(String(entry.author || '') + ' ' + String(entry.body || '')));
+      .filter(entry => entry && entry.id && entry.placeholder !== true);
     let settings = { ...DEFAULT_SETTINGS, ...(readStoredJson(SETTINGS_KEY, {}) || {}) };
     if (!settings.editor || /^\[your name\]$/i.test(settings.editor)) settings.editor = DEFAULT_SETTINGS.editor;
     let currentRestaurantCity = '';
@@ -1253,7 +1253,6 @@
       return entries.filter(e => e.status === 'published' && (!type || e.type === type));
     }
 
-    function placeholderBadge() { return ''; }
     function renderCard(entry, ratio = 'ratio-4-3') {
       const encodedId = encodeURIComponent(String(entry.id));
       const image = safeImageSource(entry.image);
@@ -1423,7 +1422,7 @@
     }
     function safeImageSource(value) {
       const src = String(value || '').trim();
-      if (/^https?:\/\//i.test(src)) return src;
+      if (/^https:\/\//i.test(src)) return src;
       if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(src)) return src;
       return '';
     }
@@ -1841,7 +1840,7 @@
         obj.steps=lines('entry-recipe-steps');
         obj.notes=document.getElementById('entry-recipe-notes').value.trim();
       }
-      if(obj.image&&!safeImageSource(obj.image)){message.textContent='Image URLs must use HTTP(S) or a supported image upload.';return;}
+      if(obj.image&&!safeImageSource(obj.image)){message.textContent='Image URLs must use HTTPS or a supported image upload.';return;}
       if(obj.image.startsWith('data:')&&obj.image.length>7_000_000){message.textContent='Please use an image smaller than 5 MB.';return;}
       submit.disabled=true;submit.textContent='Saving…';message.textContent='Saving to the publication database…';
       try{
