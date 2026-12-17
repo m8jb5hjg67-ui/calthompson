@@ -1420,6 +1420,17 @@
     }
 
 
+    function applyStudioAccess(user) {
+      const owner = user?.id === OWNER_USER_ID;
+      const login = document.getElementById('studio-login');
+      const manager = document.getElementById('studio-management');
+      const exportButton = document.getElementById('studio-export');
+      if (login) login.style.display = owner ? 'none' : 'block';
+      if (manager) manager.style.display = owner ? 'block' : 'none';
+      if (exportButton) exportButton.style.display = owner ? 'inline-block' : 'none';
+      return owner;
+    }
+
     async function refreshAuth() {
       try {
         // Read the locally stored session; don't require a network request just to display Studio.
@@ -1430,14 +1441,7 @@
         currentUser = null;
         console.warn('Studio session check:', error);
       }
-      const owner = currentUser?.id === OWNER_USER_ID;
-      const login = document.getElementById('studio-login');
-      const manager = document.getElementById('studio-management');
-      const exportButton = document.getElementById('studio-export');
-      if (login) login.style.display = owner ? 'none' : 'block';
-      if (manager) manager.style.display = owner ? 'block' : 'none';
-      if (exportButton) exportButton.style.display = owner ? 'inline-block' : 'none';
-      return owner;
+      return applyStudioAccess(currentUser);
     }
 
     async function signInOwner(event) {
@@ -1808,7 +1812,9 @@
     refreshAuth().then(owner => { if (owner) loadEditorialPosts().catch(console.error); });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
-      refreshAuth().then(owner => { if (owner) loadEditorialPosts().catch(console.error); });
+      const owner = applyStudioAccess(currentUser);
+      // Defer database work until the auth callback has returned.
+      if (owner) Promise.resolve().then(() => loadEditorialPosts().catch(console.error));
     });
     // Public visitors only receive rows permitted by the published-post RLS policy.
     loadEditorialPosts().catch(error => console.warn('Public editorial content could not be loaded:', error));
