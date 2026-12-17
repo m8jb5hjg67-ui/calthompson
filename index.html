@@ -1576,14 +1576,14 @@
     function renderStudioProducts(){
       const host=document.getElementById('sell-studio-list');if(!host)return;
       if(!studioProducts.length){host.innerHTML='<p class="meta-line">No products yet. Create your first listing above.</p>';return;}
-      host.innerHTML=studioProducts.map(item=>\`
+      host.innerHTML=studioProducts.map(item=>`
         <div class="sell-studio-item">
-          <div><strong>\${escapeHtml(item.title)}</strong><div class="meta-line">\${escapeHtml(item.price_text)} · \${escapeHtml(item.status)} · \${escapeHtml(item.category)}</div></div>
+          <div><strong>${escapeHtml(item.title)}</strong><div class="meta-line">${escapeHtml(item.price_text)} · ${escapeHtml(item.status)} · ${escapeHtml(item.category)}</div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn-outline" onclick="editProduct('\${item.id}')">Edit</button>
-            <button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteProduct('\${item.id}')">Delete</button>
+            <button type="button" class="btn-outline" onclick="editProduct('${item.id}')">Edit</button>
+            <button type="button" class="btn-outline" style="color:var(--burgundy);border-color:var(--burgundy);" onclick="deleteProduct('${item.id}')">Delete</button>
           </div>
-        </div>\`).join('');
+        </div>`).join('');
     }
 
     function newProduct(){
