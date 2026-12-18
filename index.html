@@ -945,16 +945,17 @@
             <div class="about-mark" aria-label="Table and Terrain editorial identity"><strong>TABLE<br>&amp;<br>TERRAIN</strong><span>Food · Culture · Place</span></div>
           </div>
           <div>
-            <span class="eyebrow">About the Publication</span>
+            <span class="eyebrow">About the Founder &amp; Publication</span>
             <h1 style="font-size: clamp(36px, 4vw, 52px); margin: 14px 0 24px;" id="about-title">Table &amp; Terrain</h1>
             <div class="article-body">
-              <p>Table &amp; Terrain is an independent publication exploring food, the people who make it, and the places that shape it. Our editorial focus spans recipes, restaurants, agriculture, hospitality, and travel.</p>
-              <p>We value thoughtful reporting, practical cooking, genuine hospitality, and a strong sense of place. New stories and recipes are added as the publication grows.</p>
+              <p>I'm Cal Thompson, the founder of Table &amp; Terrain. I started this publication out of a curiosity about food—not just what ends up on the plate, but the people, places, ideas, and work behind it.</p>
+              <p>My interests span cooking, restaurants, agriculture, and hospitality. I'm especially drawn to the connection between the land and the table: how ingredients are grown, how good food is made, and how a thoughtful meal can bring people together.</p>
+              <p>Table &amp; Terrain is a place to explore those connections through recipes, restaurant stories, profiles, and practical ideas. The aim is to be curious without being pretentious, thoughtful without losing usefulness, and always grounded in a genuine appreciation for food and the people who make it.</p>
             </div>
             <div style="border-top: 1px solid var(--sand); margin-top: 36px; padding-top: 24px;">
-              <div class="eyebrow muted" style="margin-bottom: 8px;">Editorial</div>
-              <p style="font-family: var(--serif); font-size: 24px;" id="about-editor">The Editors</p>
-              <p class="meta-line" style="margin-top: 6px;">For editorial questions and contributions, use the Community section.</p>
+              <div class="eyebrow muted" style="margin-bottom: 8px;">Founder &amp; Editor</div>
+              <p style="font-family: var(--serif); font-size: 24px;" id="about-editor">Cal Thompson</p>
+              <p class="meta-line" style="margin-top: 6px;">An independent publication about food, craft, hospitality, and place.</p>
             </div>
           </div>
         </div>
@@ -1246,7 +1247,7 @@
 
     const DEFAULT_SETTINGS = {
       name: 'TABLE & TERRAIN',
-      editor: 'The Editors'
+      editor: 'Cal Thompson'
     };
 
     const DEFAULT_ENTRIES = [];
@@ -1257,7 +1258,7 @@
     let entries = (Array.isArray(readStoredJson(STORAGE_KEY, [])) ? readStoredJson(STORAGE_KEY, []) : [])
       .filter(entry => entry && entry.id && entry.placeholder !== true);
     let settings = { ...DEFAULT_SETTINGS, ...(readStoredJson(SETTINGS_KEY, {}) || {}) };
-    if (!settings.editor || /^\[your name\]$/i.test(settings.editor)) settings.editor = DEFAULT_SETTINGS.editor;
+    if (!settings.editor || /^\[your name\]$/i.test(settings.editor) || settings.editor === 'The Editors') settings.editor = DEFAULT_SETTINGS.editor;
     let currentRestaurantCity = '';
     let activeRecipeServings = 4;
     let dishLogStats = {};
