@@ -53,3 +53,10 @@ The Dispatch form stores explicit opt-ins in Supabase. The owner can view, remov
 - The Pantry AI function sends only the ingredients and compact recipe matches needed for the request to OpenAI. Do not submit personal or sensitive information as pantry ingredients.
 - Browser-local voter IDs and database uniqueness constraints reduce repeat poll/dish logs per browser. They are not an identity-verification mechanism.
 - Keep real API secrets in Supabase Edge Function Secrets, never in GitHub.
+
+
+## Recipe and restaurant profiles
+
+Recipe entries support a flexible yield quantity and unit (for example servings, cookies, loaves, or jars). Recipe pages provide scaled ingredient quantities, practical metric conversion for common measures, and a recipe-specific Kitchen Assistant. The assistant calls the `recipe-assistant` Supabase Edge Function; the OpenAI key remains in Supabase Edge Function Secrets as `OPENAI_API_KEY` and is never exposed in the browser.
+
+Restaurant entries support structured key dishes, best-for tags, ambience, noise level, dress code, dining style, typical price, dietary options, insider tips, know-before-you-go notes, and an editorial verdict. These fields are entered and maintained by editors in Publication Studio.
