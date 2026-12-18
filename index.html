@@ -354,10 +354,28 @@
     .recipe-structured-fields { display:none; padding:20px; margin:18px 0; border:1px solid var(--sand); background:var(--cream); }
     .recipe-structured-fields .studio-form-row { margin-bottom:12px; }
     .recipe-structured-fields textarea { min-height:88px; }
+    .restaurant-structured-fields{display:none;padding:20px;margin:18px 0;border:1px solid var(--sand);background:var(--cream)}
+    .restaurant-structured-fields textarea{min-height:72px}
+    .recipe-ai-panel{margin:34px 0 12px;padding:24px;background:var(--cream);border:1px solid var(--sand)}
+    .recipe-ai-panel h3{font-size:27px;margin:5px 0 8px}
+    .recipe-ai-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:16px}
+    .recipe-ai-input textarea{min-height:76px;padding:12px;border:1px solid var(--sand);background:#fff;resize:vertical}
+    .recipe-ai-answer{white-space:pre-wrap;padding:16px;margin-top:14px;background:#fff;border-left:2px solid var(--forest);font-size:14px}
+    .recipe-unit-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+    .recipe-unit-controls select{padding:7px 10px;border:1px solid var(--sand);background:#fff}
+    .restaurant-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}
+    .restaurant-profile-card{border:1px solid var(--sand);background:#fff;padding:20px}
+    .restaurant-profile-card h3{font-size:24px;margin:5px 0 12px}
+    .restaurant-profile-card p,.restaurant-profile-card li{color:var(--ink-soft);font-size:14px}
+    .restaurant-profile-card ul{margin:8px 0 0 18px}
+    .restaurant-profile-card.wide{grid-column:1/-1}
+    .restaurant-tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .restaurant-tag{border:1px solid var(--sand);padding:5px 9px;font-size:11px;color:var(--ink-soft)}
+    @media(max-width:720px){.restaurant-profile-grid{grid-template-columns:1fr}.restaurant-profile-card.wide{grid-column:auto}.recipe-ai-input{grid-template-columns:1fr}.recipe-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
     .related-content { border-top:1px solid var(--sand); margin:34px 0; padding-top:22px; }
     .related-content a { display:inline-block; border-bottom:1px solid var(--sand); margin:8px 14px 0 0; font-family:var(--serif); font-size:20px; }
     .studio-save-message { margin:14px 0 0; min-height:20px; font-size:13px; color:var(--forest); }
-    @media (max-width:720px) { .pantry-controls,.poll-options { grid-template-columns:1fr; } }
+    @media (max-width:720px) { .pantry-controls,.poll-options { grid-template-columns:1fr; }.recipe-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
 
     /* Newsletter */
     .newsletter-box {
@@ -1192,14 +1210,26 @@
               </div>
               <div class="studio-2col">
                 <div class="studio-form-row"><label for="entry-recipe-difficulty">Difficulty</label><select id="entry-recipe-difficulty"><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Advanced">Advanced</option></select></div>
-                <div class="studio-form-row"><label for="entry-recipe-servings">Servings</label><input type="number" min="1" max="100" id="entry-recipe-servings" value="4"></div>
+                <div class="studio-form-row"><label for="entry-recipe-servings">Yield quantity</label><input type="number" min="1" max="10000" id="entry-recipe-servings" value="4"></div>
               </div>
+              <div class="studio-form-row"><label for="entry-recipe-yield-unit">Yield unit / what this makes</label><input id="entry-recipe-yield-unit" maxlength="40" placeholder="servings, cookies, loaves, jars, portions, trays…"></div>
               <div class="studio-form-row"><label for="entry-recipe-ingredients">Ingredients (one per line)</label><textarea id="entry-recipe-ingredients" placeholder="spaghetti&#10;unsalted butter&#10;garlic&#10;lemon"></textarea></div>
               <div class="studio-form-row"><label for="entry-pantry-staples">Pantry staples (one per line)</label><textarea id="entry-pantry-staples" placeholder="olive oil&#10;black pepper&#10;salt"></textarea></div>
               <div class="studio-form-row"><label for="entry-substitutes">Substitutes (JSON object)</label><textarea id="entry-substitutes" placeholder='{"lemon":"white wine vinegar","parmesan cheese":"pecorino romano"}'></textarea></div>
               <div class="studio-form-row"><label for="entry-recommended-sides">Recommended sides (one per line)</label><textarea id="entry-recommended-sides" placeholder="Crispy garlic green beans&#10;Arugula salad with shaved pear"></textarea></div>
               <div class="studio-form-row"><label for="entry-recipe-steps">Method / steps (one per line)</label><textarea id="entry-recipe-steps" placeholder="Bring a pot of salted water to a boil.&#10;Cook the pasta until al dente."></textarea></div>
               <div class="studio-form-row"><label for="entry-recipe-notes">Recipe notes</label><textarea id="entry-recipe-notes" placeholder="Technique notes, storage, or serving suggestions."></textarea></div>
+            </section>
+            <section class="restaurant-structured-fields" id="restaurant-structured-fields">
+              <span class="eyebrow forest">Structured restaurant profile</span><h3 style="font-size:27px;margin:5px 0 16px;">Dining guide details</h3>
+              <div class="studio-form-row"><label for="entry-restaurant-key-dishes">Key dishes (one per line; add short descriptions)</label><textarea id="entry-restaurant-key-dishes" placeholder="House-made tagliatelle — slow-cooked ragù"></textarea></div>
+              <div class="studio-form-row"><label for="entry-restaurant-best-for">Best for (one per line)</label><textarea id="entry-restaurant-best-for" placeholder="Date nights&#10;Family dinners&#10;Food-focused travelers"></textarea></div>
+              <div class="studio-2col"><div class="studio-form-row"><label for="entry-restaurant-ambience">Ambience</label><input id="entry-restaurant-ambience" placeholder="Warm, lively, intimate, rustic…"></div><div class="studio-form-row"><label for="entry-restaurant-noise">Noise level</label><select id="entry-restaurant-noise"><option value="">Not specified</option><option>Quiet</option><option>Moderate</option><option>Lively</option><option>Loud</option></select></div></div>
+              <div class="studio-2col"><div class="studio-form-row"><label for="entry-restaurant-dress">Dress</label><input id="entry-restaurant-dress" placeholder="Casual, smart casual…"></div><div class="studio-form-row"><label for="entry-restaurant-style">Dining style</label><input id="entry-restaurant-style" placeholder="À la carte, tasting menu, family-style…"></div></div>
+              <div class="studio-2col"><div class="studio-form-row"><label for="entry-restaurant-price">Typical price per person</label><input id="entry-restaurant-price" placeholder="e.g. $35–55"></div><div class="studio-form-row"><label for="entry-restaurant-dietary">Dietary options</label><input id="entry-restaurant-dietary" placeholder="Vegetarian, vegan, gluten-free…"></div></div>
+              <div class="studio-form-row"><label for="entry-restaurant-tip">Insider tip</label><textarea id="entry-restaurant-tip" placeholder="An editor-verified tip for visitors."></textarea></div>
+              <div class="studio-form-row"><label for="entry-restaurant-know">Know before you go</label><textarea id="entry-restaurant-know" placeholder="Reservations, limited menu, seating, accessibility, seasonal details…"></textarea></div>
+              <div class="studio-form-row"><label for="entry-restaurant-verdict">Our verdict</label><textarea id="entry-restaurant-verdict" placeholder="Who will enjoy this place, and what makes it distinctive?"></textarea></div>
             </section>
             <div class="studio-form-row"><label for="entry-related">Related entry IDs (comma-separated)</label><input type="text" id="entry-related" placeholder="Link this review/interview to a recipe or journal story"></div>
             <div class="studio-form-row">
@@ -1693,24 +1723,21 @@
       const safeId=encodeURIComponent(String(entry.id));
       const src=safeImageSource(entry.image);
       const imageBlock=src ? `<div class="article-hero"><img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}"></div>` : '';
-      let recipeBlock='',dishLogBlock='';
+      let recipeBlock='',dishLogBlock='',restaurantBlock='';
       if(entry.type==='recipe'){
+        activeRecipeUnit='us';
         activeRecipeServings=Number(entry.servings||entry.baseServings||4);
         const prepLabel=entry.prepMinutes!==undefined ? Number(entry.prepMinutes)+' min' : (entry.prepTime||'—');
         const cookLabel=entry.cookMinutes!==undefined ? Number(entry.cookMinutes)+' min' : (entry.cookTime||'—');
+        const totalLabel=(Number(entry.prepMinutes||0)+Number(entry.cookMinutes||0))?(Number(entry.prepMinutes||0)+Number(entry.cookMinutes||0))+' min':'—';
         const sides=Array.isArray(entry.recommendedSides)?entry.recommendedSides:[];
         const swaps=entry.substitutes&&typeof entry.substitutes==='object'?Object.entries(entry.substitutes):[];
         const steps=Array.isArray(entry.steps)?entry.steps:[];
         recipeBlock=`
-          <div class="recipe-meta-grid">
-            <div><div class="recipe-meta-label">Prep Time</div><div class="recipe-meta-val">${escapeHtml(prepLabel)}</div></div>
-            <div><div class="recipe-meta-label">Cook Time</div><div class="recipe-meta-val">${escapeHtml(cookLabel)}</div></div>
-            <div><div class="recipe-meta-label">Difficulty</div><div class="recipe-meta-val">${escapeHtml(entry.difficulty||'—')}</div></div>
-            <div><div class="recipe-meta-label">Season / Cuisine</div><div class="recipe-meta-val">${escapeHtml(entry.season||'')}${entry.cuisine?' · '+escapeHtml(entry.cuisine):''}</div></div>
-          </div>
+          <div class="recipe-meta-grid" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div><div class="recipe-meta-label">Prep Time</div><div class="recipe-meta-val">${escapeHtml(prepLabel)}</div></div><div><div class="recipe-meta-label">Cook Time</div><div class="recipe-meta-val">${escapeHtml(cookLabel)}</div></div><div><div class="recipe-meta-label">Total Time</div><div class="recipe-meta-val">${escapeHtml(totalLabel)}</div></div><div><div class="recipe-meta-label">Yield</div><div class="recipe-meta-val">${Number(entry.servings||entry.baseServings||4)} ${escapeHtml(entry.yieldUnit||'servings')}</div></div><div><div class="recipe-meta-label">Difficulty</div><div class="recipe-meta-val">${escapeHtml(entry.difficulty||'—')}</div></div></div>
           <div class="recipe-columns">
             <div><div class="eyebrow forest" style="margin-bottom:10px;">Ingredients</div>
-              <div class="servings-control"><span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">Servings</span><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),-1)">−</button><strong id="servings-count">${activeRecipeServings}</strong><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),1)">+</button></div>
+              <div class="servings-control"><span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">Adjust yield</span><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),-1)">−</button><strong id="servings-count">${activeRecipeServings}</strong><button type="button" onclick="adjustServings(decodeURIComponent('${safeId}'),1)">+</button><span style="font-size:12px;color:var(--muted);">${escapeHtml(entry.yieldUnit||'servings')}</span></div><div class="recipe-unit-controls"><label for="recipe-unit-system" class="meta-line">Measurements</label><select id="recipe-unit-system" onchange="activeRecipeUnit=this.value;refreshRecipeIngredients(decodeURIComponent('${safeId}'))"><option value="us">Original units</option><option value="metric">Metric where practical</option></select></div>
               <ul class="ingredient-list" id="recipe-ingredients-ul">${renderIngredients(entry,activeRecipeServings)}</ul>
               ${entry.pantryStaples?.length?`<p class="meta-line" style="margin-top:14px;">Pantry staples: ${escapeHtml(entry.pantryStaples.join(', '))}</p>`:''}
               ${swaps.length?`<div class="related-content"><span class="eyebrow forest">Useful substitutions</span>${swaps.map(([key,value])=>`<p style="margin-top:8px;font-size:13px;"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(value)}</p>`).join('')}</div>`:''}
@@ -1720,9 +1747,10 @@
               ${entry.notes?`<div style="background:var(--cream);padding:18px;margin-top:24px;border-left:2px solid var(--forest);font-size:14px;"><strong>Notes:</strong> ${escapeHtml(entry.notes)}</div>`:''}
               ${sides.length?`<div class="related-content"><span class="eyebrow forest">Recommended sides</span><ul style="margin:10px 0 0 18px;">${sides.map(side=>`<li>${escapeHtml(side)}</li>`).join('')}</ul></div>`:''}
             </div>
-          </div>`;
+          </div><section class="recipe-ai-panel" aria-label="Table and Terrain recipe assistant"><span class="eyebrow forest">At your side in the kitchen</span><h3>Ask the Kitchen Assistant</h3><p class="meta-line">Ask about substitutions, measurement conversions, preparation ahead, storage, or cooking techniques. Suggestions do not change the published recipe.</p><div class="recipe-ai-input"><textarea id="recipe-ai-question" maxlength="500" placeholder="e.g. I don't have buttermilk. What would work here?"></textarea><button type="button" class="btn-dark" onclick="askRecipeAssistant(decodeURIComponent('${safeId}'))">Ask</button></div><div id="recipe-ai-answer" class="recipe-ai-answer" hidden aria-live="polite"></div><div class="pantry-chip-row"><button class="pantry-chip" type="button" onclick="setRecipeQuestion('Convert the ingredients to metric measurements.')">Convert to metric</button><button class="pantry-chip" type="button" onclick="setRecipeQuestion('What can I prepare ahead, and how should I store it?')">Make ahead</button><button class="pantry-chip" type="button" onclick="setRecipeQuestion('Suggest suitable ingredient substitutions and explain what will change.')">Substitutions</button></div></section>`;
         dishLogBlock=`<section class="dish-log-box" aria-label="Reader recipe log"><span class="eyebrow forest">Reader Dish Log</span><h3 style="font-size:26px;margin:5px 0;">Made this recipe?</h3><p class="meta-line"><span id="dish-log-count">${dishLogStats[entry.id]?.count||0}</span> reader logs so far. Add a quick note about how it went.</p><div class="dish-log-controls"><select id="dish-log-vibe" aria-label="Choose a recipe vibe"><option value="weeknight_win">Weeknight Win</option><option value="crowd_pleaser">Crowd Pleaser</option><option value="swapped_ingredient">Swapped an Ingredient</option></select><button type="button" class="btn-dark" id="dish-log-button" onclick="logMadeThis(decodeURIComponent('${safeId}'))">I Made This</button></div><p id="dish-log-message" class="meta-line" role="status" aria-live="polite"></p></section>`;
       }
+      if(entry.type==='restaurant')restaurantBlock=renderRestaurantProfile(entry);
       const paragraphs=(Array.isArray(entry.body)?entry.body:String(entry.body||'').split(/\n\s*\n/)).filter(Boolean).map(p=>`<p>${escapeHtml(p)}</p>`).join('');
       const related=(entry.relatedIds||[]).map(relatedId=>pub.find(item=>item.id===relatedId)).filter(Boolean);
       const relatedBlock=related.length?`<section class="related-content"><span class="eyebrow forest">Keep exploring</span><div>${related.map(item=>`<a href="#story=${encodeURIComponent(item.id)}" onclick="event.preventDefault();openDetail(decodeURIComponent('${encodeURIComponent(item.id)}'))">${escapeHtml(item.title)}</a>`).join('')}</div></section>`:'';
@@ -1731,7 +1759,7 @@
         <div class="article-header"><span class="eyebrow">${escapeHtml(entry.category||entry.type)}${entry.city?' · '+escapeHtml(entry.city):''}</span><h1>${escapeHtml(entry.title)}</h1><div class="article-subtitle">${escapeHtml(entry.subtitle||'')}</div><div class="meta-line">By ${escapeHtml(entry.author||settings.editor)} · ${escapeHtml(entry.date||'')}${entry.readTime?' · '+escapeHtml(entry.readTime):''}</div></div>
         ${imageBlock}${entry.credit?`<div class="article-credit">${escapeHtml(entry.credit)}</div>`:''}
         <div class="article-shell"><div class="article-body">${paragraphs}${entry.quote?`<blockquote class="pull-quote">${escapeHtml(entry.quote)}</blockquote>`:''}</div>
-          ${recipeBlock}${dishLogBlock}${relatedBlock}
+          ${recipeBlock}${restaurantBlock}${dishLogBlock}${relatedBlock}
           <div class="article-share-nav"><span class="eyebrow muted">Share this story</span><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-outline" onclick="navigator.clipboard?.writeText(location.href).then(()=>this.textContent='Copied Link')">Copy Link</button></div></div>
           <div id="article-comments"></div>
           <div class="prev-next"><div>${prev?`<span class="eyebrow muted">Previous</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(prev.id)}'))">${escapeHtml(prev.title)}</div>`:''}</div><div style="text-align:right;">${next?`<span class="eyebrow muted">Next</span><div class="serif" style="font-size:22px;cursor:pointer;margin-top:4px;" onclick="openDetail(decodeURIComponent('${encodeURIComponent(next.id)}'))">${escapeHtml(next.title)}</div>`:''}</div></div>
@@ -1742,20 +1770,17 @@
       loadComments(id);
       if(entry.type==='recipe')loadDishLogStats(id);
     }
-    function renderIngredients(recipe,servings){
-      const base=Number(recipe.servings||recipe.baseServings||4),ratio=servings/(base||4);
-      return (recipe.ingredients||[]).map(item=>{
-        if(typeof item==='string')return `<li>${escapeHtml(item)}</li>`;
-        const qty=Number(item.qty),scaled=Number.isFinite(qty)?Math.round(qty*ratio*100)/100:'';
-        return `<li>${scaled!==''?`<strong>${scaled} ${escapeHtml(item.unit||'')}</strong> `:''}${escapeHtml(item.name||'')}</li>`;
-      }).join('');
-    }
-    function adjustServings(id,delta){
-      const recipe=entries.find(item=>item.id===id);if(!recipe)return;
-      activeRecipeServings=Math.max(1,activeRecipeServings+delta);
-      document.getElementById('servings-count').textContent=activeRecipeServings;
-      document.getElementById('recipe-ingredients-ul').innerHTML=renderIngredients(recipe,activeRecipeServings);
-    }
+    let activeRecipeUnit='us';
+    const unitAliases={tsp:'tsp',teaspoon:'tsp',teaspoons:'tsp',tbsp:'tbsp',tablespoon:'tbsp',tablespoons:'tbsp',cup:'cup',cups:'cup',oz:'oz',ounce:'oz',ounces:'oz',lb:'lb',lbs:'lb',pound:'lb',pounds:'lb',g:'g',gram:'g',grams:'g',kg:'kg',ml:'ml',l:'l'};
+    function parseIngredientLine(line){const m=String(line||'').trim().match(/^((?:\d+\s+\d+\/\d+)|(?:\d+\/\d+)|(?:\d+(?:\.\d+)?))\s*([a-zA-Z]+)?\s+(.+)$/);if(!m)return null;const q=m[1].includes('/')?m[1].split(/\s+/).reduce((n,p)=>{const f=p.split('/');return n+(f.length===2?Number(f[0])/Number(f[1]):Number(p));},0):Number(m[1]);return Number.isFinite(q)?{qty:q,unit:unitAliases[(m[2]||'').toLowerCase()]||'',name:m[3]}:null;}
+    function convertIngredient(item,ratio,system){const parsed=typeof item==='string'?parseIngredientLine(item):null,source=parsed||item;if(!source||typeof source!=='object'||!Number.isFinite(Number(source.qty)))return typeof item==='string'?escapeHtml(item):escapeHtml(source?.name||'');let qty=Number(source.qty)*ratio,unit=String(source.unit||'').toLowerCase(),name=String(source.name||''),n=name.toLowerCase();if(system==='metric'){if(['cup','tbsp','tsp'].includes(unit)){const ml=unit==='cup'?236.588:unit==='tbsp'?14.7868:4.9289,volume=qty*ml,density=n.includes('flour')?.53:n.includes('sugar')?.85:n.includes('butter')?.96:n.includes('oil')?.92:1;if(density!==1){qty=volume*density;unit='g';}else{qty=volume;unit='ml';}}else if(unit==='oz'){qty*=28.3495;unit='g';}else if(unit==='lb'){qty*=453.592;unit='g';}else if(unit==='kg'){qty*=1000;unit='g';}else if(unit==='l'){qty*=1000;unit='ml';}}return `<strong>${Math.round(qty*100)/100} ${escapeHtml(unit)}</strong> ${escapeHtml(name)}`;}
+    function renderIngredients(recipe,servings,system=activeRecipeUnit){const base=Number(recipe.servings||recipe.baseServings||4),ratio=servings/(base||4);return (recipe.ingredients||[]).map(item=>`<li>${convertIngredient(item,ratio,system)}</li>`).join('');}
+    function refreshRecipeIngredients(id){const recipe=entries.find(item=>item.id===id),list=document.getElementById('recipe-ingredients-ul');if(recipe&&list)list.innerHTML=renderIngredients(recipe,activeRecipeServings);}
+    function adjustServings(id,delta){const recipe=entries.find(item=>item.id===id);if(!recipe)return;activeRecipeServings=Math.max(1,activeRecipeServings+delta);const count=document.getElementById('servings-count');if(count)count.textContent=activeRecipeServings;refreshRecipeIngredients(id);}
+    function setRecipeQuestion(question){const field=document.getElementById('recipe-ai-question');if(field){field.value=question;field.focus();}}
+    async function askRecipeAssistant(id){const recipe=entries.find(item=>item.id===id),field=document.getElementById('recipe-ai-question'),answer=document.getElementById('recipe-ai-answer');if(!recipe||!field||!answer)return;const question=field.value.trim();if(question.length<5){answer.hidden=false;answer.textContent='Please enter a cooking question first.';return;}answer.hidden=false;answer.textContent='Thinking through the recipe…';const button=document.querySelector('.recipe-ai-input button');if(button)button.disabled=true;try{const response=await fetch(SUPABASE_URL+'/functions/v1/recipe-assistant',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY},body:JSON.stringify({question,recipe:{title:recipe.title,ingredients:recipe.ingredients||[],steps:recipe.steps||[],notes:recipe.notes||'',servings:recipe.servings||4,yieldUnit:recipe.yieldUnit||'servings',prepMinutes:recipe.prepMinutes||0,cookMinutes:recipe.cookMinutes||0,substitutes:recipe.substitutes||{}}})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The kitchen assistant is temporarily unavailable.');answer.textContent=data.answer||'No answer was returned. Please try again.';}catch(error){answer.textContent=error.message||'The kitchen assistant is temporarily unavailable.';}finally{if(button)button.disabled=false;}}
+    function renderRestaurantProfile(entry){const list=v=>Array.isArray(v)?v:[],dishes=list(entry.keyDishes),best=list(entry.bestFor);const card=(title,content,wide=false)=>content?'<section class="restaurant-profile-card'+(wide?' wide':'')+'"><span class="eyebrow forest">'+title+'</span>'+content+'</section>':'';const bullets=items=>items.length?'<ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':'';const tags=items=>items.length?'<div class="restaurant-tag-list">'+items.map(x=>'<span class="restaurant-tag">'+escapeHtml(x)+'</span>').join('')+'</div>':'';return '<div class="restaurant-profile-grid">'+card('Key dishes',bullets(dishes))+card('Best for',tags(best))+card('Ambience',entry.ambience?'<p>'+escapeHtml(entry.ambience)+'</p>':'')+card('Dining details',[entry.noiseLevel?'Noise: '+entry.noiseLevel:'',entry.dressCode?'Dress: '+entry.dressCode:'',entry.diningStyle?'Style: '+entry.diningStyle:'',entry.pricePerPerson?'Typical spend: '+entry.pricePerPerson:''].filter(Boolean).map(x=>'<p>'+escapeHtml(x)+'</p>').join(''))+card('Dietary options',entry.dietaryOptions?'<p>'+escapeHtml(entry.dietaryOptions)+'</p>':'')+card('Know before you go',entry.knowBeforeYouGo?'<p>'+escapeHtml(entry.knowBeforeYouGo)+'</p>':'')+card('Insider tip',entry.insiderTip?'<p>'+escapeHtml(entry.insiderTip)+'</p>':'')+card('Our verdict',entry.editorialVerdict?'<p>'+escapeHtml(entry.editorialVerdict)+'</p>':'',true)+'</div>';}
+
     function showPage(name){
       document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
       const target=document.getElementById(`page-${name}`);if(target)target.classList.add('active');
@@ -1947,7 +1972,8 @@
       document.getElementById('entry-prep-minutes').value='';
       document.getElementById('entry-cook-minutes').value='';
       document.getElementById('entry-recipe-difficulty').value='Easy';
-      document.getElementById('entry-recipe-servings').value='4';
+      document.getElementById('entry-recipe-servings').value='4';document.getElementById('entry-recipe-yield-unit').value='servings';
+      ['entry-restaurant-key-dishes','entry-restaurant-best-for','entry-restaurant-ambience','entry-restaurant-dress','entry-restaurant-style','entry-restaurant-price','entry-restaurant-dietary','entry-restaurant-tip','entry-restaurant-know','entry-restaurant-verdict'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('entry-restaurant-noise').value='';
       document.getElementById('entry-recipe-ingredients').value='';
       document.getElementById('entry-pantry-staples').value='';
       document.getElementById('entry-substitutes').value='';
@@ -1975,21 +2001,22 @@
       document.getElementById('entry-prep-minutes').value=e.prepMinutes??'';
       document.getElementById('entry-cook-minutes').value=e.cookMinutes??'';
       document.getElementById('entry-recipe-difficulty').value=e.difficulty||'Easy';
-      document.getElementById('entry-recipe-servings').value=e.servings||e.baseServings||4;
+      document.getElementById('entry-recipe-servings').value=e.servings||e.baseServings||4;document.getElementById('entry-recipe-yield-unit').value=e.yieldUnit||'servings';
       document.getElementById('entry-recipe-ingredients').value=(e.ingredients||[]).map(recipeIngredientName).join('\n');
       document.getElementById('entry-pantry-staples').value=(e.pantryStaples||[]).join('\n');
       document.getElementById('entry-substitutes').value=JSON.stringify(e.substitutes||{},null,2);
       document.getElementById('entry-recommended-sides').value=(e.recommendedSides||[]).join('\n');
       document.getElementById('entry-recipe-steps').value=(e.steps||[]).join('\n');
       document.getElementById('entry-recipe-notes').value=e.notes||'';
+      document.getElementById('entry-restaurant-key-dishes').value=(e.keyDishes||[]).join('\n');document.getElementById('entry-restaurant-best-for').value=(e.bestFor||[]).join('\n');
+      document.getElementById('entry-restaurant-ambience').value=e.ambience||'';document.getElementById('entry-restaurant-noise').value=e.noiseLevel||'';
+      document.getElementById('entry-restaurant-dress').value=e.dressCode||'';document.getElementById('entry-restaurant-style').value=e.diningStyle||'';
+      document.getElementById('entry-restaurant-price').value=e.pricePerPerson||'';document.getElementById('entry-restaurant-dietary').value=e.dietaryOptions||'';
+      document.getElementById('entry-restaurant-tip').value=e.insiderTip||'';document.getElementById('entry-restaurant-know').value=e.knowBeforeYouGo||'';document.getElementById('entry-restaurant-verdict').value=e.editorialVerdict||'';
       document.getElementById('entry-hero').checked=!!e.isHero;document.getElementById('entry-pick').checked=!!e.isPick;
       document.getElementById('studio-save-message').textContent='';toggleRecipeFields();
     }
-    function toggleRecipeFields(){
-      const panel=document.getElementById('recipe-structured-fields');
-      if(panel)panel.style.display=document.getElementById('entry-type').value==='recipe'?'block':'none';
-       const regionRow=document.getElementById('entry-region-row'); if(regionRow)regionRow.style.display=document.getElementById('entry-type').value==='recipe'?'none':'block';
-    }
+    function toggleRecipeFields(){const type=document.getElementById('entry-type').value;const panel=document.getElementById('recipe-structured-fields');const rest=document.getElementById('restaurant-structured-fields');if(panel)panel.style.display=type==='recipe'?'block':'none';if(rest)rest.style.display=type==='restaurant'?'block':'none';const regionRow=document.getElementById('entry-region-row');if(regionRow)regionRow.style.display=type==='recipe'?'none':'block';}
     function handleImageUpload(evt) {
       const file = evt.target.files[0];
       if (!file) return;
@@ -2036,13 +2063,21 @@
         obj.prepMinutes=Number(document.getElementById('entry-prep-minutes').value||0);
         obj.cookMinutes=Number(document.getElementById('entry-cook-minutes').value||0);
         obj.difficulty=document.getElementById('entry-recipe-difficulty').value;
-        obj.servings=Number(document.getElementById('entry-recipe-servings').value||4);
+        obj.servings=Number(document.getElementById('entry-recipe-servings').value||4);obj.yieldUnit=document.getElementById('entry-recipe-yield-unit').value.trim()||'servings';
         obj.ingredients=lines('entry-recipe-ingredients');
         obj.pantryStaples=lines('entry-pantry-staples');
         obj.substitutes=substitutes;
         obj.recommendedSides=lines('entry-recommended-sides');
         obj.steps=lines('entry-recipe-steps');
         obj.notes=document.getElementById('entry-recipe-notes').value.trim();
+      }
+      if(type==='restaurant'){
+        const restaurantLines=field=>document.getElementById(field).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+        obj.keyDishes=restaurantLines('entry-restaurant-key-dishes');obj.bestFor=restaurantLines('entry-restaurant-best-for');
+        obj.ambience=document.getElementById('entry-restaurant-ambience').value.trim();obj.noiseLevel=document.getElementById('entry-restaurant-noise').value;
+        obj.dressCode=document.getElementById('entry-restaurant-dress').value.trim();obj.diningStyle=document.getElementById('entry-restaurant-style').value.trim();
+        obj.pricePerPerson=document.getElementById('entry-restaurant-price').value.trim();obj.dietaryOptions=document.getElementById('entry-restaurant-dietary').value.trim();
+        obj.insiderTip=document.getElementById('entry-restaurant-tip').value.trim();obj.knowBeforeYouGo=document.getElementById('entry-restaurant-know').value.trim();obj.editorialVerdict=document.getElementById('entry-restaurant-verdict').value.trim();
       }
       if(obj.image&&!safeImageSource(obj.image)){message.textContent='Image URLs must use HTTPS or a supported image upload.';return;}
       if(obj.image.startsWith('data:')&&obj.image.length>7_000_000){message.textContent='Please use an image smaller than 5 MB.';return;}
