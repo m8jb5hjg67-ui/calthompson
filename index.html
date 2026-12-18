@@ -904,6 +904,7 @@
           </div>
           <span class="meta-line">Editorial discoveries, profiles, and regional notes.</span>
         </div>
+        <div class="filter-bar region-filter" id="restaurant-region-filters" aria-label="Choose a region"></div>
         <div class="filter-bar" id="restaurant-city-filters"></div>
         <div class="grid-3" id="list-restaurants"></div>
       </div>
@@ -919,6 +920,8 @@
           </div>
           <span class="meta-line">Chefs, bakers, farmers, producers, and hosts.</span>
         </div>
+        <div class="filter-bar region-filter" id="people-region-filters" aria-label="Choose a region"></div>
+        <div id="regional-team-people"></div>
         <div class="grid-3" id="list-people"></div>
       </div>
     </section>
@@ -933,6 +936,7 @@
           </div>
           <span class="meta-line">Click any frame to view full size.</span>
         </div>
+        <div class="filter-bar region-filter" id="photography-region-filters" aria-label="Choose a region"></div>
         <div class="photo-grid" id="list-photography"></div>
       </div>
     </section>
@@ -1127,6 +1131,7 @@
                   <option value="person">Person / Interview</option>
                   <option value="travel">Travel Feature</option>
                   <option value="photo">Photography Entry</option>
+                  <option value="contributor">Regional Team Bio</option>
                 </select>
               </div>
               <div class="studio-form-row">
@@ -1156,6 +1161,11 @@
                 <input type="file" accept="image/*" onchange="handleImageUpload(event)">
               </div>
             </div>
+            <div class="studio-form-row" id="entry-region-row">
+              <label for="entry-region">Editorial Region</label>
+              <select id="entry-region"><option>New England</option><option>Pacific Northwest</option><option>Mid-Atlantic</option><option>South</option><option>Midwest</option><option>California</option><option>Mountain West</option></select>
+              <p class="meta-line">Assign journalism, restaurant features, photography, and team bios to the region they cover. Recipes stay national.</p>
+            </div>
             <div class="studio-2col">
               <div class="studio-form-row">
                 <label>Category / City / Season</label>
@@ -1165,6 +1175,9 @@
                 <label>Publication Date</label>
                 <input type="date" id="entry-date">
               </div>
+            </div>
+            <div class="studio-form-row">
+              <label>Byline / Contributor Name (optional)</label><input type="text" id="entry-author" placeholder="Defaults to publication editor">
             </div>
             <div class="studio-form-row">
               <label>Body Text (separate paragraphs with a blank line)</label>
@@ -1260,6 +1273,19 @@
     let settings = { ...DEFAULT_SETTINGS, ...(readStoredJson(SETTINGS_KEY, {}) || {}) };
     if (!settings.editor || /^\[your name\]$/i.test(settings.editor) || settings.editor === 'The Editors') settings.editor = DEFAULT_SETTINGS.editor;
     let currentRestaurantCity = '';
+    let currentRegion = 'New England';
+    const EDITORIAL_REGIONS = ['New England','Pacific Northwest','Mid-Atlantic','South','Midwest','California','Mountain West'];
+    function inCurrentRegion(entry) { return (entry.region || 'New England') === currentRegion; }
+    function renderRegionFilters() {
+      const html = EDITORIAL_REGIONS.map(region => `<button class="filter-pill ${currentRegion===region?'active':''}" onclick="setRegion('${encodeURIComponent(region)}')">${escapeHtml(region)}</button>`).join('');
+      ['restaurant-region-filters','people-region-filters','photography-region-filters'].forEach(id => { const host=document.getElementById(id); if(host)host.innerHTML=html; });
+    }
+    function setRegion(encodedRegion) { currentRegion=decodeURIComponent(encodedRegion); currentRestaurantCity=''; renderRegionFilters(); renderRestaurants(); renderPeople(); renderPhotography(); }
+    function renderRegionalTeam(hostId) {
+      const host=document.getElementById(hostId); if(!host)return;
+      const members=published('contributor').filter(inCurrentRegion);
+      host.innerHTML=members.length ? `<div class="section-head" style="margin-top:28px;"><div><span class="eyebrow">The people behind the stories</span><h3>Meet the ${escapeHtml(currentRegion)} team</h3></div></div><div class="grid-3">${members.map(member=>renderCard(member,'ratio-3-4')).join('')}</div>` : '';
+    }
     let activeRecipeServings = 4;
     let dishLogStats = {};
     let testKitchenCounts = { banana_bread: 0, chili_oil_noodles: 0 };
@@ -1352,14 +1378,16 @@
       document.getElementById('list-recipes').innerHTML=filtered.length ? filtered.map(entry=>renderCard(entry,'ratio-3-4')).join('') : emptyState('No recipes match those filters.','Try another ingredient or check back after the next Test Kitchen release.');
     }
     function renderRestaurants() {
-      const all=published('restaurant');
+      renderRegionFilters();
+      const all=published('restaurant').filter(inCurrentRegion);
       const cities=[...new Set(all.map(item=>item.city).filter(Boolean))];
       document.getElementById('restaurant-city-filters').innerHTML=`<button class="filter-pill ${currentRestaurantCity===''?'active':''}" onclick="currentRestaurantCity='';renderRestaurants()">All Cities</button>`+cities.map(city=>`<button class="filter-pill ${currentRestaurantCity===city?'active':''}" onclick="currentRestaurantCity=decodeURIComponent('${encodeURIComponent(city)}');renderRestaurants()">${escapeHtml(city)}</button>`).join('');
       const list=currentRestaurantCity ? all.filter(item=>item.city===currentRestaurantCity) : all;
       document.getElementById('list-restaurants').innerHTML=list.length ? list.map(entry=>renderCard(entry)).join('') : emptyState('Restaurant writing is in development.','Profiles and regional dining notes will appear here.');
     }
     function renderPeople() {
-      const items=published('person');
+      renderRegionFilters(); renderRegionalTeam('regional-team-people');
+      const items=published('person').filter(inCurrentRegion);
       document.getElementById('list-people').innerHTML=items.length ? items.map(entry=>renderCard(entry,'ratio-3-4')).join('') : emptyState('Conversations are coming soon.','Interviews with people shaping food and hospitality will appear here.');
     }
     function renderTravel() {
@@ -1367,7 +1395,8 @@
       document.getElementById('list-travel').innerHTML=items.length ? items.map(entry=>renderCard(entry,'ratio-16-10')).join('') : emptyState('Travel dispatches are on the way.','Regional food cultures and places worth knowing will appear here.');
     }
     function renderPhotography() {
-      const items=published('photo');
+      renderRegionFilters();
+      const items=published('photo').filter(inCurrentRegion);
       document.getElementById('list-photography').innerHTML=items.length ? items.map(entry=>{
         const src=safeImageSource(entry.image);
         return `<div class="photo-item" onclick="openLightbox('${escapeHtml(src)}','${escapeHtml(entry.title)} — ${escapeHtml(entry.credit || '')}')">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(entry.title)}" loading="lazy">` : ''}<div class="photo-caption"><span>${escapeHtml(entry.title)}</span><span>${escapeHtml(entry.credit || '')}</span></div></div>`;
@@ -1909,10 +1938,12 @@
       document.getElementById('entry-subtitle').value='';
       document.getElementById('entry-image').value='';
       document.getElementById('entry-meta').value='';
+       document.getElementById('entry-region').value='New England'; document.getElementById('entry-author').value='';
       document.getElementById('entry-date').value=new Date().toISOString().slice(0,10);
       document.getElementById('entry-body').value='';
       document.getElementById('entry-quote').value='';
       document.getElementById('entry-related').value='';
+       document.getElementById('entry-region').value='New England'; document.getElementById('entry-author').value='';
       document.getElementById('entry-prep-minutes').value='';
       document.getElementById('entry-cook-minutes').value='';
       document.getElementById('entry-recipe-difficulty').value='Easy';
@@ -1935,10 +1966,12 @@
       document.getElementById('entry-subtitle').value=e.subtitle||'';
       document.getElementById('entry-image').value=e.image||'';
       document.getElementById('entry-meta').value=e.city||e.category||e.season||'';
+       document.getElementById('entry-region').value=e.region||'New England'; document.getElementById('entry-author').value=e.author||'';
       document.getElementById('entry-date').value=e.date||'';
       document.getElementById('entry-body').value=Array.isArray(e.body)?e.body.join('\n\n'):(e.body||'');
       document.getElementById('entry-quote').value=e.quote||'';
       document.getElementById('entry-related').value=(e.relatedIds||[]).join(', ');
+       document.getElementById('entry-region').value=e.region||'New England'; document.getElementById('entry-author').value=e.author||'';
       document.getElementById('entry-prep-minutes').value=e.prepMinutes??'';
       document.getElementById('entry-cook-minutes').value=e.cookMinutes??'';
       document.getElementById('entry-recipe-difficulty').value=e.difficulty||'Easy';
@@ -1955,6 +1988,7 @@
     function toggleRecipeFields(){
       const panel=document.getElementById('recipe-structured-fields');
       if(panel)panel.style.display=document.getElementById('entry-type').value==='recipe'?'block':'none';
+       const regionRow=document.getElementById('entry-region-row'); if(regionRow)regionRow.style.display=document.getElementById('entry-type').value==='recipe'?'none':'block';
     }
     function handleImageUpload(evt) {
       const file = evt.target.files[0];
@@ -1973,7 +2007,7 @@
       const type=document.getElementById('entry-type').value;
       const title=document.getElementById('entry-title').value.trim();
       const bodyText=document.getElementById('entry-body').value.trim();
-      if(!['journal','recipe','restaurant','person','travel','photo'].includes(type)){message.textContent='Choose a valid content type.';return;}
+      if(!['journal','recipe','restaurant','person','travel','photo','contributor'].includes(type)){message.textContent='Choose a valid content type.';return;}
       if(!title||!bodyText){message.textContent='A headline and body text are required before saving.';return;}
       const lines=field=>document.getElementById(field).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
       let substitutes={};
@@ -1989,10 +2023,11 @@
         subtitle:document.getElementById('entry-subtitle').value.trim(),
         image:document.getElementById('entry-image').value.trim(),
         category,city:type==='restaurant'?category:undefined,
+        region:type==='recipe'?undefined:document.getElementById('entry-region').value,
         date:document.getElementById('entry-date').value,
         body:bodyText.split(/\n\s*\n/).map(v=>v.trim()).filter(Boolean),
         quote:document.getElementById('entry-quote').value.trim(),
-        author:settings.editor||'The Editors',
+        author:document.getElementById('entry-author').value.trim()||settings.editor||'The Editors',
         isHero:document.getElementById('entry-hero').checked,
         isPick:document.getElementById('entry-pick').checked,
         relatedIds:document.getElementById('entry-related').value.split(',').map(v=>v.trim()).filter(Boolean)
