@@ -718,15 +718,12 @@
     <nav class="nav-bar" aria-label="Primary Navigation">
       <div class="nav-links" id="nav-links">
         <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
-        <button class="nav-link" data-page="journal" onclick="navigate('journal')">Journal</button>
         <button class="nav-link" data-page="recipes" onclick="navigate('recipes')">Recipes</button>
         <button class="nav-link" data-page="restaurants" onclick="navigate('restaurants')">Restaurants</button>
         <button class="nav-link" data-page="people" onclick="navigate('people')">People</button>
-        <button class="nav-link" data-page="travel" onclick="navigate('travel')">Travel</button>
         <button class="nav-link" data-page="photography" onclick="navigate('photography')">Photography</button>
         <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
         <button class="nav-link" data-page="sell" onclick="navigate('sell')">Sell</button>
-        <button class="nav-link" data-page="community" onclick="navigate('community')">Community</button>
       </div>
     </nav>
   </header>
@@ -857,20 +854,6 @@
       </div>
     </section>
 
-    <!-- JOURNAL PAGE -->
-    <section id="page-journal" class="page">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Long-Form Writing</span>
-            <h2>The Journal</h2>
-          </div>
-          <span class="meta-line">Essays, food culture, agricultural history, and criticism.</span>
-        </div>
-        <div class="grid-3" id="list-journal"></div>
-      </div>
-    </section>
-
     <!-- RECIPES PAGE -->
     <section id="page-recipes" class="page">
       <div class="container">
@@ -937,20 +920,6 @@
           <span class="meta-line">Chefs, bakers, farmers, producers, and hosts.</span>
         </div>
         <div class="grid-3" id="list-people"></div>
-      </div>
-    </section>
-
-    <!-- TRAVEL PAGE -->
-    <section id="page-travel" class="page">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Geography &amp; Appetite</span>
-            <h2>Travel</h2>
-          </div>
-          <span class="meta-line">Markets, culinary itineraries, and regional traditions.</span>
-        </div>
-        <div class="grid-2" id="list-travel"></div>
       </div>
     </section>
 
@@ -1028,7 +997,6 @@
         <div>
           <div class="eyebrow muted" style="margin-bottom: 12px;">Sections</div>
           <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
-            <a href="#journal" onclick="event.preventDefault();navigate('journal')">Journal</a>
             <a href="#recipes" onclick="event.preventDefault();navigate('recipes')">Recipes</a>
             <a href="#restaurants" onclick="event.preventDefault();navigate('restaurants')">Restaurants</a>
             <a href="#people" onclick="event.preventDefault();navigate('people')">People</a>
@@ -1037,7 +1005,6 @@
         <div>
           <div class="eyebrow muted" style="margin-bottom: 12px;">Explore</div>
           <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
-            <a href="#travel" onclick="event.preventDefault();navigate('travel')">Travel</a>
             <a href="#photography" onclick="event.preventDefault();navigate('photography')">Photography</a>
             <a href="#about" onclick="event.preventDefault();navigate('about')">About</a>
             <a href="#sell" onclick="event.preventDefault();navigate('sell')">Sell</a>
@@ -1780,9 +1747,9 @@
       window.scrollTo({top:0,behavior:'smooth'});if(name==='home')updatePageMetadata();
     }
     function navigate(page,updateRoute=true){
-      const valid=['home','journal','recipes','restaurants','people','travel','photography','about','sell','community','detail'];
+      const valid=['home','recipes','restaurants','people','photography','about','sell','detail'];
       if(!valid.includes(page))page='home';
-      if(page==='home')renderHome();if(page==='journal')renderJournal();if(page==='recipes')renderRecipes();if(page==='restaurants')renderRestaurants();if(page==='people')renderPeople();if(page==='travel')renderTravel();if(page==='photography')renderPhotography();if(page==='sell')loadSellProducts();if(page==='community')renderCommunityPosts();
+      if(page==='home')renderHome();if(page==='recipes')renderRecipes();if(page==='restaurants')renderRestaurants();if(page==='people')renderPeople();if(page==='photography')renderPhotography();if(page==='sell')loadSellProducts();
       showPage(page);
       if(updateRoute){const h='#'+page;if(location.hash!==h)history.pushState({},'',h);}
     }
@@ -1794,7 +1761,7 @@
         return;
       }
       const page=route.split(/[?&]/)[0];
-      navigate(['home','journal','recipes','restaurants','people','travel','photography','about','sell','community'].includes(page)?page:'home',false);
+      navigate(['home','recipes','restaurants','people','photography','about','sell'].includes(page)?page:'home',false);
     }
     function openLightbox(src, cap) {
       document.getElementById('lightbox-img').src = src;
@@ -2325,7 +2292,6 @@
         newsletterSubscribers = [];
         renderNewsletterSubscribers();
       }
-      if (document.getElementById('page-community')?.classList.contains('active')) renderCommunityPosts().catch(console.error);
     });
     window.addEventListener('hashchange', routeFromLocation);
     window.addEventListener('popstate', routeFromLocation);
